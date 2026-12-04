@@ -1,0 +1,7 @@
+---
+title: "Midterm Exam"
+---
+
+::: callout-note
+Information on the midterm has not been released yet. Check back closer to the exam date.
+:::

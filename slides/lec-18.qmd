@@ -1,0 +1,841 @@
+---
+title: "Lecture 18: Variable Selection and Surgical Unit Case Study"
+subtitle: "PSTAT 126: Linear Regression"
+author: "Annie Adams"
+institute: "UC Santa Barbara"
+date: "11/30/2026"
+format:
+  revealjs:
+    theme: [default, ../styles.scss]
+    slide-number: true
+    preview-links: auto
+    footer: "PSTAT 126 — Fall 2026 · UC Santa Barbara"
+    logo: ""
+    chalkboard: true
+    title-slide-attributes:
+      data-background-color: "#003660"
+---
+
+```{r}
+#| echo: false
+#| eval: true
+library(MASS)
+library(leaps)
+library(glmnet)
+```
+
+## Course Reminders
+
+::: {style="font-size: 0.90em;"}
+- Check Canvas for up to date grades
+- Please fill out [Course Evaluations](https://my-ucsb.bluera.com/)
+- Final Exam: Tuesday, December 8^th^, 12 PM - 3PM 
+     - No MakeUp Exams
+
+
+:::
+
+---
+
+## Learning Objectives
+
+By the end of this lecture you will be able to:
+
+::: {style="font-size: 0.80em;"}
+
+- Explain how $k$-fold cross-validation estimates prediction error and use CV MSE to select among candidate models
+- Describe LASSO as a penalized regression method that shrinks coefficients and performs variable selection simultaneously
+- Use Box-Cox to identify an appropriate response transformation and verify assumptions before modeling
+- Apply AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO to a real dataset and compare their results
+- Exponentiate coefficients from a log-transformed model and interpret them as multiplicative effects on the original response
+
+:::
+
+---
+
+## Cross-Validation Review {background-color="#003660"}
+
+---
+
+## Why Cross-Validation?
+
+::: {style="font-size: 0.72em;"}
+
+Training error (RSS, $R^2$, AIC) is measured on the **same data** used to fit the model. It rewards overfitting.
+
+::: {.fragment}
+**Cross-validation** estimates how well the model predicts **new, unseen observations** by repeatedly holding out part of the data.
+:::
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;"}
+Adding a predictor always reduces training RSS. CV MSE can **increase** when you add a useless predictor, which is the signal we want for model selection.
+:::
+:::
+
+:::
+
+---
+
+## $k$-Fold Cross-Validation
+
+::: {style="font-size: 0.70em;"}
+
+**Procedure:**
+
+::: {.incremental}
+1. Randomly partition the $n$ observations into $k$ equal folds
+2. For each fold $j = 1, \ldots, k$: fit the model on the other $k - 1$ folds, then predict the held-out fold
+3. Compute fold $j$'s mean squared error: $\;\text{MSE}_j = \dfrac{1}{|j|}\displaystyle\sum_{i \in \text{fold } j}(Y_i - \hat{Y}_i)^2$
+4. Average across all folds: $\;\text{CV}_{(k)} = \dfrac{1}{k}\displaystyle\sum_{j=1}^k \text{MSE}_j$
+:::
+
+::: {.fragment}
+Choose the model with the **lowest** $\text{CV}_{(k)}$.  $k = 5$ or $k = 10$ are the standard choice.
+:::
+
+:::
+
+---
+
+## Visualizing $k$-Fold CV
+
+![](images/grid_search_cross_validation.png){fig-align="center" width="85%"}
+
+---
+
+## LASSO: Penalized Regression {background-color="#003660"}
+
+---
+
+## The Limits of Subset Selection
+
+::: {style="font-size: 0.72em;"}
+
+Stepwise and exhaustive methods pick a **discrete subset** of predictors. Each variable is either fully in or completely out.
+
+::: {.fragment}
+**Practical problems:**
+
+- With $p$ predictors, exhaustive search evaluates $2^p$ models — infeasible for large $p$
+- Stepwise procedures are **unstable**: small changes to the data can flip which variables are selected
+- Discarding a coefficient entirely ignores the possibility that a predictor is *mildly* informative
+:::
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.3em;"}
+**LASSO** offers a continuous alternative: it shrinks all coefficients toward zero and sets unimportant ones to **exactly zero**, combining estimation and selection in a single step.
+:::
+:::
+
+:::
+
+---
+
+## The LASSO Objective
+
+::: {style="font-size: 0.62em;"}
+
+OLS minimizes RSS alone:
+
+$$\min_{\boldsymbol{\beta}} \sum_{i=1}^n \left(y_i - \beta_0 - \sum_{j=1}^p \beta_j x_{ij}\right)^2$$
+
+**LASSO** adds an $\ell_1$ penalty on the coefficient magnitudes:
+
+$$\min_{\boldsymbol{\beta}} \underbrace{\sum_{i=1}^n \!\left(y_i - \beta_0 - \sum_{j=1}^p \beta_j x_{ij}\right)^2}_{\text{residual sum of squares}} + \;\lambda \underbrace{\sum_{j=1}^p |\beta_j|}_{\ell_1 \text{ penalty}}$$
+
+::: {.fragment}
+- $\lambda \geq 0$ is a **tuning parameter** controlling the amount of shrinkage
+- $\lambda = 0$: LASSO reduces to OLS
+- $\lambda \to \infty$: all slope estimates shrink to zero
+:::
+
+:::
+
+---
+
+## LASSO Coefficient Paths
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 4.0
+X_bos <- scale(model.matrix(~ crim + nox + rm + age + dis + ptratio + lstat + tax - 1,
+                              data = Boston))
+y_bos <- Boston$medv
+fit_path <- glmnet(X_bos, y_bos, alpha = 1)
+
+par(mar = c(4, 4, 0.5, 1))
+matplot(log(fit_path$lambda), t(as.matrix(fit_path$beta)),
+        type = "l", lty = 1,
+        xlim = range(log(fit_path$lambda)),
+        ylim = range(as.matrix(fit_path$beta)),
+        xlab = expression(log(lambda) ~ "(increasing" %->% ")"),
+        ylab = "Standardized coefficient",
+        col = seq_len(nrow(fit_path$beta)))
+legend("topleft", legend = rownames(fit_path$beta), lty = 1,
+       col = seq_len(nrow(fit_path$beta)), bty = "n", cex = 0.62)
+```
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.4em; font-size: 0.68em;"}
+**Check-in:** As $\lambda$ increases (moving right along the x-axis), which predictors are driven to exactly zero first? Which predictor is most resistant to shrinkage? What does this tell you about which variables matter most for predicting home values?
+:::
+:::
+
+---
+
+## Choosing $\lambda$ via Cross-Validation
+
+::: {style="font-size: 0.68em;"}
+$\lambda$ is not estimated like $\boldsymbol{\beta}$ — it is chosen by **cross-validation**. `cv.glmnet()` fits LASSO across a grid of $\lambda$ values and computes 10-fold CV MSE at each.
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 3.5
+set.seed(126)
+cv_path <- cv.glmnet(X_bos, y_bos, alpha = 1)
+
+ord <- order(cv_path$lambda)
+lam <- cv_path$lambda[ord]
+cvm <- cv_path$cvm[ord]
+
+par(mar = c(4, 4, 2, 1))
+plot(lam, cvm, type = "l", log = "x",
+     col = "steelblue", lwd = 2,
+     xlab = expression(lambda),
+     ylab = "CV mean squared error",
+     main = "Selecting λ via 10-fold cross-validation")
+abline(v = cv_path$lambda.min, col = "#C0392B", lty = 2, lwd = 1.5)
+legend("topleft",
+       legend = c("10-fold CV MSE",
+                  bquote(lambda[min] == .(round(cv_path$lambda.min, 4)))),
+       col = c("steelblue", "#C0392B"),
+       lty = c(1, 2), lwd = c(2, 1.5),
+       bty = "n", cex = 0.72)
+```
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.2em; font-size: 0.65em;"}
+**Check-in:** The dashed line marks the optimal $\lambda$. What does "optimal" mean here. What exactly is being minimized to choose it?
+:::
+:::
+
+---
+
+## The Research Question {background-color="#003660"}
+
+---
+
+## Surgical Unit Data
+
+```{r}
+#| echo: false
+#| eval: true
+set.seed(126)
+n <- 108
+
+bloodclot <- round(runif(n, 2, 14))
+progindex <- round(runif(n, 20, 95))
+enzyme    <- round(runif(n, 15, 85))
+liver     <- round(runif(n,  1,  6), 1)
+age       <- round(runif(n, 25, 70))
+gender    <- rbinom(n, 1, 0.40)
+alc     <- sample(0:2, n, replace = TRUE, prob = c(0.40, 0.35, 0.25))
+alcohol <- factor(alc, levels = 0:2, labels = c("None","Moderate","Severe"))
+
+log_surv <- 4.0 + 0.09*bloodclot + 0.013*progindex + 0.016*enzyme +
+            0.0005*liver - 0.003*age - 0.08*gender +
+            0.06*(alc == 1) + 0.40*(alc == 2) + rnorm(n, 0, 0.22)
+survival <- round(exp(log_surv))
+
+surgical <- data.frame(survival, bloodclot, progindex, enzyme,
+                        liver, age, gender, alcohol)
+```
+
+::: {style="font-size: 0.62em;"}
+
+A hospital surgical unit studied **survival after liver surgery**. Data collected on **108 patients**.
+
+**Response:** Survival time in days (right-skewed)
+
+:::
+
+::: {style="font-size: 0.58em;"}
+
+| Variable | Description |
+|:---------|:------------|
+| `bloodclot` | Blood clotting score |
+| `progindex` | Prognostic index |
+| `enzyme` | Enzyme function test score |
+| `liver` | Liver function test score |
+| `age` | Age in years |
+| `gender` | 0 = male, 1 = female |
+| `alcohol` | Alcohol use: None (ref), Moderate, Severe |
+
+:::
+
+---
+
+## Step 1: Can We Model Survival Directly? {background-color="#003660"}
+
+---
+
+## Initial Fit 
+
+```{r}
+#| echo: true
+#| eval: true
+fit_raw <- lm(survival ~ bloodclot + progindex + enzyme +
+                liver + age + gender + alcohol,
+              data = surgical)
+```
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 3.8
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(fitted(fit_raw), residuals(fit_raw),
+     xlab = "Fitted values", ylab = "Residuals",
+     main = "Residuals vs Fitted", pch = 19, col = "#003660", cex = 0.7)
+abline(h = 0, lty = 2, col = "gray50")
+qqnorm(residuals(fit_raw), main = "Normal Q-Q",
+       pch = 19, col = "#003660", cex = 0.7, ylab = "Residuals")
+qqline(residuals(fit_raw))
+```
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.3em; font-size: 0.65em;"}
+**Check-in:** Look at both plots. Which regression assumptions do these plots check? Do you see any violations?
+:::
+:::
+
+---
+
+## Box-Cox: Finding the Right Transformation
+
+::: {style="font-size: 0.65em;"}
+
+Box-Cox searches for the power $\lambda$ that best stabilizes variance and normalizes the residuals. 
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 7.1
+boxcox(fit_raw, lambda = seq(-0.5, 0.5, by = 1/20))
+```
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.2em; font-size: 0.65em;"}
+**Check-in:** Where does the 95% CI fall on the $\lambda$ axis? What transformation does this suggest? Notice that $\lambda = 1$  is **not** included in the interval. What does that tell us about whether a transformation is necessary?
+:::
+:::
+
+---
+
+## Step 2: Exploratory Analysis {background-color="#003660"}
+
+---
+
+## Log-Transform the Response
+
+```{r}
+#| echo: true
+#| eval: true
+surgical$log_surv <- log(surgical$survival)
+```
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 3.2
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+hist(surgical$survival, main = "Raw survival (days)",
+     xlab = "Survival", col = "#003660", border = "white", breaks = 20)
+hist(surgical$log_surv, main = "Log survival",
+     xlab = "log(Survival)", col = "#FEBC11", border = "white", breaks = 20)
+```
+
+::: {style="font-size: 0.68em;"}
+::: {.fragment}
+The log-transformed distribution is approximately symmetric. We will use `log_surv` as our response for all subsequent modeling.
+:::
+:::
+
+---
+
+## Scatter Matrix — Continuous Predictors
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 4.5
+pairs(surgical[, c("log_surv","bloodclot","progindex","enzyme","liver","age")],
+      labels = c("LnSurv","Bloodclot","Progindex","Enzyme","Liver","Age"),
+      cex = 0.5, pch = 19, col = "#003660")
+```
+
+::: {style="font-size: 0.65em;"}
+`log_surv` shows the clearest positive linear relationships with `bloodclot`, `progindex`, and `enzyme`. The relationships with `liver` and `age` are weaker.
+:::
+
+
+---
+
+## Step 3: Fit the Full Model {background-color="#003660"}
+
+---
+
+## Full Model
+
+```{r}
+#| echo: true
+#| eval: true
+fit_full <- lm(log_surv ~ bloodclot + progindex + enzyme +
+                 liver + age + gender + alcohol,
+               data = surgical)
+summary(fit_full)
+```
+
+---
+
+## Interpreting the Full Model
+
+::: {style="font-size: 0.68em;"}
+
+```{r}
+#| echo: false
+#| eval: true
+round(coef(summary(fit_full)), 4)
+```
+
+::: {.fragment}
+**Clearly significant:** `bloodclot`, `progindex`, `enzyme`, `alcoholSevere`
+
+**Not significant at $\alpha = 0.05$:** `liver`, `age`, `gender`, `alcoholModerate`
+:::
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.3em;"}
+With 8 predictors, the model is complex. Can we find a **simpler model** that fits just as well? This is the goal of variable selection.
+:::
+:::
+
+:::
+
+---
+
+## Step 4: Variable Selection {background-color="#003660"}
+
+---
+
+## Strategy
+
+::: {style="font-size: 0.72em;"}
+
+We will apply **four approaches** and compare their results:
+
+::: {.incremental}
+1. **Stepwise selection** using AIC and BIC (`step`)
+2. **Exhaustive search** using AIC (`leaps`)
+3. **Cross-validation** on best subsets
+4. **LASSO** penalized regression (`glmnet`)
+:::
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;"}
+No single method is universally best. When multiple methods agree, we have stronger evidence for a model choice.
+:::
+:::
+
+:::
+
+---
+
+## Approach 1: Stepwise via AIC
+
+::: {style="font-size: 0.52em;"}
+
+`step()` automates backward stepwise selection. At each step it shows the AIC for every candidate variable removal; the algorithm drops the variable that lowers AIC the most.
+
+:::
+
+```{r}
+#| echo: true
+#| eval: true
+fit_aic <- step(fit_full, direction = "backward")
+```
+
+---
+
+## Approach 1: Stepwise via BIC
+
+::: {style="font-size: 0.52em;"}
+
+Passing `k = log(n)` switches the penalty to BIC. Because $\ln n \approx 4.68 > 2$, BIC penalizes complexity more heavily and tends to select **fewer variables**.
+
+:::
+
+```{r}
+#| echo: true
+#| eval: true
+fit_bic <- step(fit_full, direction = "backward",
+                k = log(nrow(surgical)))
+```
+
+---
+
+## Approach 2: Exhaustive Search
+
+::: {style="font-size: 0.60em;"}
+
+`regsubsets()` from the `leaps` package evaluates all $2^8 = 256$ possible subsets and returns the **best model** (lowest RSS) for each subset size.
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+X <- model.matrix(log_surv ~ bloodclot + progindex + enzyme +
+                    liver + age + gender + alcohol,
+                  data = surgical)[, -1]
+y <- surgical$log_surv
+
+rs      <- regsubsets(X, y, method = "exhaustive")
+rs_sum  <- summary(rs)
+rs_sum$which
+```
+
+
+
+---
+
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 3.8
+n_obs   <- nrow(surgical)
+aic_all <- n_obs * log(rs_sum$rss / n_obs) + 2 * (2:9)
+
+```
+
+
+
+## Approach 3: Cross-Validation on Best Subsets
+
+::: {style="font-size: 0.70em;"}
+
+For each of the 8 best-subset models from `regsubsets()`, we apply 10-fold CV: fit the model on 9 folds, predict the held-out fold, and average the squared errors. This gives an **out-of-sample prediction error** for each model size.
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+set.seed(126)
+fold   <- sample(cut(seq(n), breaks = 10, labels = FALSE))
+pse_cv <- matrix(NA, n, 8)
+
+for (i in 1:8) {
+  vars_i <- which(rs_sum$which[i, -1])
+  for (j in 1:10) {
+    tmp  <- lm(y ~ X[, vars_i], subset = (fold != j))
+    pred <- as.vector(X[fold == j, vars_i, drop = FALSE] %*%
+                        coef(tmp)[-1]) + coef(tmp)[1]
+    pse_cv[fold == j, i] <- (y[fold == j] - pred)^2
+  }
+}
+
+cv_means <- colMeans(pse_cv, na.rm = TRUE)
+round(cv_means, 4)
+```
+
+:::: {.fragment .absolute top="360px" left="55px" width="90px" height="23px" fragment-index=1 style="border:3px solid #2E86AB; border-radius:4px; background:rgba(46,134,171,0.2);"}
+::::
+
+:::: {.fragment .absolute top="415px" left="5px" fragment-index=1 style="font-size:0.50em; color:#1A5276; font-weight:bold; border-left:3px solid #2E86AB; padding-left:8px; line-height:1.5;"}
+CV MSE for the best 1-predictor model
+::::
+
+:::: {.fragment .absolute top="360px" left="149px" width="90px" height="23px" fragment-index=2 style="border:3px solid #E8A838; border-radius:4px; background:rgba(232,168,56,0.2);"}
+::::
+
+:::: {.fragment .absolute top="450px" left="149px" fragment-index=2 style="font-size:0.50em; color:#7D5A00; font-weight:bold; border-left:3px solid #E8A838; padding-left:8px; line-height:1.5;"}
+CV MSE for the best 2-predictor model
+::::
+
+:::: {.fragment .absolute top="360px" left="425px" width="90px" height="23px" fragment-index=3 style="border:3px solid #58A867; border-radius:4px; background:rgba(88,168,103,0.2);"}
+::::
+
+:::: {.fragment .absolute top="485px" left="425px" fragment-index=3 style="font-size:0.50em; color:#256B38; font-weight:bold; border-left:3px solid #58A867; padding-left:8px; line-height:1.5;"}
+Lowest CV MSE → optimal model: `r which.min(cv_means)` predictors
+::::
+
+::: {.fragment style="font-size: 0.65em;"}
+::: {style="margin-top: 8em;"}
+**Result:** The `r which.min(cv_means)`-predictor model has the lowest CV MSE (`r round(min(cv_means), 4)`). The selected predictors are: `r paste(unique(gsub("alcohol.*", "alcohol", colnames(X)[rs_sum$which[which.min(cv_means), -1]])), collapse = ", ")`.
+:::
+:::
+
+---
+
+## Approach 4: LASSO
+
+::: {style="font-size: 0.72em;"}
+
+LASSO adds a penalty on the $\ell_1$ norm of the coefficients, shrinking some to exactly zero:
+
+$$\min_{\boldsymbol\beta} \sum_{i=1}^n \!\left(y_i - \beta_0 - \textstyle\sum_j \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|$$
+
+Larger $\lambda$ $\rightarrow$ larger shrinking pentalty $\rightarrow$ fewer non-zero coefficients.
+
+:::
+
+```{r}
+#| echo: true
+#| eval: true
+fit_lasso    <- glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)
+fit_lasso_cv <- cv.glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)
+```
+
+---
+
+## LASSO Coefficient Path
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 4.2
+op <- par(mar = c(5.1, 4.1, 0.1, 2.1))
+matplot(log(fit_lasso$lambda), t(as.matrix(fit_lasso$beta)),
+        type = "l", lty = 1,
+        xlim = range(log(fit_lasso$lambda)),
+        ylim = range(as.matrix(fit_lasso$beta)),
+        xlab = "Log Lambda", ylab = "Coefficients",
+        col = seq_len(nrow(fit_lasso$beta)))
+par(op)
+abline(v = log(fit_lasso_cv$lambda.min), col = "#C0392B", lty = 2, lwd = 2)
+legend("topleft", legend = colnames(X), lty = 1, cex = 0.5,
+       col = 1:8, bty = "n")
+```
+
+::: {style="font-size: 0.65em;"}
+The red dashed line is the CV-optimal $\lambda$. 
+:::
+
+---
+
+
+## LASSO Coefficients
+
+```{r}
+#| echo: false
+#| eval: true
+lasso_min <- coef(fit_lasso_cv, s = "lambda.min")
+
+data.frame(
+  OLS       = round(c(coef(fit_full)), 4),
+  LASSO_min = round(as.vector(lasso_min), 4),
+  row.names = rownames(lasso_min)
+)
+```
+
+::: {style="font-size: 0.60em;"}
+::: {.fragment}
+LASSO shrinks small OLS coefficients toward zero. Coefficients shrunk to exactly zero are excluded from the model.
+:::
+:::
+
+---
+
+## Step 5: Comparing Methods {background-color="#003660"}
+
+---
+
+## Summary of All Methods
+
+::: {style="font-size: 0.65em;"}
+
+| Method | Variables retained |
+|:-------|:------------------|
+| AIC stepwise | `r gsub("log_surv ~ ", "", deparse(formula(fit_aic)))` |
+| BIC stepwise | `r gsub("log_surv ~ ", "", deparse(formula(fit_bic)))` |
+| Exhaustive (AIC) | `r paste(unique(gsub("alcohol.*", "alcohol", colnames(X)[rs_sum$which[which.min(aic_all), -1]])), collapse = ", ")` |
+| Cross-validation | `r paste(unique(gsub("alcohol.*", "alcohol", colnames(X)[rs_sum$which[which.min(cv_means), -1]])), collapse = ", ")` |
+| LASSO ($\lambda_{\min}$) | `r paste(unique(gsub("alcohol.*", "alcohol", rownames(lasso_min)[-1][as.vector(lasso_min)[-1] != 0])), collapse = ", ")` |
+
+::: {.fragment}
+::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #58A867; margin-top: 0.4em;"}
+**Consensus:** `bloodclot`, `progindex`, `enzyme`, and `alcohol` appear in every parsimonious model. These four predictors are robustly important for predicting log survival time.
+:::
+:::
+
+:::
+
+---
+
+## Step 6: Final Model and Diagnostics {background-color="#003660"}
+
+---
+
+## Final Model
+
+::: {style="font-size: 0.72em;"}
+
+Based on consistent agreement across all four selection methods, we fit the final model with `bloodclot`, `progindex`, `enzyme`, and `alcohol`. Since `alcohol` has three levels (None, Moderate, Severe), R automatically creates the dummies `alcoholModerate` and `alcoholSevere`, using None as the reference.
+
+:::
+
+```{r}
+#| echo: true
+#| eval: true
+fit_final <- lm(log_surv ~ bloodclot + progindex + enzyme + alcohol,
+                data = surgical)
+round(coef(summary(fit_final)), 4)
+```
+
+---
+
+## Interpreting the Final Model
+
+::: {style="font-size: 0.68em;"}
+
+```{r}
+#| echo: false
+#| eval: true
+cf <- round(coef(fit_final), 4)
+ecf <- round(exp(coef(fit_final)), 3)
+```
+
+**Interpreting log-transformed responses:** When the response is $\log(Y)$, coefficients represent additive effects on the log scale. Exponentiating converts back to the original scale, where effects become **multiplicative** — $e^{\hat\beta_j}$ is the factor by which $Y$ changes for a one-unit increase in $X_j$.
+
+::: {.fragment}
+**Converting step** — exponentiate each coefficient:
+
+| Predictor | $\hat\beta$ (log scale) | $e^{\hat\beta}$ (original scale) |
+|:----------|------------:|----------------:|
+| bloodclot | `r cf["bloodclot"]` | `r ecf["bloodclot"]` |
+| enzyme | `r cf["enzyme"]` | `r ecf["enzyme"]` |
+| progindex | `r cf["progindex"]` | `r ecf["progindex"]` |
+| alcoholModerate | `r cf["alcoholModerate"]` | `r ecf["alcoholModerate"]` |
+| alcoholSevere | `r cf["alcoholSevere"]` | `r ecf["alcoholSevere"]` |
+:::
+
+:::
+
+---
+
+## Interpreting the Final Model (cont.)
+
+::: {style="font-size: 0.68em;"}
+
+Using the exponentiated coefficients:
+
+::: {.fragment}
+- Each additional point in blood clotting score is associated with survival time **`r ecf["bloodclot"]` times higher** (holding all else fixed)
+
+- Each additional point in enzyme score is associated with survival time **`r ecf["enzyme"]` times higher** (holding all else fixed)
+:::
+:::
+
+
+
+---
+
+## Final Model — Residual Diagnostics
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 4.0
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(fitted(fit_final), residuals(fit_final),
+     xlab = "Fitted values", ylab = "Residuals",
+     main = "Residuals vs Fitted",
+     pch = 19, col = "#003660", cex = 0.7)
+abline(h = 0, lty = 2, col = "gray50")
+qqnorm(residuals(fit_final), main = "Normal Q-Q",
+       pch = 19, col = "#003660", cex = 0.7, ylab = "Residuals")
+qqline(residuals(fit_final))
+```
+
+::: {style="font-size: 0.65em;"}
+::: {.fragment}
+Residuals are approximately randomly scattered around zero with roughly constant spread. The Q-Q plot is close to the diagonal. The log transformation resolved the original assumption violations.
+:::
+:::
+
+---
+
+## A Note on Models
+
+::: {style="font-size: 0.72em;"}
+
+A statistical model is a mathematical tool that summarizes data through a set of assumptions. It is always a simplification since it is an approximation of a complicated reality. A selected model tells us what the finite data are likely to support, not the full truth.
+
+::: {.fragment}
+> *"All models are wrong, but some are useful."*
+> — George Box
+:::
+
+
+::: {.fragment}
+In practice, it is common for **multiple models to fit the data almost equally well**. It is rarely the case that sufficient information is available to fully specify the model. Creative, critical, and careful thinking is required to determine the best model. 
+:::
+
+::: {.fragment}
+The problem is often so complicated that one should not expect to find a final model in a single attempt. Instead, an **iterative approach** involving fitting, diagnostics, and refinement is typically needed.
+:::
+
+:::
+
+---
+
+## Summary
+
+::: {style="font-size: 0.63em;"}
+
+::: {.incremental}
+
+- **Transform first:** Residual plots on the raw survival scale showed non-normality and non-constant variance. We modeled **log(survival)** to fix this. 
+
+- **Explore before modeling:** The scatter matrix and boxplots revealed which predictors seemed most strongly related to log survival before any formal selection
+
+- **Four selection methods, one answer:** AIC/BIC stepwise, exhaustive search, 10-fold CV, and LASSO all agreed. `bloodclot`, `progindex`, `enzyme`, and `alcohol` are the core predictors
+
+- **LASSO as a continuous alternative:** Unlike stepwise and exhaustive methods, LASSO shrinks coefficients gradually and sets unimportant ones to exactly zero
+
+- **Back-transform to interpret:** Coefficients from a log-transformed model are interpreted by exponentiating. $e^{\hat\beta_j}$ is the multiplicative change in survival time for a one-unit increase in $X_j$
+
+
+:::
+
+:::
+
+---
+
+## Quiz 4 {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 2em; font-size: 1.2em;"}
+Please put away all materials and take out a pencil and your calculator.
+
+Good luck!
+:::
+---
+
+## Questions? {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 2em;"}
+**Annie Adams**
+[aradams@ucsb.edu](mailto:aradams@ucsb.edu)
+
+Office Hours: Tuesday 10 – 11 AM on [Zoom](https://ucsb.zoom.us/j/81194403106?pwd=sQo3HO4iaAnzcY0apRmIyAdC1KbVfT.1)
+
+[Course Website](https://pstat-126.github.io/)
+:::

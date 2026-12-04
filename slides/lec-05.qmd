@@ -1,0 +1,459 @@
+---
+title: "Lecture 5: Inference in Regression"
+subtitle: "PSTAT 126: Linear Regression"
+author: "Annie Adams"
+institute: "UC Santa Barbara"
+date: "10/12/2026"
+format:
+  revealjs:
+    theme: [default, ../styles.scss]
+    slide-number: true
+    preview-links: auto
+    footer: "PSTAT 126 — Fall 2026 · UC Santa Barbara"
+    logo: ""
+    chalkboard: true
+    title-slide-attributes:
+      data-background-color: "#003660"
+---
+
+## Course Reminders
+
+- HW 1 due **Saturday, October 17th** at 11:59 PM
+- Lab 2 due **tonight** at 11:59 PM
+
+---
+
+## Learning Objectives
+
+By the end of today you will be able to:
+
+- Recall the key properties of the Normal, $\chi^2$, and $t$ distributions
+- State the normality assumption and explain why it is needed for inference
+- Derive the MLE of $\beta_0$, $\beta_1$, and $\sigma^2$, and compare MLE to OLS
+
+---
+
+## OLS to MLE {.smaller}
+
+**Where we've been:** OLS gives us estimates $\widehat{\beta}_0$, $\widehat{\beta}_1$, and $\widehat{\sigma}^2$ by minimizing the sum of squared residuals. Under the Gauss-Markov assumptions, these are the best linear unbiased estimators, but that's all we know about them.
+
+**The gap:** OLS tells us *where* our estimates land, but not *how uncertain* they are. To answer questions like "is $\beta_1$ significantly different from zero?" or "what's a plausible range for the true slope?", we need to know the full distribution of $\widehat{\beta}_1$, not just its mean and variance.
+
+**The pivot:** To get those distributions, we need to make a stronger assumption. We need to assume that the errors are normally distributed. Once we do, we can use **maximum likelihood estimation (MLE)**, a general-purpose estimation framework that requires specifying the full distribution of the data.
+
+**The payoff:** It turns out MLE gives us the same estimates for $\beta_0$ and $\beta_1$ as OLS. But by going through MLE, we learn exactly what distribution $\widehat{\beta}_1$ follows, allowing us to build confidence intervals and run hypothesis tests.
+
+---
+
+## Distribution Refresher {background-color="#003660"}
+
+---
+
+## What Is a Distribution? {.smaller}
+
+A **probability distribution** describes how the values of a random variable are spread out. It tells you which outcomes are possible and how likely each one is.
+
+For a **continuous** random variable $X$, the distribution is described by a **probability density function (PDF)** $f(x)$, where:
+
+- $f(x) \geq 0$ for all $x$
+- $\displaystyle\int_{-\infty}^{\infty} f(x)\, dx = 1$ (total probability = 1)
+- $P(a \leq X \leq b) = \displaystyle\int_a^b f(x)\, dx$
+
+
+---
+
+## The Normal Distribution {.smaller}
+
+A random variable $Z$ follows a **normal distribution** $Z \sim N(\mu, \sigma^2)$ if its density is
+
+$$f(z) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left\{-\frac{(z-\mu)^2}{2\sigma^2}\right\}$$
+
+Key facts:
+
+- $E(Z) = \mu$, $\quad \text{Var}(Z) = \sigma^2$
+- Symmetric and bell-shaped around $\mu$
+- The **standard normal** $Z \sim N(0,1)$ has mean 0 and variance 1
+- **Linear combinations** of independent normals are normal:
+  if $Z_1 \sim N(\mu_1, \sigma_1^2)$ and $Z_2 \sim N(\mu_2, \sigma_2^2)$ independently, then
+  $$aZ_1 + bZ_2 \sim N(a\mu_1 + b\mu_2,\; a^2\sigma_1^2 + b^2\sigma_2^2)$$
+
+
+---
+
+## The Chi-Squared Distribution 
+::: {style="font-size: 0.50em;"}
+
+
+**Where it comes from:** Start with standard normals and square them.
+
+If $Z_1, \ldots, Z_k \overset{iid}{\sim} N(0,1)$, then squaring and summing gives:
+
+$$V = Z_1^2 + Z_2^2 + \cdots + Z_k^2 \sim \chi^2_k$$
+
+**Why does squaring matter?**
+
+- $Z$ can be negative; $Z^2$ is always $\geq 0$ — so $\chi^2$ lives on $[0, \infty)$
+- Squaring also kills the symmetry: small values pile up near 0 and the distribution is **right-skewed**
+- $k$ is the **degrees of freedom**: the number of squared normals you added
+
+Key facts:
+
+- $E(V) = k$ (average value grows with the number of terms)
+- Right-skewed; values are always $\geq 0$
+- Additive: if $V_1 \sim \chi^2_{k_1}$ and $V_2 \sim \chi^2_{k_2}$ independently, then $V_1 + V_2 \sim \chi^2_{k_1 + k_2}$
+
+:::
+---
+
+## The $t$ Distribution
+::: {style="font-size: 0.50em;"}
+
+**Where it comes from:** Combine the two previous distributions — a standard normal on top, the square root of a scaled $\chi^2$ on the bottom:
+
+$$T = \frac{Z}{\left(V/k\right)^{1/2}} \sim t_k \qquad Z \sim N(0,1),\quad V \sim \chi^2_k$$
+
+**How the pieces fit together:**
+
+- The **numerator** $Z \sim N(0,1)$ measures how far an estimate is from its true value, in standard units
+- The **denominator** $(V/k)^{1/2}$ with $V \sim \chi^2_k$ estimates the spread
+  - Since $\chi^2$ is built from squared normals, it is measuring variability in the same underlying normal errors
+- Dividing by something **random** (rather than a fixed constant) inflates the tails beyond the normal
+
+Key facts:
+
+- $E(T) = 0$ for $k > 1$ 
+- $\text{Var}(T) = \dfrac{k}{k-2}$ for $k > 2$ 
+- Symmetric and bell-shaped, but with **heavier tails** than $N(0,1)$
+:::
+---
+
+## Why These Distributions? {.smaller}
+
+So far we have been doing **point estimation** — finding $\widehat{\beta}_0$, $\widehat{\beta}_1$, and $\widehat{\sigma}^2$ without any distributional assumption.
+
+For **inference** (hypothesis tests and confidence intervals) we need to know the *distribution* of our estimators.
+
+
+---
+
+## Normality Assumption and MLE {background-color="#003660"}
+
+---
+
+## The Normality Assumption 
+::: {style="font-size: 0.55em;"}
+
+The simple linear regression model is
+
+$$Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i, \qquad i = 1, \ldots, n$$
+
+**New assumption:** the errors $\varepsilon_i$ are iid $N(0, \sigma^2)$.
+
+This is **stronger** than the Gauss-Markov assumptions:
+
+| Gauss-Markov (OLS is BLUE) | + Normality (enables inference) |
+|:---|:---|
+| $E(\varepsilon_i) = 0$ | $\varepsilon_i \sim N(0, \sigma^2)$ |
+| $\text{Var}(\varepsilon_i) = \sigma^2$ | (implies mean 0 and constant variance) |
+| Errors uncorrelated (no linear relationship) | Errors independent ( no relationship of any kind) |
+
+Under the normality assumption,
+
+$$Y_i \sim N(\beta_0 + \beta_1 X_i,\; \sigma^2)$$
+:::
+---
+
+## Maximum Likelihood Estimation (Steps 1–3)
+::: {style="font-size: 0.55em;"}
+
+The general PDF for $Y \sim N(\mu, \sigma^2)$: $\quad f(Y) = \dfrac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left\{-\dfrac{(Y - \mu)^2}{2\sigma^2}\right\}$
+
+**Step 1:** Substitute $\mu = \beta_0 + \beta_1 X_i$ into the PDF:
+
+<div style="height: 3em;"></div>
+
+**Step 2:** Multiply the $n$ independent densities to form the joint likelihood $L$:
+
+<div style="height: 3em;"></div>
+
+**Step 3:** Choose $(\beta_0, \beta_1, \sigma^2)$ to maximize $L$:
+
+<div style="height: 3em;"></div>
+
+:::
+
+---
+
+## Maximum Likelihood Estimation (Solution)
+::: {style="font-size: 0.5em;"}
+
+The general PDF for $Y \sim N(\mu, \sigma^2)$: $\quad f(Y) = \dfrac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left\{-\dfrac{(Y - \mu)^2}{2\sigma^2}\right\}$
+
+**Step 1:** Substitute $\mu = \beta_0 + \beta_1 X_i$:
+
+$$f_i(Y_i) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left\{-\frac{(Y_i - \beta_0 - \beta_1 X_i)^2}{2\sigma^2}\right\}$$
+
+**Step 2:** Multiply the individual densities — the likelihood function:
+
+$$L(\beta_0, \beta_1, \sigma^2) = \prod_{i=1}^n f_i(Y_i) = \frac{1}{(2\pi\sigma^2)^{n/2}} \exp\!\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2\right\}$$
+
+**Step 3:** Choose $(\beta_0, \beta_1, \sigma^2)$ to maximize $L$ — find the parameter values that make the observed data as probable as possible.
+
+:::
+
+---
+
+## PDF vs. Likelihood
+::: {style="font-size: 0.6em;"}
+
+The PDF and the likelihood function use the same equation but differ in what you treat as known.
+
+**PDF:** parameters are known, data is unknown
+
+> You know the class average is 75 and the SD is 10. How probable is a score of 80?
+
+**Likelihood:** data is known, parameters are unknown
+
+> You observed scores of 72, 68, 80, 75. Which mean and SD make these four scores most probable?
+
+In regression, we have already collected the data. So we use the likelihood. We fix the $Y_i$'s and search over $(\beta_0, \beta_1, \sigma^2)$ to find the values that best explain what we observed.
+:::
+---
+
+## The Log-Likelihood (Steps 1–2)
+::: {style="font-size: 0.6em;"}
+
+Maximizing $L$ directly means differentiating a product of $n$ exponentials, which can be messy! Taking the log turns that product into a sum, which is much easier to differentiate.
+
+**Step 1:** Write $\ell = \log L$:
+
+<div style="height: 4em;"></div>
+
+**Step 2:** Split using $\log(AB) = \log A + \log B$:
+
+<div style="height: 4em;"></div>
+
+:::
+
+---
+
+## The Log-Likelihood (Steps 3–4)
+::: {style="font-size: 0.6em;"}
+
+**Step 3:** Apply $\log(x^a) = a\log x$ and $\log(e^a) = a$:
+
+<div style="height: 4em;"></div>
+
+**Step 4:** Expand $\log(2\pi\sigma^2) = \log(2\pi) + \log(\sigma^2)$:
+
+<div style="height: 4em;"></div>
+
+:::
+
+---
+
+## The Log-Likelihood (Steps 1–2, Solution)
+::: {style="font-size: 0.55em;"}
+
+Maximizing $L$ directly means differentiating a product of $n$ exponentials, which can be messy! Taking the log turns that product into a sum, which is much easier to differentiate.
+
+**Step 1:** Write $\ell = \log L$:
+
+$$\ell = \log L = \log \left[ \frac{1}{(2\pi\sigma^2)^{n/2}} \exp\!\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2\right\} \right]$$
+
+**Step 2:** Split using $\log(AB) = \log A + \log B$:
+
+$$= \log\!\left(\frac{1}{(2\pi\sigma^2)^{n/2}}\right) + \log\!\left(\exp\!\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2\right\}\right)$$
+
+:::
+
+---
+
+## The Log-Likelihood (Steps 3–4, Solution)
+::: {style="font-size: 0.55em;"}
+
+**Step 3:** Apply $\log(x^a) = a\log x$ and $\log(e^a) = a$:
+
+$$= -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$$
+
+**Step 4:** Expand $\log(2\pi\sigma^2) = \log(2\pi) + \log(\sigma^2)$:
+
+$$\ell(\beta_0, \beta_1, \sigma^2) = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log\sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$$
+
+To find the MLE, take partial derivatives of $\ell$ with respect to each parameter and set them to zero.
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\beta_0$ and $\beta_1$ (Steps 1–3)
+::: {style="font-size: 0.6em;"}
+
+Take partial derivatives of $\ell = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log\sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$ and set each to zero.
+
+**Step 1:** Set $\partial \ell / \partial \beta_0 = 0$ and apply the chain rule:
+
+<div style="height: 3em;"></div>
+
+**Step 2:** Set $\partial \ell / \partial \beta_1 = 0$ and apply the chain rule:
+
+<div style="height: 3em;"></div>
+
+**Step 3:** Multiply both equations through by $\sigma^2$ to cancel it:
+
+<div style="height: 3em;"></div>
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\beta_0$ and $\beta_1$ (Solution)
+::: {style="font-size: 0.45em;"}
+
+Take partial derivatives of $\ell = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log\sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$ and set each to zero.
+
+**Step 1:** $\partial \ell / \partial \beta_0 = 0$, chain rule gives:
+
+$$\frac{1}{\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) = 0$$
+
+**Step 2:** $\partial \ell / \partial \beta_1 = 0$ chain rule brings down $X_i$:
+
+$$\frac{1}{\sigma^2}\sum_{i=1}^n X_i(Y_i - \beta_0 - \beta_1 X_i) = 0$$
+
+**Step 3:** Since $\sigma^2 > 0$, multiply both sides by $\sigma^2$ (valid — cancels it):
+
+$$\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) = 0 \qquad \sum_{i=1}^n X_i(Y_i - \beta_0 - \beta_1 X_i) = 0$$
+
+These are exactly the **OLS normal equations** — so MLE and OLS give the same $\beta_0$ and $\beta_1$!
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\sigma^2$ (Steps 1–2)
+::: {style="font-size: 0.6em;"}
+
+Take the partial derivative of $\ell = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log\sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$ with respect to $\sigma^2$.
+
+Two derivative rules needed: $\quad\dfrac{d}{dx}\log x = \dfrac{1}{x} \qquad \dfrac{d}{dx}\dfrac{1}{x} = -\dfrac{1}{x^2}$
+
+**Step 1:** Apply the rules to each term and set to zero:
+
+<div style="height: 4em;"></div>
+
+**Step 2:** Multiply both sides by $2\sigma^4$:
+
+<div style="height: 4em;"></div>
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\sigma^2$ (Steps 3–4)
+::: {style="font-size: 0.6em;"}
+
+Starting from: $\quad -n\sigma^2 + \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0$
+
+**Step 3:** Move $n\sigma^2$ to the other side and recognize the left-hand summation:
+
+<div style="height: 4em;"></div>
+
+**Step 4:** Divide both sides by $n$ to solve for $\sigma^2$, then substitute in $\widehat{\beta}_0$, $\widehat{\beta}_1$:
+
+<div style="height: 4em;"></div>
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\sigma^2$ (Steps 1–2, Solution)
+::: {style="font-size: 0.6em;"}
+
+Take the partial derivative of $\ell = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log\sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$ with respect to $\sigma^2$.
+
+Two derivative rules needed: $\quad\dfrac{d}{dx}\log x = \dfrac{1}{x} \qquad \dfrac{d}{dx}\dfrac{1}{x} = -\dfrac{1}{x^2}$
+
+**Step 1:** Apply the rules to each term and set to zero:
+
+$$\frac{\partial \ell}{\partial \sigma^2} = -\frac{n}{2} \cdot \frac{1}{\sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0$$
+
+**Step 2:** Multiply both sides by $2\sigma^4$ (valid since $\sigma^4 > 0$):
+
+$$-n\sigma^2 + \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0$$
+
+:::
+
+---
+
+## Derivatives of the Log-Likelihood: $\sigma^2$ (Steps 3–4, Solution)
+::: {style="font-size: 0.5em;"}
+
+Starting from: $\quad -n\sigma^2 + \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0$
+
+**Step 3:** Move $n\sigma^2$ to the other side — the left-hand summation is RSS by definition:
+
+$$\underbrace{\sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2}_{\text{RSS}} = n\sigma^2$$
+
+**Step 4:** Divide both sides by $n$ to solve for $\sigma^2$:
+
+$$\sigma^2 = \frac{\text{RSS}}{n}$$
+
+Substitute in $\widehat{\beta}_0$, $\widehat{\beta}_1$ to get the MLE estimate:
+
+$$\widehat{\sigma}^2_{\text{MLE}} = \frac{\text{RSS}}{n}$$
+
+:::
+
+---
+
+## MLE vs. OLS: What's the Same, What's Different
+
+::: {style="font-size: 0.5em;"}
+
+| | OLS | MLE (under normality) |
+|:---|:---|:---|
+| **Goal** | Minimize $\sum(Y_i - \widehat{Y}_i)^2$ | Maximize $L(\beta_0, \beta_1, \sigma^2)$ |
+| **$\widehat{\beta}_0$** | $\widehat{\beta}_0 = \bar{Y} - \widehat{\beta}_1\bar{X}$ | $\widehat{\beta}_0 = \bar{Y} - \widehat{\beta}_1\bar{X}$ |
+| **$\widehat{\beta}_1$** | $\widehat{\beta}_1 = S_{xy}/S_{xx}$ | $\widehat{\beta}_1 = S_{xy}/S_{xx}$ |
+| **$\widehat{\sigma}^2$** | $\text{MSE} = \text{RSS}/(n-2)$ — **unbiased** | $\text{RSS}/n$ — **biased** |
+
+**Why $n-2$ for OLS?** To compute the residuals $e_i = Y_i - \widehat{Y}_i$, we first had to estimate $\widehat{\beta}_0$ and $\widehat{\beta}_1$ from the same data. Each estimated parameter imposes one constraint on the residuals, leaving only $n - 2$ that carry independent information about $\sigma^2$. Dividing by $n-2$ instead of $n$ corrects for this and makes $\widehat{\sigma}^2$ unbiased.
+
+**Why $n$ for MLE?** MLE maximizes the likelihood with no bias correction. It simply divides by $n$. Because it ignores the two constraints imposed by estimating $\widehat{\beta}_0$ and $\widehat{\beta}_1$, it systematically underestimates $\sigma^2$.
+
+:::
+---
+
+
+## Summary {.smaller}
+
+::: {.incremental}
+- **Three key distributions:** Normal (sums of normals), $\chi^2$ (sums of squared standard normals), $t$ (normal over $(\chi^2/k)^{1/2}$) — these underpin all regression inference
+- **Normality assumption** $\varepsilon_i \sim N(0,\sigma^2)$ is needed for inference; it strengthens the Gauss-Markov setup
+- **MLE agrees with OLS** for $\beta_0$ and $\beta_1$ under normality
+- **MLE of $\sigma^2$ is biased** (divides by $n$)
+
+:::
+
+---
+
+## Quiz 1 {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 2em; font-size: 1.2em;"}
+Please put away all materials and take out a pencil.
+
+Good luck!
+:::
+
+---
+
+## Questions? {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 2em;"}
+**Annie Adams**
+[aradams@ucsb.edu](mailto:aradams@ucsb.edu)
+
+Office Hours: Tuesday 10 – 11 AM on [Zoom](https://ucsb.zoom.us/j/81194403106?pwd=sQo3HO4iaAnzcY0apRmIyAdC1KbVfT.1)
+
+[Course Website](https://pstat-126.github.io/)
+:::
