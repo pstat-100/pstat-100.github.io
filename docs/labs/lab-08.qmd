@@ -1,0 +1,10 @@
+---
+title: "Lab 8: Causality"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Open the interactive lab below in your browser.
+:::
+
+<a href="Lab8/causality.html" class="btn btn-primary" target="_blank">Open Lab 8</a>

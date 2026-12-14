@@ -1,0 +1,10 @@
+---
+title: "Lab 2: Tidy Data and Data Transformations"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Download the PDF below and work through the exercises in RStudio.
+:::
+
+<a href="lab2/lab2.pdf" class="btn btn-primary" target="_blank">Download Lab 2 PDF</a>

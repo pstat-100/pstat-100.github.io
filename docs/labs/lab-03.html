@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 3: Inference in Simple Linear Regression – PSTAT 126</title>
+<title>Lab 3: Sampling Designs and Statistical Bias – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -80,7 +45,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,35 +74,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,7 +85,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -330,27 +266,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -360,44 +285,16 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#the-data-motor-trend-car-road-tests" id="toc-the-data-motor-trend-car-road-tests" class="nav-link" data-scroll-target="#the-data-motor-trend-car-road-tests">1. The Data: Motor Trend Car Road Tests</a></li>
-  <li><a href="#fitting-the-model-and-extracting-key-quantities" id="toc-fitting-the-model-and-extracting-key-quantities" class="nav-link" data-scroll-target="#fitting-the-model-and-extracting-key-quantities">2. Fitting the Model and Extracting Key Quantities</a></li>
-  <li><a href="#mle-vs.-ols-estimate-of-sigma2-lec-05" id="toc-mle-vs.-ols-estimate-of-sigma2-lec-05" class="nav-link" data-scroll-target="#mle-vs.-ols-estimate-of-sigma2-lec-05">3. MLE vs.&nbsp;OLS Estimate of <span class="math inline">\(\sigma^2\)</span> (Lec 05)</a></li>
-  <li><a href="#the-t-distribution-and-critical-values-lec-0506" id="toc-the-t-distribution-and-critical-values-lec-0506" class="nav-link" data-scroll-target="#the-t-distribution-and-critical-values-lec-0506">4. The <span class="math inline">\(t\)</span>-Distribution and Critical Values (Lec 05/06)</a>
-  <ul class="collapse">
-  <li><a href="#visualizing-the-t-distribution" id="toc-visualizing-the-t-distribution" class="nav-link" data-scroll-target="#visualizing-the-t-distribution">4.1 Visualizing the <span class="math inline">\(t\)</span>-Distribution</a></li>
-  <li><a href="#finding-critical-values-with-qt" id="toc-finding-critical-values-with-qt" class="nav-link" data-scroll-target="#finding-critical-values-with-qt">4.2 Finding Critical Values with <code>qt()</code></a></li>
-  </ul></li>
-  <li><a href="#confidence-intervals-for-beta_1-and-beta_0-lec-06" id="toc-confidence-intervals-for-beta_1-and-beta_0-lec-06" class="nav-link" data-scroll-target="#confidence-intervals-for-beta_1-and-beta_0-lec-06">5. Confidence Intervals for <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_0\)</span> (Lec 06)</a>
-  <ul class="collapse">
-  <li><a href="#manual-calculation" id="toc-manual-calculation" class="nav-link" data-scroll-target="#manual-calculation">5.1 Manual Calculation</a></li>
-  <li><a href="#verification-with-confint" id="toc-verification-with-confint" class="nav-link" data-scroll-target="#verification-with-confint">5.2 Verification with <code>confint()</code></a></li>
-  </ul></li>
-  <li><a href="#hypothesis-testing-lec-06" id="toc-hypothesis-testing-lec-06" class="nav-link" data-scroll-target="#hypothesis-testing-lec-06">6. Hypothesis Testing (Lec 06)</a>
-  <ul class="collapse">
-  <li><a href="#two-sided-test-h_0-beta_1-0" id="toc-two-sided-test-h_0-beta_1-0" class="nav-link" data-scroll-target="#two-sided-test-h_0-beta_1-0">6.1 Two-Sided Test: <span class="math inline">\(H_0: \beta_1 = 0\)</span></a></li>
-  <li><a href="#reading-summary-output" id="toc-reading-summary-output" class="nav-link" data-scroll-target="#reading-summary-output">6.2 Reading <code>summary()</code> Output</a></li>
-  <li><a href="#one-sided-test-h_1-beta_1-0" id="toc-one-sided-test-h_1-beta_1-0" class="nav-link" data-scroll-target="#one-sided-test-h_1-beta_1-0">6.3 One-Sided Test: <span class="math inline">\(H_1: \beta_1 &lt; 0\)</span></a></li>
-  <li><a href="#test-against-a-non-zero-null" id="toc-test-against-a-non-zero-null" class="nav-link" data-scroll-target="#test-against-a-non-zero-null">6.4 Test Against a Non-Zero Null</a></li>
-  </ul></li>
-  <li><a href="#submission-instructions" id="toc-submission-instructions" class="nav-link" data-scroll-target="#submission-instructions">Submission Instructions</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-03.html">Lab 3</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 3: Inference in Simple Linear Regression</h1>
-<p class="subtitle lead">PSTAT 126 — Mon, Oct 19</p>
+<h1 class="title">Lab 3: Sampling Designs and Statistical Bias</h1>
+<p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
 
@@ -424,295 +321,12 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Download the <code>.Rmd</code> file below, open it in RStudio, and work through the exercises inside.</p>
+<p>Download the PDF below and work through the exercises in RStudio.</p>
 </div>
 </div>
-<p><a href="lab-03.Rmd" class="btn btn-primary" download="lab-03.Rmd">Download lab-03.Rmd</a></p>
-<section id="objectives" class="level2">
-<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
-<p>In this lab you will:</p>
-<ul>
-<li>Compare the MLE and OLS estimates of <span class="math inline">\(\sigma^2\)</span> and explain why MLE is biased</li>
-<li>Visualize the <span class="math inline">\(t\)</span>-distribution and use <code>qt()</code> to find critical values</li>
-<li>Construct confidence intervals for <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> manually and with <code>confint()</code></li>
-<li>Conduct two-sided and one-sided hypothesis tests for regression coefficients</li>
-<li>Extract and interpret <span class="math inline">\(t\)</span>-statistics from <code>summary()</code> output</li>
-</ul>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="the-data-motor-trend-car-road-tests" class="level2">
-<h2 class="anchored" data-anchor-id="the-data-motor-trend-car-road-tests">1. The Data: Motor Trend Car Road Tests</h2>
-<p>We will use the <code>mtcars</code> dataset, which records fuel consumption and design characteristics for 32 automobiles.</p>
-<p><strong>Research question:</strong> Does a car’s weight (in 1000 lbs) predict its fuel efficiency (mpg)?</p>
-<p>Run the chunk below to get a quick overview of the dataset’s variables and dimensions.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Now produce a scatter plot of mpg vs.&nbsp;weight.</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#003660"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Fuel Efficiency vs. Weight"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="st">"Weight (1000 lbs)"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Miles per Gallon"</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 1.</strong> Describe the relationship between weight and mpg in 2–3 sentences. Comment on direction, strength, and whether a linear model seems appropriate.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="fitting-the-model-and-extracting-key-quantities" class="level2">
-<h2 class="anchored" data-anchor-id="fitting-the-model-and-extracting-key-quantities">2. Fitting the Model and Extracting Key Quantities</h2>
-<p>Fit the model and inspect the <code>summary()</code> output. The <code>summary()</code> gives a preview of inference results. We will reconstruct each piece manually in the sections that follow.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt, <span class="at">data =</span> mtcars)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Extract key quantities that are used throughout the rest of the lab. Confirm this chunk runs without errors before continuing.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>n      <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mtcars)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b0     <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[<span class="st">"(Intercept)"</span>]</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>b1     <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[<span class="st">"wt"</span>]</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>x      <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>wt</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>x_bar  <span class="ot">&lt;-</span> <span class="fu">mean</span>(x)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>RSS    <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>Sxx    <span class="ot">&lt;-</span> <span class="fu">sum</span>((x <span class="sc">-</span> x_bar)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>MSE    <span class="ot">&lt;-</span> RSS <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="mle-vs.-ols-estimate-of-sigma2-lec-05" class="level2">
-<h2 class="anchored" data-anchor-id="mle-vs.-ols-estimate-of-sigma2-lec-05">3. MLE vs.&nbsp;OLS Estimate of <span class="math inline">\(\sigma^2\)</span> (Lec 05)</h2>
-<p>From Lecture 5, the two estimates of the error variance are:</p>
-<p><span class="math display">\[\widehat{\sigma}^2_{\text{OLS}} = \frac{\text{RSS}}{n - 2} = \text{MSE} \qquad \text{(unbiased)}\]</span></p>
-<p><span class="math display">\[\widehat{\sigma}^2_{\text{MLE}} = \frac{\text{RSS}}{n} \qquad \text{(biased — does not correct for the two estimated parameters)}\]</span></p>
-<p>Compute both estimates and display them side by side. Notice which estimate is larger and whether this matches the direction of bias described above.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sigma2_OLS <span class="ot">&lt;-</span> RSS <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sigma2_MLE <span class="ot">&lt;-</span> RSS <span class="sc">/</span> n</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estimator =</span> <span class="fu">c</span>(<span class="st">"OLS (unbiased)"</span>, <span class="st">"MLE (biased)"</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Formula   =</span> <span class="fu">c</span>(<span class="st">"RSS / (n - 2)"</span>, <span class="st">"RSS / n"</span>),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Value     =</span> <span class="fu">round</span>(<span class="fu">c</span>(sigma2_OLS, sigma2_MLE), <span class="dv">3</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"llr"</span>, <span class="at">caption =</span> <span class="st">"Comparing OLS and MLE estimates of σ²"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="the-t-distribution-and-critical-values-lec-0506" class="level2">
-<h2 class="anchored" data-anchor-id="the-t-distribution-and-critical-values-lec-0506">4. The <span class="math inline">\(t\)</span>-Distribution and Critical Values (Lec 05/06)</h2>
-<p>From Lecture 5, if <span class="math inline">\(Z \sim N(0,1)\)</span> and <span class="math inline">\(V \sim \chi^2_k\)</span> independently, then</p>
-<p><span class="math display">\[T = \frac{Z}{\sqrt{V / k}} \sim t_k\]</span></p>
-<p>In regression, replacing the unknown <span class="math inline">\(\sigma^2\)</span> with MSE produces exactly this structure:</p>
-<p><span class="math display">\[\frac{\widehat{\beta}_1 - \beta_1}{(\text{MSE}/S_{xx})^{1/2}} \sim t_{n-2}\]</span></p>
-<section id="visualizing-the-t-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="visualizing-the-t-distribution">4.1 Visualizing the <span class="math inline">\(t\)</span>-Distribution</h3>
-<p>The chunk below overlays several distributions. Pay attention to how the tails compare across different degrees of freedom.</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x_vals <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>df_dist <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">x    =</span> <span class="fu">rep</span>(x_vals, <span class="dv">4</span>),</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">y    =</span> <span class="fu">c</span>(<span class="fu">dnorm</span>(x_vals),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>           <span class="fu">dt</span>(x_vals, <span class="at">df =</span> <span class="dv">5</span>),</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>           <span class="fu">dt</span>(x_vals, <span class="at">df =</span> <span class="dv">10</span>),</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>           <span class="fu">dt</span>(x_vals, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)),</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Normal"</span>, <span class="st">"t (df = 5)"</span>, <span class="st">"t (df = 10)"</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>               <span class="fu">paste0</span>(<span class="st">"t (df = "</span>, n <span class="sc">-</span> <span class="dv">2</span>, <span class="st">", our model)"</span>)),</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">each =</span> <span class="dv">500</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_dist, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">color =</span> dist)) <span class="sc">+</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"t-Distribution vs. Normal"</span>,</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">color =</span> <span class="st">"Distribution"</span>) <span class="sc">+</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 2.</strong> Compare the <span class="math inline">\(t\)</span>-distribution with df = 5 to the standard normal. What happens to the tails, and why? How does the shape change as degrees of freedom increase toward infinity?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="finding-critical-values-with-qt" class="level3">
-<h3 class="anchored" data-anchor-id="finding-critical-values-with-qt">4.2 Finding Critical Values with <code>qt()</code></h3>
-<p>Use <code>qt()</code> to find critical values at several confidence levels. Note that <code>t_crit_95</code> is used directly in Section 5 to build confidence intervals.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 95% CI critical value  (alpha = 0.05, two-sided -&gt; upper tail = 0.025)</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>t_crit_95 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>t_crit_95</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 99% CI critical value</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>t_crit_99 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.995</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>t_crit_99</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># One-sided critical value (alpha = 0.05, upper tail = 0.05)</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>t_crit_one <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>t_crit_one</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 3.</strong> We use <code>qt(0.975, ...)</code> to get the critical value for a <strong>95%</strong> confidence interval. Why 0.975 rather than 0.95?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="confidence-intervals-for-beta_1-and-beta_0-lec-06" class="level2">
-<h2 class="anchored" data-anchor-id="confidence-intervals-for-beta_1-and-beta_0-lec-06">5. Confidence Intervals for <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_0\)</span> (Lec 06)</h2>
-<p>From Lecture 6, the <span class="math inline">\(100(1-\alpha)\%\)</span> confidence intervals are:</p>
-<p><span class="math display">\[\widehat{\beta}_1 \pm t_{1-\alpha/2,\, n-2} \cdot \text{SE}(\widehat{\beta}_1), \qquad \text{SE}(\widehat{\beta}_1) = \left(\frac{\text{MSE}}{S_{xx}}\right)^{1/2}\]</span></p>
-<p><span class="math display">\[\widehat{\beta}_0 \pm t_{1-\alpha/2,\, n-2} \cdot \text{SE}(\widehat{\beta}_0), \qquad \text{SE}(\widehat{\beta}_0) = \left[\text{MSE}\!\left(\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}\right)\right]^{1/2}\]</span></p>
-<section id="manual-calculation" class="level3">
-<h3 class="anchored" data-anchor-id="manual-calculation">5.1 Manual Calculation</h3>
-<p>Apply the formulas above to compute SE values and confidence intervals by hand, using the quantities extracted in Section 2.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with SE of beta_1 hat</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>se_b1 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with SE of beta_0 hat</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>se_b0 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"SE(β̂₁):"</span>, <span class="fu">round</span>(se_b1, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"SE(β̂₀):"</span>, <span class="fu">round</span>(se_b0, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with confidence interval for beta 1</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>CI_b1_95 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with confidence interval for b0</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>CI_b0_95 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"95% CI for β₁: ("</span>, <span class="fu">round</span>(CI_b1_95[<span class="dv">1</span>], <span class="dv">3</span>), <span class="st">","</span>, <span class="fu">round</span>(CI_b1_95[<span class="dv">2</span>], <span class="dv">3</span>), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"95% CI for β₀: ("</span>, <span class="fu">round</span>(CI_b0_95[<span class="dv">1</span>], <span class="dv">3</span>), <span class="st">","</span>, <span class="fu">round</span>(CI_b0_95[<span class="dv">2</span>], <span class="dv">3</span>), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="verification-with-confint" class="level3">
-<h3 class="anchored" data-anchor-id="verification-with-confint">5.2 Verification with <code>confint()</code></h3>
-<p>Verify that your manual CIs match the output below.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fit, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 4.</strong> Interpret the 95% CI for <span class="math inline">\(\beta_1\)</span> in context. Does the interval contain 0? What does that tell you about the relationship between weight and fuel efficiency?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<p>Now complete the chunk below to construct a <strong>90% confidence interval</strong> for <span class="math inline">\(\beta_1\)</span>. Recall that a 90% CI uses <code>qt(0.95, ...)</code> because <span class="math inline">\(1 - \alpha/2 = 0.95\)</span> when <span class="math inline">\(\alpha = 0.10\)</span>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with critical value for 90% conf interval</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>t_crit_90 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with 90% confidence interval formula</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>CI_b1_90 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"90% CI for β₁: ("</span>, <span class="fu">round</span>(CI_b1_90[<span class="dv">1</span>], <span class="dv">3</span>), <span class="st">","</span>, <span class="fu">round</span>(CI_b1_90[<span class="dv">2</span>], <span class="dv">3</span>), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 5.</strong> Compare the 90% and 95% CIs for <span class="math inline">\(\beta_1\)</span>. Which is wider? What is the trade-off between a higher confidence level and the width of the interval?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="hypothesis-testing-lec-06" class="level2">
-<h2 class="anchored" data-anchor-id="hypothesis-testing-lec-06">6. Hypothesis Testing (Lec 06)</h2>
-<p>For each test below: (1) compute the test statistic <span class="math inline">\(t^*\)</span>, (2) find the critical value using <code>qt()</code>, and (3) compare them to make your decision. We reject <span class="math inline">\(H_0\)</span> when <span class="math inline">\(|t^*|\)</span> exceeds the critical value (two-sided) or <span class="math inline">\(t^*\)</span> falls past the one-sided cutoff.</p>
-<section id="two-sided-test-h_0-beta_1-0" class="level3">
-<h3 class="anchored" data-anchor-id="two-sided-test-h_0-beta_1-0">6.1 Two-Sided Test: <span class="math inline">\(H_0: \beta_1 = 0\)</span></h3>
-<p>The test statistic from Lecture 6 is:</p>
-<p><span class="math display">\[t^* = \frac{\widehat{\beta}_1 - 0}{\text{SE}(\widehat{\beta}_1)} \sim t_{n-2} \quad \text{under } H_0\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with test statistic</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>t_star_b1 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Two-sided critical value at alpha = 0.05</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>t_crit_two <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test statistic t*   ="</span>, <span class="fu">round</span>(t_star_b1, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Critical value ±t*  ="</span>, <span class="fu">round</span>(t_crit_two, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Reject H0?"</span>, <span class="fu">abs</span>(t_star_b1) <span class="sc">&gt;</span> t_crit_two, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 6.</strong> At <span class="math inline">\(\alpha = 0.05\)</span>, do you reject <span class="math inline">\(H_0: \beta_1 = 0\)</span>? State your conclusion in context.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="reading-summary-output" class="level3">
-<h3 class="anchored" data-anchor-id="reading-summary-output">6.2 Reading <code>summary()</code> Output</h3>
-<p>R’s <code>summary()</code> reports the <span class="math inline">\(t\)</span>-value for each coefficient automatically. Use the critical value <code>t_crit_two</code> you already computed to make the reject/fail-to-reject decision for the intercept.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 7.</strong> Verify that the <span class="math inline">\(t\)</span>-value in the <code>wt</code> row matches your manual calculation above. Then state what hypothesis the <span class="math inline">\(t\)</span>-value for the <code>(Intercept)</code> row is testing, and use the critical value approach to decide whether to reject it at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="one-sided-test-h_1-beta_1-0" class="level3">
-<h3 class="anchored" data-anchor-id="one-sided-test-h_1-beta_1-0">6.3 One-Sided Test: <span class="math inline">\(H_1: \beta_1 &lt; 0\)</span></h3>
-<p>A car engineer argues that heavier cars always have <strong>lower</strong> fuel efficiency. Test this directional claim:</p>
-<p><span class="math display">\[H_0: \beta_1 = 0 \quad \text{vs.} \quad H_1: \beta_1 &lt; 0\]</span></p>
-<p>We reject <span class="math inline">\(H_0\)</span> at level <span class="math inline">\(\alpha\)</span> when <span class="math inline">\(t^* &lt; -t_{1-\alpha,\, n-2}\)</span>.</p>
-<p>Notice that the critical value shifts because all of <span class="math inline">\(\alpha\)</span> is placed in one tail instead of being split between two.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with critical value</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>t_crit_left <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test statistic t*   ="</span>, <span class="fu">round</span>(t_star_b1, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Critical value      ="</span>, <span class="fu">round</span>(t_crit_left, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Reject H0?"</span>, t_star_b1 <span class="sc">&lt;</span> t_crit_left, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="test-against-a-non-zero-null" class="level3">
-<h3 class="anchored" data-anchor-id="test-against-a-non-zero-null">6.4 Test Against a Non-Zero Null</h3>
-<p>A previous study suggested that each additional 1000 lbs reduces mpg by exactly <strong>6 miles per gallon</strong>. Test whether our data are consistent with this claim:</p>
-<p><span class="math display">\[H_0: \beta_1 = -6 \quad \text{vs.} \quad H_1: \beta_1 \neq -6\]</span></p>
-<p>The only change from Section 6.1 is that the null value in the numerator is <span class="math inline">\(-6\)</span> instead of <span class="math inline">\(0\)</span>: <span class="math inline">\(t^* = (\widehat{\beta}_1 - \beta_{1,0}) / \text{SE}(\widehat{\beta}_1)\)</span>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>beta10 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">6</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with (b1 - beta10) / se_b1</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>t_star_nz <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace NULL with qt(0.975, df = n - 2)</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>t_crit_nz <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Test statistic:"</span>, <span class="fu">round</span>(t_star_nz, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Critical value:"</span>, <span class="fu">round</span>(t_crit_nz, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Reject H0?"</span>, <span class="fu">abs</span>(t_star_nz) <span class="sc">&gt;</span> t_crit_nz, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 8.</strong> At <span class="math inline">\(\alpha = 0.05\)</span>, do you reject <span class="math inline">\(H_0: \beta_1 = -6\)</span>? What does this conclusion say about the previous study’s claim?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="submission-instructions" class="level1">
-<h1>Submission Instructions</h1>
-<p>Before submitting, knit your completed lab to PDF:</p>
-<ol type="1">
-<li>At the top of the file, confirm the output format includes <code>pdf_document: default</code> in the YAML header.</li>
-<li>Click the <strong>Knit</strong> button in RStudio (or use Ctrl/Cmd + Shift + K).</li>
-<li>Review the PDF to confirm all plots, computed values, and written answers appear correctly.</li>
-<li>Upload the PDF to <strong>Gradescope</strong> under the Lab 3 assignment.</li>
-</ol>
+<p><a href="Lab3/PSTAT100_Lab3.pdf" class="btn btn-primary" target="_blank">Download Lab 3 PDF</a></p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1121,7 +735,7 @@ Note
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

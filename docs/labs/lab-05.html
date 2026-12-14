@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 5: Simple and Multiple Linear Regression with Categorical Predictors – PSTAT 126</title>
+<title>Lab 5: Kernel Methods – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -80,7 +45,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,35 +74,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,7 +85,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -330,27 +266,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -360,38 +285,16 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">1. Data overview</a></li>
-  <li><a href="#simple-linear-regression" id="toc-simple-linear-regression" class="nav-link" data-scroll-target="#simple-linear-regression">2. Simple linear regression</a></li>
-  <li><a href="#exploring-the-categorical-predictor" id="toc-exploring-the-categorical-predictor" class="nav-link" data-scroll-target="#exploring-the-categorical-predictor">3. Exploring the categorical predictor</a>
-  <ul class="collapse">
-  <li><a href="#why-categorical-predictors-need-special-treatment" id="toc-why-categorical-predictors-need-special-treatment" class="nav-link" data-scroll-target="#why-categorical-predictors-need-special-treatment">Why categorical predictors need special treatment</a></li>
-  </ul></li>
-  <li><a href="#creating-a-dummy-variable" id="toc-creating-a-dummy-variable" class="nav-link" data-scroll-target="#creating-a-dummy-variable">4. Creating a dummy variable</a></li>
-  <li><a href="#multiple-linear-regression-with-a-dummy-variable" id="toc-multiple-linear-regression-with-a-dummy-variable" class="nav-link" data-scroll-target="#multiple-linear-regression-with-a-dummy-variable">5. Multiple linear regression with a dummy variable</a>
-  <ul class="collapse">
-  <li><a href="#what-the-model-equation-looks-like-for-each-group" id="toc-what-the-model-equation-looks-like-for-each-group" class="nav-link" data-scroll-target="#what-the-model-equation-looks-like-for-each-group">What the model equation looks like for each group</a></li>
-  <li><a href="#interpreting-each-coefficient" id="toc-interpreting-each-coefficient" class="nav-link" data-scroll-target="#interpreting-each-coefficient">Interpreting each coefficient</a></li>
-  </ul></li>
-  <li><a href="#using-factor-as-a-shortcut" id="toc-using-factor-as-a-shortcut" class="nav-link" data-scroll-target="#using-factor-as-a-shortcut">6. Using <code>factor()</code> as a shortcut</a></li>
-  <li><a href="#visualizing-the-fitted-model" id="toc-visualizing-the-fitted-model" class="nav-link" data-scroll-target="#visualizing-the-fitted-model">7. Visualizing the fitted model</a></li>
-  <li><a href="#submission-instructions" id="toc-submission-instructions" class="nav-link" data-scroll-target="#submission-instructions">Submission Instructions</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-05.html">Lab 5</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 5: Simple and Multiple Linear Regression with Categorical Predictors</h1>
-<p class="subtitle lead">PSTAT 126</p>
+<h1 class="title">Lab 5: Kernel Methods</h1>
+<p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
 
@@ -418,240 +321,12 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Download the <code>.Rmd</code> file below, open it in RStudio, and work through the exercises inside.</p>
+<p>Open the interactive lab below in your browser.</p>
 </div>
 </div>
-<p><a href="lab5.Rmd" class="btn btn-primary" download="lab5.Rmd">Download lab5.Rmd</a></p>
-<section id="learning-goals" class="level2">
-<h2 class="anchored" data-anchor-id="learning-goals">Learning goals</h2>
-<p>In this lab we use the <code>hbr_maples</code> dataset from the <code>lterdatasampler</code> package to practice simple and multiple linear regression.</p>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lterdatasampler)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="data-overview" class="level2">
-<h2 class="anchored" data-anchor-id="data-overview">1. Data overview</h2>
-<p>The <code>hbr_maples</code> dataset contains measurements of sugar maple (<em>Acer saccharum</em>) seedlings collected at Hubbard Brook Experimental Forest in New Hampshire during 2003 and 2004. The site is part of the Long Term Ecological Research (LTER) network.</p>
-<p>The data come from a classic acid-rain study. Decades of acid rain have depleted calcium from northeastern forest soils, harming sugar maple regeneration. Researchers added calcium to one watershed (W1) and left a second watershed as an untreated reference to study the effect on seedling health.</p>
-<p>We focus on three variables:</p>
-<ul>
-<li><code>stem_dry_mass</code>: seedling stem dry mass in grams</li>
-<li><code>corrected_leaf_area</code>: total leaf area in cm²</li>
-<li><code>watershed</code>: which watershed the seedling was sampled in. The two levels are <code>"Reference"</code> (untreated control) and <code>"W1"</code> (calcium-treated).</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>maples <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(hbr_maples[, <span class="fu">c</span>(<span class="st">"stem_dry_mass"</span>, <span class="st">"corrected_leaf_area"</span>, <span class="st">"watershed"</span>)])</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(maples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(maples)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(maples<span class="sc">$</span>watershed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="simple-linear-regression" class="level2">
-<h2 class="anchored" data-anchor-id="simple-linear-regression">2. Simple linear regression</h2>
-<p>We begin by examining the relationship between leaf area and stem dry mass.</p>
-<p>Seedlings with more leaf area can photosynthesize more, so we expect larger leaf area to be associated with greater stem mass. The proposed model is</p>
-<p><span class="math display">\[
-\text{stem\_dry\_mass}_i = \beta_0 + \beta_1 \cdot \text{corrected\_leaf\_area}_i + \varepsilon_i,
-\quad \varepsilon_i \overset{\text{iid}}{\sim} N(0,\sigma^2).
-\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maples, <span class="fu">aes</span>(<span class="at">x =</span> corrected_leaf_area, <span class="at">y =</span> stem_dry_mass)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Sugar Maple Seedling: Stem Mass vs Leaf Area"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Corrected Leaf Area"</span> <span class="sc">~</span> (cm<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stem Dry Mass (g)"</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 1.</strong> Does the relationship look approximately linear?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>slr <span class="ot">&lt;-</span> <span class="fu">lm</span>(stem_dry_mass <span class="sc">~</span> corrected_leaf_area, <span class="at">data =</span> maples)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(slr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 2.</strong> What is the interpretation of <span class="math inline">\(\hat{\beta}_0\)</span>? Is this estimate scientifically meaningful?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 3.</strong> What is the interpretation of <span class="math inline">\(\hat{\beta}_1\)</span>? Complete this sentence: “A one-cm² increase in leaf area is associated with a _______ gram change in expected stem dry mass, on average.”</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maples, <span class="fu">aes</span>(<span class="at">x =</span> corrected_leaf_area, <span class="at">y =</span> stem_dry_mass)) <span class="sc">+</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Simple Linear Regression: stem_dry_mass ~ corrected_leaf_area"</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Corrected Leaf Area"</span> <span class="sc">~</span> (cm<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stem Dry Mass (g)"</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-</section>
-<section id="exploring-the-categorical-predictor" class="level2">
-<h2 class="anchored" data-anchor-id="exploring-the-categorical-predictor">3. Exploring the categorical predictor</h2>
-<p>Before extending the model, we examine whether stem dry mass differs between the reference and calcium-treated watersheds.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maples, <span class="fu">aes</span>(<span class="at">x =</span> corrected_leaf_area, <span class="at">y =</span> stem_dry_mass, <span class="at">color =</span> watershed)) <span class="sc">+</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Stem Mass vs Leaf Area, Colored by Watershed"</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Corrected Leaf Area"</span> <span class="sc">~</span> (cm<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stem Dry Mass (g)"</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Watershed"</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 4.</strong> Based on the scatter plot, does it appear that seedlings in the W1 (calcium-treated) watershed tend to be larger than seedlings in the Reference watershed for the same leaf area?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<section id="why-categorical-predictors-need-special-treatment" class="level3">
-<h3 class="anchored" data-anchor-id="why-categorical-predictors-need-special-treatment">Why categorical predictors need special treatment</h3>
-<p>Regression models require numeric inputs. The variable <code>watershed</code> takes string values <code>"Reference"</code> and <code>"W1"</code>. We cannot substitute a string into the linear equation. If we assigned numbers arbitrarily (say, Reference <span class="math inline">\(= 1\)</span>, W1 <span class="math inline">\(= 2\)</span>), those numbers would carry no inherent meaning.</p>
-<p>The standard solution is to create <strong>dummy variables</strong>: binary (0/1) indicators, one for each category level except one.</p>
-<hr>
-</section>
-</section>
-<section id="creating-a-dummy-variable" class="level2">
-<h2 class="anchored" data-anchor-id="creating-a-dummy-variable">4. Creating a dummy variable</h2>
-<p>For a categorical variable with <span class="math inline">\(k\)</span> levels, we create <span class="math inline">\(k - 1\)</span> dummy variables. One level is designated the <strong>reference category</strong>. When all dummies equal 0, the observation belongs to the reference group.</p>
-<p>Here <span class="math inline">\(k = 2\)</span>, so we need <span class="math inline">\(k - 1 = 1\)</span> dummy variable. We choose <code>"Reference"</code> as the reference category and define:</p>
-<p><span class="math display">\[
-D_{W1} = \begin{cases} 1 &amp; \text{if the seedling is from the W1 watershed} \\ 0 &amp; \text{if the seedling is from the Reference watershed} \end{cases}
-\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Use ifelse() to create the dummy variable trt_W1.</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># It should equal 1 for W1 seedlings and 0 for Reference seedlings.</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>maples<span class="sc">$</span>trt_W1 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(maples<span class="sc">$</span>watershed <span class="sc">==</span> ___, ___, ___)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(maples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Cross-tabulate watershed against trt_W1 to confirm the encoding.</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(maples<span class="sc">$</span>___, maples<span class="sc">$</span>___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 5.</strong> For a seedling from the Reference watershed, what is the value of <code>trt_W1</code>?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 6.</strong> Why do we only need one dummy variable to represent two watershed groups? In general, if a categorical variable has <span class="math inline">\(k\)</span> levels, how many dummy variables do we need?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="multiple-linear-regression-with-a-dummy-variable" class="level2">
-<h2 class="anchored" data-anchor-id="multiple-linear-regression-with-a-dummy-variable">5. Multiple linear regression with a dummy variable</h2>
-<p>The multiple linear regression model is</p>
-<p><span class="math display">\[
-\text{stem\_dry\_mass}_i
-  = \beta_0
-  + \beta_1 \cdot \text{corrected\_leaf\_area}_i
-  + \beta_2 \cdot D_{W1,i}
-  + \varepsilon_i,
-\quad \varepsilon_i \overset{\text{iid}}{\sim} N(0,\sigma^2).
-\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Fit a multiple linear regression model with stem_dry_mass as the</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># response and corrected_leaf_area and trt_W1 as predictors.</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>mlr <span class="ot">&lt;-</span> <span class="fu">lm</span>(___ <span class="sc">~</span> ___ <span class="sc">+</span> ___, <span class="at">data =</span> maples)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mlr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="what-the-model-equation-looks-like-for-each-group" class="level3">
-<h3 class="anchored" data-anchor-id="what-the-model-equation-looks-like-for-each-group">What the model equation looks like for each group</h3>
-<p>Substituting the dummy values for each group shows that this model fits a <strong>separate intercept</strong> for each watershed while <strong>sharing one slope</strong> for leaf area.</p>
-<p><strong>Reference watershed</strong> (<span class="math inline">\(D_{W1} = 0\)</span>): <span class="math display">\[
-E[\text{stem\_dry\_mass}] = \beta_0 + \beta_1 \cdot \text{corrected\_leaf\_area}.
-\]</span></p>
-<p><strong>W1 watershed</strong> (<span class="math inline">\(D_{W1} = 1\)</span>): <span class="math display">\[
-E[\text{stem\_dry\_mass}] = (\beta_0 + \beta_2) + \beta_1 \cdot \text{corrected\_leaf\_area}.
-\]</span></p>
-</section>
-<section id="interpreting-each-coefficient" class="level3">
-<h3 class="anchored" data-anchor-id="interpreting-each-coefficient">Interpreting each coefficient</h3>
-<blockquote class="blockquote">
-<p><strong>Question 7.</strong> What is the interpretation of <span class="math inline">\(\hat{\beta}_0\)</span>? Be specific about which watershed and which leaf area value this applies to.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 8.</strong> What is the interpretation of <span class="math inline">\(\hat{\beta}_1\)</span>? Complete this sentence: “Holding watershed constant, a one-cm² increase in leaf area is associated with a _______ gram change in expected stem dry mass, on average.”</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 9.</strong> What is the interpretation of <span class="math inline">\(\hat{\beta}_2\)</span>? Complete this sentence: “Compared to a Reference watershed seedling with the same leaf area, a W1 watershed seedling is expected to have a stem dry mass that is _______ grams _______ (higher/lower), on average.”</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 10.</strong> Is the sign of <span class="math inline">\(\hat{\beta}_2\)</span> consistent with what you would expect from the calcium addition experiment? Explain briefly.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="using-factor-as-a-shortcut" class="level2">
-<h2 class="anchored" data-anchor-id="using-factor-as-a-shortcut">6. Using <code>factor()</code> as a shortcut</h2>
-<p>Instead of creating the dummy by hand, R automatically creates it when a variable is a <code>factor</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Fit the same model using factor(watershed) in place of trt_W1.</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>mlr_factor <span class="ot">&lt;-</span> <span class="fu">lm</span>(stem_dry_mass <span class="sc">~</span> corrected_leaf_area <span class="sc">+</span> ___, <span class="at">data =</span> maples)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mlr_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Compare the coefficient estimates from <code>mlr</code> and <code>mlr_factor</code>. They should be identical.</p>
-<blockquote class="blockquote">
-<p><strong>Question 11.</strong> Which level of <code>watershed</code> did R choose as the reference category when using <code>factor(watershed)</code>? How can you tell from the output?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="visualizing-the-fitted-model" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-the-fitted-model">7. Visualizing the fitted model</h2>
-<p>A model with one continuous and one categorical predictor produces <strong>parallel regression lines</strong> — one for each watershed.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Extract fitted values from your mlr model (complete Section 5 first).</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>maples<span class="sc">$</span>fitted_mlr <span class="ot">&lt;-</span> <span class="fu">fitted</span>(___)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maples, <span class="fu">aes</span>(<span class="at">x =</span> corrected_leaf_area, <span class="at">y =</span> stem_dry_mass, <span class="at">color =</span> watershed)) <span class="sc">+</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fitted_mlr), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Multiple Linear Regression: Parallel Lines by Watershed"</span>,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Corrected Leaf Area"</span> <span class="sc">~</span> (cm<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stem Dry Mass (g)"</span>,</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Watershed"</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 12.</strong> Why are the two regression lines parallel? What feature of the model equation produces this result?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="submission-instructions" class="level2">
-<h2 class="anchored" data-anchor-id="submission-instructions">Submission Instructions</h2>
-<p>Before submitting, knit your completed lab to PDF:</p>
-<ol type="1">
-<li>At the top of the file, confirm the output format includes <code>pdf_document</code> in the YAML header.</li>
-<li>Click the <strong>Knit</strong> button in RStudio (or use Ctrl/Cmd + Shift + K).</li>
-<li>Review the PDF to confirm all plots, computed values, and written answers appear correctly.</li>
-<li>Upload the PDF to <strong>Gradescope</strong> under the Lab 5 assignment.</li>
-</ol>
+<p><a href="Lab5/kernel_exercises.html" class="btn btn-primary" target="_blank">Open Lab 5</a></p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1060,7 +735,7 @@ E[\text{stem\_dry\_mass}] = (\beta_0 + \beta_2) + \beta_1 \cdot \text{corrected\
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -1,6 +1,6 @@
 ---
 title: "Assignments"
-subtitle: "PSTAT 126 — Fall 2026"
+subtitle: "PSTAT 100 — Winter 2027"
 toc: false
 ---
 
@@ -18,48 +18,33 @@ toc: false
   </thead>
   <tbody>
 
-    <tr class="week-row"><td colspan="5">Optional</td></tr>
-    <tr>
-      <td><a href="https://docs.google.com/document/d/1Pof9S4uuy5uUBTCQY95d5jJpExjRXXVdpZA2zfaQZAI/edit?usp=sharing">Late Pass Questionnaire #1</a></td>
-      <td class="date-cell">Mon, Sep 28</td>
-      <td class="date-cell">Sat, Oct 3</td>
-      <td><a href="https://www.gradescope.com/courses/1392258/assignments/8711953">Submission Portal</a></td>
-      <td><span class="sub-topic" style="color:#2e7d32;font-size:0.85rem">Optional Assignmnet. Complete to receive a late pass for a future HW assignment</span></td>
-    </tr>
-    <tr>
-      <td><a href="https://docs.google.com/document/d/1i98S-nAKDZVmXBWezBcUOK0pKUZmLzxD_Lv62Qbxr_s/edit?usp=sharing">Late Pass Questionnaire #2</a></td>
-      <td class="date-cell">Mon, Nov 2</td>
-      <td class="date-cell">Sat, Nov 7</td>
-      <td><a href="https://www.gradescope.com/courses/1392258/assignments/8987499/">Submission Portal</a></td>
-      <td><span class="sub-topic" style="color:#2e7d32;font-size:0.85rem">Optional Assignmnet. Complete to receive a late pass for a future HW assignment</span></td>
-    </tr>
     <tr class="week-row"><td colspan="5">Homework</td></tr>
     <tr>
-      <td><a href="hw/hw-01.html">Homework 1</a></td>
-      <td class="date-cell"></td>
-      <td class="date-cell">Fri, Oct 17</td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><a href="hw/hw-02.html">Homework 2</a></td>
-      <td class="date-cell"></td>
-      <td class="date-cell"></td>
-      <td></td>
+      <td>Homework 1</td>
+      <td class="date-cell">Tue, Jan 12</td>
+      <td class="date-cell">Sat, Jan 23</td>
+      <td><a href="https://www.gradescope.com">Gradescope</a></td>
       <td></td>
     </tr>
     <tr>
-      <td><a href="hw/hw-03.html">Homework 3</a></td>
-      <td class="date-cell"></td>
-      <td class="date-cell"></td>
-      <td></td>
+      <td>Homework 2</td>
+      <td class="date-cell">Tue, Jan 26</td>
+      <td class="date-cell">Sat, Feb 6</td>
+      <td><a href="https://www.gradescope.com">Gradescope</a></td>
       <td></td>
     </tr>
     <tr>
-      <td><a href="hw/hw-04.html">Homework 4</a></td>
-      <td class="date-cell"></td>
-      <td class="date-cell"></td>
+      <td>Homework 3</td>
+      <td class="date-cell">Tue, Feb 9</td>
+      <td class="date-cell">Sat, Feb 20</td>
+      <td><a href="https://www.gradescope.com">Gradescope</a></td>
       <td></td>
+    </tr>
+    <tr>
+      <td>Homework 4</td>
+      <td class="date-cell">Tue, Feb 23</td>
+      <td class="date-cell">Sat, Mar 6</td>
+      <td><a href="https://www.gradescope.com">Gradescope</a></td>
       <td></td>
     </tr>
 

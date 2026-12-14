@@ -1,0 +1,1593 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Density estimation and smoothing"
+format:
+    revealjs:
+        theme: [default, ../../styles.scss]
+        smaller: true
+        slide-number: true
+        preview-links: auto
+        scrollable: true
+        width: 1280
+        embed-resources: true
+        html-math-method: katex
+        footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+        logo: ""
+        title-slide-attributes:
+            data-background-color: "#003660"
+knitr:
+    opts_chunk:
+        fig.align: center
+execute:
+    eval: true
+    echo: true
+---
+
+```{r}
+#| echo: false
+#| output: false
+library(tidyverse)
+library(KernSmooth)
+library(locfit)
+library(mclust)
+```
+
+```{r, echo=FALSE}
+library(tidyverse)
+
+air <- read_csv('data/air.csv')
+air <- air |> rename(all_of(c(PM25_98pct = "PM2.5...7",
+                              PM25_mean = "PM2.5...8",
+                              NO2_98pct = "NO2...3",
+                              NO2_mean = "NO2...4")))
+
+pmdata <- air |> select(PM25_mean, City, State, Year) |>
+  drop_na()
+```
+
+## Density estimation and smoothing
+
+* **Density estimation**
+    + Kernel density estimation (KDE)
+    + Non-Gaussian kernels
+    + Multivariate KDE
+    + Mixture models
+
+* **Smoothing**
+    + Kernel smoothing
+    + Choice of kernel
+
+* **Choosing the bandwidth**
+    + Bias–variance tradeoff
+    + Cross-validation
+
+## Variation in one variable
+
+**Variation** in data is the _**tendency of values to change from measurement to measurement**_.
+
+For example, the following observations from your mini project data are around 8 $\mu g/m^3$, but each one is different.
+
+```{r}
+#| tags: []
+print(pmdata, n=10)
+```
+
+*What does it mean to ask what 'type' of variation there is in this data?*
+
+## Questions about variation
+
+There aren't exact types of variation, but here are some useful questions:
+
+* (**Common**) Which values are most common?
+
+* (**Rare**) Which values are rare?
+
+* (**Spread**) How spread out are the values and how are they spread out?
+
+* (**Skew**) Are extreme values present on one side more than the other?
+
+These questions often lead the way to more focused ones.
+
+## Air quality
+
+The following histogram shows the distribution of PM 2.5 concentrations across all 200 cities and 20 years.
+
+```{r}
+#| output-location: slide
+pmdata |> 
+  ggplot() + geom_histogram(aes(x=PM25_mean)) + 
+  theme_bw(base_size=16)
+```
+
+## Air quality
+
+It shows several statistical properties of the data related to variation:
+
+* The **common** values have the highest bars -- values between roughly 6 and 14.
+
+* Values under 4 and over 18 are **rare**, accounting for under 5% of the data.
+
+* Values are **concentrated** between 4 and 18, but are **spread** from 2 to 52.
+
+* The **shape** is pretty symmetric but a little more spread out to the right ("right skew").
+
+## Question refinement
+
+*New question:* The national standard is 12 micrograms per cubic meter. Over 1,000 measurements exceeded this. Was it just a few cities, or more widespread?
+
+```{r}
+#| echo: true
+#| output-location: slide
+
+nyears_over12 <- pmdata |> 
+  group_by(City, State) |> 
+  summarize(count = sum(PM25_mean > 12))
+
+nyears_over12 |> 
+  ggplot() + geom_histogram(aes(x=count), bins=15) + 
+  xlab("Number of years over 12ppm") + 
+  ylab("Number of cities") + 
+  theme_bw()
+
+```
+## Question refinement
+
+```{r, echo=TRUE}
+mean(nyears_over12$count > 0)
+```
+
+
+Many cities exceeded the standard at some point in time: over 70% of the cities in the dataset. So it was more widespread, but these were the worst:
+
+```{r}
+nyears_over12 |> arrange(desc(count))
+```
+
+## Further questions
+
+How many cities exceed the benchmark each year? Does this change from year to year?
+
+::: {.columns}
+
+::: {.column width=55%}
+```{r, echo=TRUE}
+pmdata |> 
+  ggplot(aes(x = PM25_mean, fill = factor(Year))) +
+  geom_histogram(position = "identity", 
+                alpha = 0.7,
+                bins = 30) +
+  scale_x_continuous(name = "Weighted annual average PM 2.5") +
+  scale_y_continuous(name = "count") +
+  labs(fill = "Year")
+```
+:::
+
+::: {.column width=40%}
+There are a lot of years and it's hard to see anything with all the overlapping bars.
+
+* Generally avoid stacking histograms.
+* Use density plots instead.
+:::
+
+:::
+
+## Further questions
+
+Visually, it's a lot easier to distinguish overlapping lines than overlapping bars. Smoothing out the histogram produces this:
+
+::: {.columns}
+
+::: {.column width=60%}
+```{r}
+pmdata |> ggplot(aes(x = PM25_mean, color = factor(Year))) +
+  geom_density(
+    adjust = 1.5,
+    alpha = 0.5,
+  ) +
+  xlab("Weighted annual average PM 2.5") +
+  xlim(c(0, 55)) +
+  ylab("Density") + theme_bw(base_size=16)
+```
+:::
+
+::: {.column width=40%}
+This shows that *both* the variation in PM 2.5 *and* the typical values are diminishing over time.
+
+* suggests fewer cities exceed the EPA standard (12 $\mu g/m^3$) over time
+* a few outliers in some early year
+* not the best presentation graphic, but useful exploratory graphic
+:::
+
+:::
+
+## Further questions
+
+```{r}
+library(colorspace)
+pmdata |> ggplot(aes(x = PM25_mean, color = Year, group=Year)) +
+  geom_density(
+    adjust = 1.5,
+    alpha = 0.5,
+  ) +
+  xlab("Weighted annual average PM 2.5") +
+  xlim(c(0, 25)) +
+  ylab("Density") + theme_bw(base_size=16) +
+  colorspace::scale_color_continuous_sequential(palette="Viridis")
+```
+
+## Further questions
+
+This might get the message across better:
+
+```{r}
+library(colorspace)
+pmdata |> 
+  mutate(Year = ymd(paste0(Year, "-01-01"))) |>
+  ggplot(aes(y = PM25_mean, x=Year)) +
+  ggdist::stat_dist_interval(.width=c(0.5, 0.75)) +
+  ylab("Weighted annual average PM 2.5") +
+  xlab("Year") + theme_bw(base_size=16) 
+```
+
+
+## Further questions {.smaller}
+
+::: {.columns}
+
+::: {.column width=50%}
+This is also effective.
+
+```{r}
+# First create the summarized data
+plot_data <- pmdata %>% 
+  filter(PM25_mean > 12) %>%
+  group_by(Year) %>%
+  summarise(`Number of Cities` = n()) %>%
+  ungroup()
+
+# Create the plot with both points and lines
+plot_data |> ggplot(aes(x = Year, y = `Number of Cities`)) +
+  geom_point() +  geom_line(alpha = 0.4) +  
+  labs(x = "Year", y = "Number of cities exceeding EPA standard") +
+  theme_bw(base_size=16)
+```
+:::
+
+::: {.column width=50%}
+And here are the outlying values with large PM25:
+
+```{r}
+pmdata |> filter(PM25_mean > 30)
+```
+:::
+
+:::
+
+## Density estimates
+
+All of the above has amounted to exploration of the distribution of PM 2.5 values across years and cities. 
+
+
+*Density estimates* provide smooth approximations of distributions:
+
+```{r}
+#| output-location: slide
+#| code-line-numbers: "4-5"
+library(ggplot2)
+
+# Create the plot with both line and filled density
+ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_density(alpha = 0.5, fill = "blue", col="black") +
+  scale_x_continuous(
+    name = "Weighted annual average PM 2.5",
+    limits = c(0, 55)  
+  ) +
+  scale_y_continuous(
+    name = "Density",
+    trans = "sqrt"
+  ) 
+```
+
+These are useful tools for answering questions about variation. Relative to the histogram:
+
+* Easier to see the shape, spread, and typical values quickly.
+* Easier to compare multiple distributions.
+
+## Histograms and probability densities
+
+From 120A, a probability density/mass function, $f(y)$, has two properties:
+
+1. Nonnegative: $f(y) \geq 0$ for every $y \in \mathbb{R}$.
+2. Sums/integrates to one: $\int_\mathbb{R} f(y) dy = 1$ or $\sum_{y \in \mathbb{R}} f(y) = 1$
+
+Histograms are *almost* proper density functions: they satisfy (1) but not (2). 
+
+## A preliminary: indicator functions
+
+In what follows we're going to express the histogram mathematically as a function of data values.
+
+This will require the use of **indicator functions**, which are simply _**functions that are 1 or 0 depending on a condition**_. They are denoted like this:
+
+$$
+\mathbf{1}\{\text{condition}\} = \begin{cases} 1 &\text{ if condition is true} \\ 0 &\text{ if condition is false} \end{cases}
+$$
+
+The sum of an indicator gives a count of how many times the condition is met:
+
+$$
+\sum_i \mathbf{1}\{y_i > 0\} = \#\text{ of values that are positive}
+$$
+
+## Count scale histograms
+
+When the bar height is a count of the number of observations in each bin, the histogram is on the **count scale**. 
+
+More precisely, if the values are $y_1, \dots, y_n$, then the height of the bar for the $j$th bin $B_j = (a_j, b_j]$ is:
+$$
+\text{height}_j = \sum_{i = 1}^n \mathbf{1}\{y_i \in B_j\}
+$$ 
+
+## Count scale histograms
+
+
+Bad for comparisons: the bar heights incomparable in scale whenever the bin widths and/or sample sizes differ.
+
+```{r}
+#| output-location: column
+library(ggplot2)
+library(patchwork)  # for combining plots
+
+# Create first histogram with 15 bins
+hist1 <- ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_histogram(
+    bins = 15, alpha = 0.4, 
+    fill = "orange", color = "black"
+  ) + labs(x = "Weighted annual average PM 2.5", y = "count") +
+  theme_bw(base_size=16)
+
+# Create second histogram with 50 bins
+hist2 <- ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_histogram(
+    bins = 50, alpha = 0.4,
+    fill = "blue",color = "black"
+  ) + labs(x = "Weighted annual average PM 2.5", y = "count") +
+  theme_bw(base_size=16) + ylim(c(0, 1600))
+
+# Combine the plots side by side
+hist1 + hist2
+```
+
+
+## Density scale histograms
+
+A fix that ensures comparability of scale for any two histograms is to  <font color='red'>normalize</font> heights by bin width $b$ and sample size $n$.
+
+$$
+\text{height}_j = \color{red}{\frac{1}{nb}} \sum_{i = 1}^n \mathbf{1}\{y_i \in B_j\} \quad\text{where}\quad b = b_j - a_j
+$$
+
+Now the area under the histogram is $\sum_j b \times \text{height}_j = 1$, so we call this a **density scale** histogram, because it is a valid probability density.
+
+## Density scale histograms
+
+```{r}
+#| output-location: column
+library(ggplot2)
+library(patchwork)  # for combining plots
+
+# Create first histogram with 15 bins
+hist1 <- ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_histogram(
+    aes(y = after_stat(density)),  # scale to density
+    bins = 15, alpha = 0.4, 
+    fill = "orange", color = "black"
+  ) + labs(x = "Weighted annual average PM 2.5", y = "density") +
+  theme_bw(base_size=16)
+
+# Create second histogram with 50 bins
+hist2 <- ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_histogram(
+    aes(y = after_stat(density)),  # scale to density
+    bins = 50, alpha = 0.4,
+    fill = "blue",color = "black"
+  ) + labs(x = "Weighted annual average PM 2.5", y = "density") +
+  theme_bw(base_size=16)
+
+# Combine the plots side by side
+hist1 + hist2
+```
+
+## Why not just use a histogram?
+
+A histogram makes you choose two things that are nowhere in the data:
+
+1. the **bin width** $b$
+2. where the bins **start**, the *bin origin*
+
+Both choices change what the picture. To see this, take just the 2018 PM 2.5 values:
+
+```{r}
+pm18 <- pmdata |> filter(Year == 2018) |> pull(PM25_mean)
+
+# density-scale histogram bar heights for a given bin width and origin
+hist_bars <- function(y, b, origin = 0) {
+  lo <- origin - b * ceiling((origin - min(y)) / b)
+  h  <- hist(y, breaks = seq(lo, max(y) + b, by = b), plot = FALSE)
+  tibble(mid = h$mids, density = h$counts / (sum(h$counts) * b), bw = b)
+}
+```
+
+## Shifting the bins changes the story
+
+Same data, same bin width ($b = 2.5$), only the *starting point* of the bins moves:
+
+```{r}
+#| output-location: slide
+b <- 2.5
+shifts <- c(0, 0.25, 0.5, 0.75) * b
+
+bars <- tibble()
+for (s in shifts) {
+  bars_s <- hist_bars(pm18, b, s) |> mutate(origin = sprintf("bins start at %.2f", s))
+  bars <- bind_rows(bars, bars_s)
+}
+
+ggplot(bars, aes(x = mid, y = density)) +
+  geom_col(width = b, fill = "lightgray", color = "white") +
+  facet_wrap(~ origin, nrow = 1) +
+  coord_cartesian(xlim = c(0, 20)) +
+  labs(x = "PM 2.5 (2018)", y = "density") +
+  theme_bw(base_size = 13)
+```
+
+* In the first panel the bulk is a **broad plateau** of two comparable bars
+* In the last panel it is a **single sharp spike**
+* The apparent peak density runs from 0.19 to 0.27 -- a swing of nearly 40%
+
+Nothing about the data changed. Only an arbitrary choice did.
+
+## The bin width is arbitrary too
+
+```{r}
+#| output-location: slide
+widths <- c(0.25, 1, 2.5, 8)
+
+barsw <- tibble()
+for (w in widths) {
+  barsw <- bind_rows(barsw, hist_bars(pm18, w))
+}
+barsw <- barsw |>
+  mutate(lab = factor(sprintf("bin width = %.2f", bw),
+                      levels = sprintf("bin width = %.2f", widths)))
+
+ggplot(barsw) +
+  geom_rect(aes(xmin = mid - bw/2, xmax = mid + bw/2, ymin = 0, ymax = density),
+            fill = "lightgray", color = "white") +
+  facet_wrap(~ lab, nrow = 1, scales = "free_y") +
+  coord_cartesian(xlim = c(0, 22)) +
+  labs(x = "PM 2.5 (2018)", y = "density") +
+  theme_bw(base_size = 13)
+```
+
+* **Too narrow:** each bin holds a handful of cities, so sampling noise reads as real structure
+* **Too wide:** the distribution is flattened into a few blocks and genuine features vanish
+
+## Other things histograms handle badly
+
+* **They discard where a point falls inside its bin.** Values of 7.01 and 8.99 are treated exactly like 7.99 and 8.01.
+
+* **The estimate is a step function.** Whatever we are estimating is usually smooth, so every jump is an artifact of the method rather than a feature of the data.
+
+* **They stack badly.** Comparing groups means overlapping bars that hide one another -- which is exactly why we switched to density curves for the by-year comparison earlier.
+
+## KDE removes the bin origin
+
+Overlaying a kernel density estimate on each of the four shifted histograms:
+
+```{r}
+#| output-location: slide
+ggplot(bars, aes(x = mid, y = density)) +
+  geom_col(width = b, fill = "lightgray", color = "white") +
+  geom_density(data = tibble(x = pm18), aes(x = x), inherit.aes = FALSE,
+               color = "red", linewidth = 1) +
+  facet_wrap(~ origin, nrow = 1) +
+  coord_cartesian(xlim = c(0, 20), ylim = c(0, 0.32)) +
+  labs(x = "PM 2.5 (2018)", y = "density") +
+  theme_bw(base_size = 13)
+```
+
+The red curve is **identical in all four panels**.
+
+* There are no bins, so there is no origin to choose
+* Every observation contributes a bump centered at *its own value* rather than at a bin
+* Still need to choose a "bandwidth" (the analogue of bin width)
+
+## Smoothing
+
+**Kernel density estimates** are _**local smoothings of the density scale histogram**_.
+
+This can be seen by comparing the type of smooth curve we saw earlier with the density scale histogram.
+
+```{r}
+#| output-location: slide
+library(ggplot2)
+
+# Calculate bin width and total observations for density calculation
+bin_width <- 2
+n_obs <- nrow(pmdata)
+
+# Create the combined plot
+ggplot(pmdata, aes(x = PM25_mean)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    binwidth = bin_width,
+    fill = "lightgray",
+    color = "white",
+    size = 0.1
+  ) +
+  geom_density(
+    adjust = 4,  
+    color = "black",
+    alpha = 0.5
+  ) +
+  xlab("Average long-term PM 2.5") + ylab("Density") + 
+  xlim(c(0, 55)) + ylim(c(0, 0.15)) +
+  scale_y_continuous(trans = "sqrt") +
+  theme_minimal() 
+```
+
+## How KDE works
+
+Technically, KDE is a convolution filtering. We can try to understand it in more intuitive terms by developing the idea constructively from the density histogram in two steps.
+
+1. Do locally adaptive binning
+2. Replace counting by weighted aggregation
+
+
+## A 'local' histogram
+
+One could do a 'moving window' binning by allowing the height at $\color{red}{x}$ to be a normalization of the count *in a neighborhood of $x$ of width $b$* rather than in one of a fixed set of bins:
+
+$$
+\text{hist}_\text{local}(\color{red}{x}) = \frac{1}{nb} \sum_{i = 1}^n \mathbf{1}\left\{|x_i - \color{red}{x}| < \frac{b}{2}\right\}
+$$
+
+Let's call this a **local histogram**, because the height at any point $\color{red}{x}$ is determined relative to the exact location of $\color{red}{x}$.
+
+![](figures/local-bins.png)
+
+## Demo
+
+See `kernel_window_explorer.html`
+
+## PM 2.5 data
+
+Here's what that would look like with $b = 1$ for the air quality data:
+
+```{r}
+# output-location: slide
+
+# Create the grid and set bandwidth
+grid <- seq(0, 50, length.out = 1000)
+bw <- 1
+
+# Calculate density values - vectorized calculation for efficiency in R
+calculate_densities <- function(grid_points, data, bandwidth) {
+  clean_data <- data$PM25_mean[!is.na(data$PM25_mean)]
+  sapply(grid_points, function(g) {
+    sum(abs((g - clean_data)/(bandwidth/2)) < 1) / (bandwidth * 4280)
+  })
+}
+
+# Calculate densities
+dens <- calculate_densities(grid, pmdata, bw)
+
+# Create dataframe for plotting
+curve <- data.frame(x = grid, y = dens)
+
+# Create the plot with both area and line
+ggplot(curve, aes(x = x, y = y)) +
+  # Add filled area
+  geom_area(alpha = 0.5, fill = "skyblue") +
+  # Add line on top
+  geom_step(size = 0.5, color = "black") +
+  theme_bw(base_size=16)
+```
+
+## PM 2.5 data
+
+Zooming in reveals that this is still a step function:
+
+```{r}
+# Create the plot with both area and line
+ggplot(curve, aes(x = x, y = y)) +
+  # Add filled area
+  geom_rect(aes(xmin=x, xmax=lead(x), ymin=0, ymax=y), alpha = 0.5, fill = "skyblue") +
+  # Add line on top
+  geom_step(size = 0.5, color = "black") +
+  theme_minimal() + xlim(c(6, 15))
+```
+
+## The kernel function
+
+The local histogram is in fact a density estimate with a uniform 'kernel':
+$$
+\text{hist}_\text{local}(\color{red}{x}) = \frac{1}{n} \sum_{i = 1}^n \underbrace{\frac{1}{b}\mathbf{1}\left\{|x_i - \color{red}{x}| < \frac{b}{2}\right\}}_\text{kernel function}
+$$
+
+* uniform because the kernel function is constant about $x$
+* when $x_1, \dots, x_n$ are a random sample, this is an estimate of the population denisty 
+
+## Gaussian KDE
+
+Replacing the uniform kernel with a Gaussian kernel yields a smooth density estimate:
+$$
+\hat{f}(\color{red}{x}) = \frac{1}{n} \sum_{i = 1}^n \frac{1}{b}\varphi\left(\frac{x_i - \color{red}{x}}{b}\right)
+$$
+
+* $\varphi$ is the standard Gaussian density $\varphi(z) = \frac{1}{\sqrt{2\pi}}\exp\left\{- \frac{z^2}{2}\right\}$
+* $b$ is the smoothing 'bandwidth' (we'll come back to how to choose it at the end)
+
+In effect, the KDE curve at any point $\color{red}{x}$ is a weighted aggregation of *all* the data with weights proportional to their distance from $\color{red}{x}$.
+
+## Other kernels
+
+In general, a KDE can be computed with any appropriately normalized nonnegative kernel function $K_b(\cdot)$.
+
+$$
+\hat{f}_{K_b}(\color{red}{x}) = \frac{1}{n} \sum_{i = 1}^n K_b\left(x_i - \color{red}{x}\right)
+$$
+
+Other common kernel functions include:
+
+* triangular kernel $K(z) = 1 - |z|$
+* parabolic kernel $K(z) \propto 1 - z^2$
+* cosine kernel $K(z) \propto \cos\left(\frac{\pi z}{2}\right)$
+* circular density $K(z) \propto \exp\left\{k\cos(z)\right\}$
+* any symmetric continuous probability density function
+
+
+## Sustainability data
+
+We'll work with sustainability index data for US cities to explore density estimation further.
+
+```{r}
+sust <- read_csv('data/sustainability.csv')
+sust 
+```
+
+* 933 distinct cities 
+* indices for sustainability in enviornmental, social, and eonomic domains
+
+## Environmental sustainability index
+
+Let's use the environmental sustainability index (`Env_Domain`) initially. The distribution of environmental sustainability across cities is shown below.
+
+```{r}
+# Create histogram with density estimate
+ggplot(sust, aes(x = Env_Domain)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.02) +
+  geom_density(color = "black") +
+  theme_minimal() +
+  labs(x = "Environmental sustainability index", y = "Density")
+```
+
+## KDE bandwidth selection
+
+A common choice for Gaussian KDE bandwidth is Scott's rule: 
+
+$$
+b = 1.06 \times \hat \sigma \times n^{-1/5}
+$$
+
+```{r}
+#| output-location: slide
+n <- length(sust$Env_Domain)
+h <- 1.06 * sd(sust$Env_Domain) * n^(-1/5)
+
+# Assuming 'sust' is your dataframe and 'Env_Domain' is your column
+ggplot(sust, aes(x = Env_Domain)) +
+  geom_histogram(aes(y = after_stat(density)), 
+                 alpha = 0.5,
+                 bins = 30) +
+  geom_density(bw = h,
+               color = "black") +
+  labs(x = "Environmental sustainability index",
+       y = "Density") +
+  theme_bw(base_size=16)
+```
+
+## Other Kernels
+
+`geom_density` plots a smooth density based on itself calling the `density` function in R.
+
+```{r}
+set.seed(5309)
+
+sigma_hat <- sd(sust$Env_Domain)
+
+sust_sub <- sust |> sample_frac(0.05)
+n <- nrow(sust_sub)
+bw_scott <- 1.06 * sigma_hat * n^(-1/5)
+# Assuming 'sust' is your dataframe and 'Env_Domain' is your column
+plot_density <- function(kernel = "gaussian", bw=bw_scott) {
+  
+  sust_sub |>
+  ggplot(aes(x = Env_Domain)) +
+  geom_histogram(aes(y = after_stat(density)), 
+                 alpha = 0.5,
+                 bins = 30) +
+  geom_density(color = "black",
+               bw = bw,
+               kernel = kernel) +
+  labs(x = "",
+       y = "") +
+  theme_bw(base_size=16) + ggtitle(kernel)
+}
+
+```
+
+## 
+
+```{r}
+(plot_density("gaussian") + plot_density("rectangular", bw=0.01)) /
+(plot_density("epanechnikov") + plot_density("triangular"))
+```
+## 
+
+```{r}
+sust_sub |>
+  ggplot(aes(x = Env_Domain)) +
+  geom_density(color = "black",
+               bw = bw_scott,
+               kernel = "gaussian") +
+  geom_density(color = "red",
+               bw = bw_scott,
+               kernel = "epanechnikov") +
+  geom_density(color = "blue",
+               bw = bw_scott,
+               kernel = "triangular") +
+  labs(x = "",
+       y = "") +
+  theme_bw(base_size=16)
+
+```
+
+## 2D Histograms
+
+
+
+## Overplotting revisited
+
+Now let's estimate the joint distribution of environmental and economic sustainability indices. Here are the values:
+
+```{r}
+# Plot multivariate data
+ggplot(sust, aes(x = Env_Domain, y = Econ_Domain)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "Environmental sustainability", y = "Economic sustainability")
+```
+
+## 2D Histograms
+```{r}
+# Create 2D histogram
+ggplot(sust, aes(x = Env_Domain, y = Econ_Domain)) +
+  geom_bin2d(bins = 40) +
+  scale_fill_viridis_c() +
+  theme_minimal() +
+  labs(x = "Environmental sustainability", y = "Economic sustainability")
+```
+
+## 2D Histograms
+
+```{r}
+# Create 2D histogram
+ggplot(sust, aes(x = Env_Domain, y = Econ_Domain)) +
+  geom_hex(bins = 40) +
+  scale_fill_viridis_c() +
+  theme_minimal() +
+  labs(x = "Environmental sustainability", y = "Economic sustainability")
+```
+
+## KDE in higher 
+
+KDE can be generalized to estimating joint densities in $p$ dimensions:
+
+$$
+\hat{f}_K (\mathbf{x}) = \frac{1}{n} \sum_i |\mathbf{B}|^{-1/2} K \left(\mathbf{B^{-1/2}}(\mathbf{x} - \mathbf{x}_i)\right)
+$$
+
+* $\mathbf{x}\in\mathbb{R}^p$ is a $p$-dimensional vector
+* $K:\mathbb{R}^p \rightarrow \mathbb{R}$ is a nonnegative kernel function
+* $B$ is a $p\times p$ matrix of bandwidth parameters
+
+The usual approach is to decorrelate the variates and apply a product kernel $K(\mathbf{z}) = K_1(z_1)K_2(z_2)\cdots K_p(z_p)$ with separate bandwidths for each dimension.
+
+## Multivariate KDE
+
+```{r, echo=TRUE}
+#| output-location: slide
+
+library(MASS)
+# Multivariate KDE
+# Create prediction grid
+x1 <- seq(min(sust$Env_Domain), max(sust$Env_Domain), length.out = 100)
+x2 <- seq(min(sust$Econ_Domain), max(sust$Econ_Domain), length.out = 100)
+grid <- expand.grid(env = x1, econ = x2)
+
+# Compute 2D KDE
+kde2d_result <- kde2d(sust$Env_Domain, sust$Econ_Domain, n = 100)
+
+# Convert to data frame for plotting
+kde_df <- expand.grid(x = kde2d_result$x, y = kde2d_result$y)
+kde_df$z <- as.vector(kde2d_result$z)
+
+# Plot 2D KDE
+ggplot(kde_df, aes(x = x, y = y, fill = z)) +
+  geom_tile() +
+  scale_fill_viridis_c() +
+  theme_minimal() +
+  labs(x = "Environmental sustainability", y = "Economic sustadinability")
+
+
+```
+
+## `geom_density_2d`
+
+`geom_density_2d` calls `kde2d` and automates this process.
+
+```{r, echo=TRUE}
+sust |> ggplot() + geom_density_2d_filled(aes(x=Env_Domain, y=Econ_Domain))
+```
+
+## `geom_density_2d`
+
+- Can use `adjust` argument to reduces smoothness
+- Adjust sets the bandwidth relative to the default (scotts rule)
+- Not, the `level` is proportional to the density but can't easily be interpreted as probabilities!
+
+```{r, echo=TRUE}
+sust |> ggplot() + geom_density_2d_filled(aes(x=Env_Domain, y=Econ_Domain), adjust=1/2)
+```
+## `geom_hdr`
+
+- The `ggdensity` packages has a geom called `geom_hdr` also uses `kde2d`. 
+
+- I prefer this because it leads to direct probability interprations
+
+```{r}
+library(ggdensity)
+sust |> ggplot(aes(x=Env_Domain, y=Econ_Domain)) + 
+  geom_hdr(method = method_kde(adjust = 1.5)) + 
+  theme_bw()
+```
+
+
+## Sustainability data, revisited
+```{r}
+ggplot() +
+  geom_point(data = sust, aes(x = Econ_Domain, y = Env_Domain), alpha = 0.5, size=1/2) +
+  theme_minimal()
+```
+
+
+
+## Kernel smoothing
+
+Kernel smoothing is a technique similar to KDE used to visualize and estimate *relationships* (rather than distributions). 
+
+We'll use the GDP and life expectancy data to illustrate.
+
+```{r}
+#| output-location: slide
+# Life expectancy data
+life <- read_csv('data/life-gdp.csv') |>
+  filter(Year == 2000) |>
+  dplyr::select(`Country Name`, All, `GDP per capita`) %>%
+  mutate(log_gdp = log(`GDP per capita`),
+         life_exp = All) %>%
+  dplyr::select(country = `Country Name`, log_gdp, life_exp)
+
+# Kernel smoothing
+ksmooth_fit <- ksmooth(life$log_gdp, life$life_exp, 
+                      kernel = "normal", 
+                      bandwidth = 1)
+
+life |> ggplot() + geom_point(aes(x=log_gdp, y=life_exp)) + 
+  geom_line(aes(x=x, y=y), data=as_tibble(ksmooth_fit), col="red", size=1.2) + 
+  theme_bw(base_size=16)
+```
+
+## The method
+
+The technique consists in estimating trend by local weighted averaging; a kernel function is used to determine the exact weights.
+
+$$
+\hat{y}(x) = \frac{\sum_i K_b (x_i - x) y_i}{\sum_j K_b(x_j - x)} = \sum_i w_i y_i
+$$
+where $w_i = \frac{K_b(x_i - x)}{\sum_j K_b(x_j - x)}$ so that $\sum_i w_i = 1$
+
+
+
+
+<center>![](figures/kernel-smoothing-1.PNG){width=50%}</center>
+
+
+$\hat y(x)$ is a weighted average of the y values, weighted toward the observations with the most similar x's!
+
+
+## Choice of kernel
+
+`ksmooth` offers two kernels: `"box"` (uniform) and `"normal"` (Gaussian).
+
+```{r}
+#| output-location: slide
+ks_kernels <- tibble()
+for (k in c("box", "normal")) {
+  fit <- ksmooth(life$log_gdp, life$life_exp, kernel = k, bandwidth = 1)
+  ks_kernels <- bind_rows(ks_kernels, tibble(x = fit$x, y = fit$y, kernel = k))
+}
+
+life |> ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point(alpha = 0.4) +
+  geom_line(aes(x = x, y = y, color = kernel), data = ks_kernels, linewidth = 1.2) +
+  theme_bw(base_size = 16)
+```
+
+As with KDE, the bandwidth matters much more than the kernel. The box kernel gives a slightly rougher curve because each point enters or leaves the window abruptly.
+
+## Kernel smoothing with `geom_smooth`
+
+`geom_smooth` has no built-in kernel smoother, but its `method` argument accepts any function that returns a fitted model with a `predict` method. A short wrapper around `ksmooth` is enough:
+
+```{r}
+ksmooth_method <- function(formula, data, kernel = "normal", bandwidth = 1, ...) {
+  structure(list(x = data$x, y = data$y, kernel = kernel, bandwidth = bandwidth),
+            class = "ksmooth_method")
+}
+
+predict.ksmooth_method <- function(object, newdata, ...) {
+  ksmooth(object$x, object$y, kernel = object$kernel,
+          bandwidth = object$bandwidth, x.points = newdata$x)$y
+}
+```
+
+## Kernel smoothing with `geom_smooth`
+
+Pass the wrapper as `method`, and the kernel and bandwidth through `method.args`:
+
+```{r}
+#| message: false
+life |> ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point() +
+  geom_smooth(method = ksmooth_method,
+              method.args = list(kernel = "normal", bandwidth = 1),
+              se = FALSE, color = "red", linewidth = 1.2) +
+  theme_bw(base_size = 16)
+```
+
+This is the same curve we computed with `ksmooth` at the start of this section. Keep `se = FALSE`, since the wrapper doesn't compute standard errors.
+
+## Gaps in the data
+
+What happens when part of the range has no data? Here we drop the middle-income countries:
+
+```{r}
+#| message: false
+life2 <- life |> filter(log_gdp > 8.5 | log_gdp < 7)
+
+life2 |> ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point() +
+  geom_smooth(method = ksmooth_method,
+              method.args = list(kernel = "normal", bandwidth = 0.1),
+              se = FALSE, color = "red", linewidth = 1.2) +
+  theme_bw(base_size = 16)
+```
+
+Inside the gap, the smooth is a weighted average of the nearest points on either side, so it draws a smooth curve where there are no observations at all.
+
+## Example: Wavy Turban's at the beach
+
+<center>![](figures/wavy_turban.png)</center>
+
+## Example: Wavy Turban's at the beach
+```{r}
+wt <- read_csv('data/wavy_turban_data.csv')
+
+wt
+```
+
+## Spatial Map of Wavy Turbans
+
+```{r}
+#| output-location: slide
+
+library(maps)
+
+california <- map_data("state") %>%
+  subset(region == "california")
+
+ggplot() +
+  geom_polygon(data = california, 
+               aes(x = long, y = lat, group = group),
+               fill = "white", 
+               color = "black") +
+  geom_point(data = wt |> filter(longitude < -115 & longitude > -125,
+                               latitude < 45 & latitude > 32.5,
+                               observed_on >= "2015-01-01"),
+             aes(x = longitude, y = latitude),
+             col = "red",
+             size = 0.5,
+             alpha = 0.6,
+             bins=100) +
+  # Set the coordinate system
+  coord_map() +
+  # Customize the theme
+  theme_minimal() +
+  # Add labels
+  labs(title = "Wavy Turban Observations",
+       x = "Longitude",
+       y = "Latitude") +
+  coord_cartesian(ylim=c(32.5, 36))
+```
+
+## Counts by month and year
+```{r}
+count_data <- wt |> mutate(date = ymd(observed_on), 
+             month = month(date), 
+             year = year(date)) |> 
+  group_by(month, year) |> 
+  summarize(count = n()) |> 
+  mutate(date = ymd(paste(year, month, "1", sep="-"))) |> 
+  arrange(date) |> filter(year > 2015)
+print(count_data, n=10)
+```
+
+
+
+## Wavy Turban counts on iNaturalist
+
+```{r}
+count_data |>
+  ggplot(aes(x=date, y=count)) + 
+  geom_line() + theme_bw(base_size=16)
+```
+
+## Smoothing Wavy Turban Counts
+
+
+```{r}
+# dates are stored as days, so a bandwidth of 730 is about two years
+predictions <- ksmooth(as.numeric(count_data$date), count_data$count,
+                       kernel = "normal", bandwidth = 730,
+                       x.points = as.numeric(count_data$date))$y
+
+count_data$preds <- predictions
+
+count_data |>
+  ggplot(aes(x=date, y=count)) + 
+  geom_line() + 
+  geom_line(aes(y=preds), col="red", size=1.2) + theme_bw(base_size=16) 
+```
+## Residuals
+
+```{r}
+count_data$residual <- count_data$count - count_data$preds
+
+count_data |>
+  ggplot(aes(x=date, y=residual)) + 
+  geom_line() + 
+  theme_bw(base_size=16)
+```
+
+## Percent Change
+
+```{r}
+count_data$pct_change <- 100 * (count_data$count / count_data$preds) - 100
+
+count_data |>
+  ggplot(aes(x=date, y=pct_change)) + 
+  geom_line() + 
+  geom_hline(yintercept=0, linetype="dashed") +
+  theme_bw(base_size=16)
+```
+## Median Percent Change by Month
+```{r}
+count_data |> group_by(month) |>
+  summarize(pct_change = median(pct_change)) |>
+  ggplot() + geom_line(aes(x=month, y=pct_change)) + 
+  theme_bw(base_size=16) + 
+  geom_hline(yintercept=0, linetype="dashed")
+```
+
+## Percent Change by Month
+
+```{r}
+count_data |> 
+  ggplot() + 
+  ggdist::stat_dist_interval(aes(x=month, y=pct_change)) +
+  theme_bw(base_size=16) + 
+  geom_hline(yintercept=0, linetype="dashed")
+```
+## Median Percent Change by Month 
+
+```{r}
+#| message: false
+count_data |> ggplot(aes(x=month, y=pct_change)) +
+  geom_point() +
+  geom_smooth(method = ksmooth_method, method.args = list(bandwidth = 3),
+              se = FALSE, col = "blue") + theme_bw(base_size=16)
+```
+
+
+## Median Percent Change by Month 
+
+Smooth again!
+
+```{r}
+#| message: false
+count_data |> ggplot(aes(x=month, y=pct_change)) +
+  geom_smooth(method = ksmooth_method, method.args = list(bandwidth = 3),
+              se = FALSE, col = "blue") + theme_bw(base_size=16) +
+  geom_point(aes(x=month, y=mean_pct_change), count_data |> group_by(month) |> summarize(mean_pct_change = mean(pct_change))) +
+  geom_hline(yintercept = 0, linetype="dashed")
+```
+
+## Bandwidth in density estimation
+
+The bandwidth parameter $b$ controls how wiggly the KDE curve is.
+
+```{r, echo=FALSE}
+#| output-location: slide
+
+# Create base histogram
+create_hist_with_density <- function(data, bw, title) {
+  ggplot(na.omit(data), aes(x = PM25_mean)) +
+    # Add histogram
+    geom_histogram(
+      aes(y = after_stat(density)),  # scale to density
+      bins = 30,
+      fill = "lightgray",
+      color = "white"
+    ) +
+    geom_density(
+      bw = bw,
+      color = "black"
+    ) +
+    labs(
+      x = "Average long-term PM 2.5",
+      y = "Density",
+      title = title
+    ) +
+    xlim(c(0, 55)) +
+    theme_bw(base_size=16)
+}
+
+# Create both plots
+plot_high_bw <- create_hist_with_density(pmdata, 3, "b = 3")
+plot_low_bw <- create_hist_with_density(pmdata, 0.5, "b = 0.5")
+
+# Combine plots side by side
+plot_high_bw | plot_low_bw
+```
+
+The choice of smoothing bandwidth can change the visual impression.
+
+* too much smoothing can obscure outliers and multiple modes
+* too little smoothing can misleadingly overemphasize sample artefacts
+
+## Bandwidth in kernel smoothing
+
+As with KDE, the bandwidth controls how wiggly the smooth is.
+
+```{r}
+#| output-location: slide
+bandwidths <- c(0.25, 1, 4)
+
+ks_bw <- tibble()
+for (b in bandwidths) {
+  fit <- ksmooth(life$log_gdp, life$life_exp, kernel = "normal", bandwidth = b)
+  ks_bw <- bind_rows(ks_bw, tibble(x = fit$x, y = fit$y, bandwidth = b))
+}
+
+life |> ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point(alpha = 0.4) +
+  geom_line(aes(x = x, y = y, color = factor(bandwidth)), data = ks_bw, linewidth = 1.2) +
+  labs(color = "bandwidth") +
+  theme_bw(base_size = 16)
+```
+
+* too little smoothing chases noise from individual countries
+* too much smoothing flattens the trend and makes the boundary bias worse
+<!-- * `ksmooth` scales its kernels so their quartiles sit at $\pm$ `bandwidth`/4; for `kernel = "normal"` the standard deviation is about $0.37 \times$ `bandwidth` -->
+
+## Bias–variance tradeoff
+
+Write $\hat f_b(x)$ for an estimate with bandwidth $b$ (a density estimate or a kernel smooth) and $f(x)$ for the truth it estimates. Its mean squared error splits into two parts:
+
+$$
+\text{MSE}(x) = E\Big[\big(\hat f_b(x) - f(x)\big)^2\Big]
+= \underbrace{\big(E[\hat f_b(x)] - f(x)\big)^2}_{\text{Bias}^2}
++ \underbrace{\text{Var}\big(\hat f_b(x)\big)}_{\text{Variance}}
+$$
+
+* **Variance is wiggliness.** A small bandwidth averages only a few nearby points, so the curve would look very different if we repeated the experiment and drew a new sample.
+
+* **Bias is oversmoothing.** A large bandwidth averages in points far from $x$, so the curve gets pulled flat and systematically misestimates the truth.
+
+* Shrinking the bandwidth lowers the bias and raises the variance. The best bandwidth balances the two.
+
+## Bias–variance tradeoff
+
+Three samples of 30 points from the same curve (dashed red), each smoothed with a small and a large bandwidth (blue):
+
+```{r}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 5.5
+set.seed(100)
+fx <- function(x) 1/4*(x - 10)^3
+
+sims <- tibble()
+for (s in 1:3) {
+  xs <- runif(30, 1, 20)
+  sims <- bind_rows(sims, tibble(sample = s, x = xs, y = fx(xs) + rnorm(30, sd = 100)))
+}
+
+sim_fits <- tibble()
+for (s in 1:3) {
+  d <- filter(sims, sample == s)
+  for (b in c(2, 12)) {
+    fit <- ksmooth(d$x, d$y, kernel = "normal", bandwidth = b, range.x = c(1, 20), n.points = 200)
+    sim_fits <- bind_rows(sim_fits, tibble(x = fit$x, y = fit$y, sample = s, bandwidth = b))
+  }
+}
+
+ggplot() +
+  geom_point(aes(x, y), data = sims, size = 1) +
+  geom_function(fun = fx, color = "red", linetype = "dashed") +
+  geom_line(aes(x, y), data = sim_fits, color = "blue", linewidth = 1) +
+  facet_grid(bandwidth ~ sample,
+             labeller = labeller(bandwidth = \(b) paste("bandwidth =", b),
+                                 sample = \(s) paste("Sample", s))) +
+  theme_bw(base_size = 14)
+```
+
+* Top row: the curves differ a lot from sample to sample. High variance.
+* Bottom row: the curves agree with each other, but all of them miss the curvature. High bias.
+
+## Choosing the bandwidth for prediction
+
+We can't compute the MSE, because true $f$ is unknown: it is what we are trying to estimate. For a regression smooth we can instead estimate how well it *predicts* new observations.
+
+* The training error $\frac{1}{n}\sum_i \big(y_i - \hat y_b(x_i)\big)^2$ underestimates the prediction error, because the same data are used to fit the smooth and to evaluate it.
+
+* Prediction error keeps shrinking as $b \to 0$, when the smooth just passes through the observed data. It fits the sample well but don't generalize.  This is called *overfitting*.
+
+* Ideally we would fit on one sample (the *training* sample) and evaluate on an independent one (the *validation* sample).
+
+* Splitting the data once wastes data unless $n$ is large. **Cross-validation** recycles the data by switching the roles of the training and validation samples.
+
+## Leave-one-out cross-validation
+
+Each observation takes a turn as the validation sample, and the remaining $n - 1$ observations are the training sample.
+
+| Training sample | Validation sample | Prediction error |
+|-----------------|-------------------|------------------|
+| 1, ..., n-2, n-1 | n | $(\hat{y}_{(n)} - y_n)^2$ |
+| 1, ..., n-2, n | n-1 | $(\hat{y}_{(n-1)} - y_{n-1})^2$ |
+| ... | ... | ... |
+| 2, ..., n-1, n | 1 | $(\hat{y}_{(1)} - y_1)^2$ |
+
+Here $\hat y_{(i)}$ is the kernel smoothed prediction at $x_i$, computed *without* observation $i$.
+
+Requires fitting the kernel smoother $n$ times, which can be slow for large $n$.
+
+## Leave-one-out cross-validation
+
+The leave-one-out estimate of prediction error for bandwidth $b$ is
+
+$$
+CV(b) = \frac{1}{n}\sum_{i=1}^n \big(\hat{y}_{(i)} - y_i\big)^2 
+$$
+
+* Choose the bandwidth with the smallest $CV(b)$.
+
+
+## k-fold cross-validation
+
+Randomly divide the data into $k$ groups (folds) $V_1, \ldots, V_k$ of about equal size. Each fold takes a turn as the validation sample, and the remaining $k - 1$ folds are the training sample.
+
+| Training sample | Validation sample | Prediction error |
+|-----------------|-------------------|------------------|
+| $V_1, \cdots, V_{k-2}, V_{k-1}$ | $V_k$ | $\sum_{i\in V_k} (\hat{y}_{(i)} - y_i)^2$ |
+| $V_1, \cdots, V_{k-2}, V_k$ | $V_{k-1}$ | $\sum_{i\in V_{k-1}} (\hat{y}_{(i)} - y_i)^2$ |
+| ... | ... | ... |
+| $V_2, \cdots, V_{k-1}, V_k$ | $V_1$ | $\sum_{i\in V_1} (\hat{y}_{(i)} - y_i)^2$ |
+
+$$
+CV(b) = \frac{1}{k}\sum_{j=1}^k \sum_{i\in V_j} (\hat{y}_{(i)} - y_i)^2
+$$
+
+* Leave-one-out is the special case $k = n$.
+
+* $k = 5$ or $10$ needs only $k$ fits of `ksmooth` instead of $n$
+
+## Cross-validation for Life Expectancy Predictions
+
+For each bandwidth on a grid, leave out each country in turn, smooth the other 153, and predict the one left out. For comparison, also compute the training error.
+
+```{r}
+#| output-location: slide
+loo_cv <- function(b, x, y) {
+  preds <- numeric(length(x))
+  for (i in seq_along(x)) {
+    preds[i] <- ksmooth(x[-i], y[-i], kernel = "normal", bandwidth = b, x.points = x[i])$y
+  }
+  mean((y - preds)^2)
+}
+
+training_error <- function(b, x, y) {
+  o <- order(x)  # ksmooth returns its fit in increasing order of x.points
+  fit <- ksmooth(x, y, kernel = "normal", bandwidth = b, x.points = x[o])
+  mean((y[o] - fit$y)^2)
+}
+
+bandwidth_grid <- seq(0.3, 4, by = 0.1)
+cv_err <- numeric(length(bandwidth_grid))
+train_err <- numeric(length(bandwidth_grid))
+for (j in seq_along(bandwidth_grid)) {
+  cv_err[j] <- loo_cv(bandwidth_grid[j], life$log_gdp, life$life_exp)
+  train_err[j] <- training_error(bandwidth_grid[j], life$log_gdp, life$life_exp)
+}
+
+cv_results <- tibble(bandwidth = bandwidth_grid, `Cross-validation` = cv_err, Training = train_err)
+
+b_cv <- cv_results$bandwidth[which.min(cv_results$`Cross-validation`)]
+
+cv_results |>
+  pivot_longer(-bandwidth, names_to = "error", values_to = "mse") |>
+  ggplot(aes(x = bandwidth, y = mse, color = error)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = b_cv, linetype = "dashed") +
+  labs(y = "Mean squared prediction error", color = NULL) +
+  theme_bw(base_size = 16)
+```
+
+## The cross-validated bandwidth
+
+```{r}
+#| message: false
+life |> ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = ksmooth_method, method.args = list(bandwidth = b_cv),
+              se = FALSE, color = "red", linewidth = 1.2) +
+  theme_bw(base_size = 16)
+```
+
+## The cross-validated bandwidth
+
+* Training error keeps falling as the bandwidth shrinks. Cross-validation error is U-shaped, with its minimum at `bandwidth =` `r b_cv`, close to the `bandwidth = 1` we used earlier.
+
+* For density estimates there is no $y$ to predict, but the same idea applies: `density(x, bw = "ucv")` chooses $b$ by cross-validation.
+
+* Cross-validation picks the best bandwidth *for prediction*. For an exploratory plot, a bit more smoothing can make the main pattern easier to see.
+
+## Cross-Validation in General
+
+* Cross-validation is a general method for estimating prediction error and selecting tuning parameters in any predictive model.
+
+* The optimal tuning parameters balance bias and variance to minimize prediction error.
+
+* Extremely important in all of machine learning, where models are often highly flexible and prone to overfitting.
+
+
+## Mixture models
+
+KDE is a *nonparametric* technique: no population parameters are specified.
+
+Mixture models are a parametric alternative for density estimation. The Gaussian mixture model is: 
+$$
+f(x) = a_1 \varphi(x; \mu_1, \sigma_1) + \cdots + a_n \varphi(x; \mu_n, \sigma_n)
+$$
+
+* $f(x)$ is the distribution of interest
+* $\varphi(\cdot; \mu, \sigma)$ denotes a Gaussian density with mean $\mu$ and standard deviation $\sigma$
+* the model has $n$ components
+* $a_1, \dots, a_n$ are the mixing parameters 
+* fitted using the EM algorithm
+
+## Bivariate mixture model
+
+Let's fit a mixture to the joint distribution of environmental and economic sustainability indices:
+```{r}
+# Fit Gaussian Mixture Model
+gmm_fit <- Mclust(sust[, c("Env_Domain", "Econ_Domain")], 
+                  G = 2, modelNames = "VVV") # Number of clusters
+```
+
+We can inspect the estimated components' centers (means):
+
+```{r}
+# Extract centers
+centers <- gmm_fit$parameters$mean
+centers
+```
+
+And the mixing parameters:
+
+```{r}
+mixing_params <- gmm_fit$parameters$pro
+mixing_params
+```
+
+## Bivariate mixture model
+
+```{r}
+library(mvtnorm)
+# Calculate GMM density
+# Create grid for contour plotting
+
+x_grid <- seq(min(sust$Env_Domain), max(sust$Env_Domain), length.out = 100)
+y_grid <- seq(min(sust$Econ_Domain), max(sust$Econ_Domain), length.out = 100)
+grid_points <- expand.grid(x = x_grid, y = y_grid)
+
+l1 <- gmm_fit$parameters$variance$cholsigma[, , 1]
+l2 <- gmm_fit$parameters$variance$cholsigma[,, 2]
+sigma1 <- l1 %*% t(l1)
+sigma2 <- l2 %*% t(l2)
+
+component1_fn <- function(x) dmvnorm(x, mean = centers[, 1], 
+                                   sigma = sigma1)
+component2_fn <- function(x) dmvnorm(x, mean = centers[, 2],
+                                   sigma = sigma2)
+
+# Combined density function
+density_fn <- function(x) {
+ mixing_params[1] * component1_fn(x) + mixing_params[2] * component2_fn(x)
+}
+
+z <- density_fn(grid_points)
+```
+
+## Bivariate mixture model
+
+```{r}
+#| output-location: slide
+ggplot() +
+  # Add contours
+  geom_contour(data = tibble(x=grid_points$x, y=grid_points$y, 
+                             z=mixing_params[1]*component1_fn(grid_points)),
+               aes(x = x, y = y, z = z)) +
+  geom_contour(data = tibble(x=grid_points$x, y=grid_points$y, 
+                             z=mixing_params[1]*component2_fn(grid_points)),
+               aes(x = x, y = y, z = z)) +
+  # Add original data points
+  geom_point(data = sust, aes(x = Env_Domain, y = Econ_Domain), alpha = 0.5) +
+  theme_minimal()
+```
+
+## Bivariate mixture model
+```{r}
+#| output-location: slide
+# Create the plot
+ggplot() +
+  # Add contours
+  geom_contour(data = tibble(x=grid_points$x, y=grid_points$y, z=z),
+               aes(x = x, y = y, z = z)) +
+  # Add original data points
+  geom_point(data = sust, aes(x = Env_Domain, y = Econ_Domain), alpha = 0.5) +
+  theme_minimal()
+
+
+  
+
+```
+
+## GMMs for capturing subpopulations
+
+The GMM is especially useful if there are latent subpopulations in the data. Recall the simulated population of hawks:
+
+```{r}
+# Hawks example
+# Simulate data
+set.seed(40721)
+female_hawks <- tibble(
+  length = rnorm(3000, mean = 57.5, sd = 3),
+  sex = "female"
+)
+male_hawks <- tibble(
+  length = rnorm(2000, mean = 50.5, sd = 3),
+  sex = "male"
+)
+population_hawks <- bind_rows(female_hawks, male_hawks)
+```
+
+. . .
+
+Let's imagine we have a sample but without recorded sexes.
+
+```{r}
+# Sample without sex information
+set.seed(50223)
+samp <- population_hawks %>%
+  sample_n(500) %>%
+  dplyr::select(-sex)
+
+
+```
+
+## Hawks
+
+The histogram is not obviously bimodal, but we can suppose we're aware of the sex differences in length and just don't have that information.
+
+```{r}
+ggplot(samp, aes(x = length)) +
+ geom_histogram(aes(y = after_stat(density)), 
+               binwidth = 2,
+               size = 20) + 
+  theme_bw(base_size=16)
+```
+
+## Recovering subpopulations
+
+If we fit a mixture model with two components, amazingly, the mixture components accurately recover the distributions for each sex, even though this was a latent (unobserved) variable:
+
+```{r}
+gmm_hawks <- Mclust(samp$length, G = 2)
+```
+```{r, echo=FALSE}
+# Compare components with subpopulations
+cat("gmm component means:", gmm_hawks$parameters$mean, "\n")
+cat("true population means by sex:", sort(tapply(population_hawks$length, population_hawks$sex, mean)), "\n")
+cat("------------------------------------------------\n")
+cat("gmm component variances:", gmm_hawks$parameters$variance$sigmasq, "\n") 
+cat("population variances by sex:", sort(tapply(population_hawks$length, population_hawks$sex, var)), "\n")
+```
+
+Note that the means and variances are estimated from the sample but compared with the population values above.
+
+## GMM density estimate
+
+Further, the density estimate fits reasonably well:
+
+```{r}
+#| output-location: slide
+x <- seq(min(samp$length), max(samp$length), length.out = 100)
+# Define component density functions
+p1 <- gmm_hawks$parameters$pro[1]
+p2 <- 1-p1
+
+component1_fn <- function(x) dnorm(x, mean = gmm_hawks$parameters$mean[1], 
+                                   sd = sqrt(gmm_hawks$parameters$variance$sigmasq[1]))
+component2_fn <- function(x) dnorm(x, mean = gmm_hawks$parameters$mean[2], 
+                                   sd = sqrt(gmm_hawks$parameters$variance$sigmasq[2]))
+
+# Combined density function
+density_fn <- function(x) {
+ p1 * component1_fn(x) + p2 * component2_fn(x)
+}
+
+samp |> ggplot() + 
+  geom_histogram(aes(x=length, 
+                     y = after_stat(density)),
+                 bins=30,
+                 alpha=0.5) +
+  stat_function(fun = density_fn, col="dark green", size=1.2) + 
+  stat_function(fun = \(x) p1*component1_fn(x), size=1.2, col="red") +
+  stat_function(fun = \(x) p2*component2_fn(x), size=1.2, col="blue") +
+  xlim(c(40, 75)) + theme_minimal()
+```
+
+## Kernel density estimation is a mixture model
+
+- KDE represents a mixture model where every individual data point $x_i$ serves as a component center.
+
+- Each of the $N$ observation gets equal mixture weight ($w_i = \frac{1}{N}$)
+
+- Finite mixture models (e.g., GMMs) learn variable component weights ($\pi_k$).
+
+- The kernel function $K(x - x_i)$ acts as the probability density function for each component centered at sample $x_i$.
+
+

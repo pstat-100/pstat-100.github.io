@@ -1,0 +1,589 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Lecture 1:<br>Course Overview & Data Science Life Cycle"
+date: "01/04/2027"
+format:
+  revealjs:
+    theme: [default, ../../styles.scss]
+    slide-number: true
+    preview-links: auto
+    embed-resources: true
+    scrollable: true
+    width: 1280
+    footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+    logo: ""
+    title-slide-attributes:
+      data-background-color: "#003660"
+knitr:
+  opts_chunk:
+    fig.align: center
+execute:
+  eval: true
+  echo: true
+---
+
+```{r, echo=FALSE}
+library(tidyverse)
+```
+
+
+## Welcome to PSTAT 100!
+
+- Syllabus
+
+- Data Science Life Cycle
+
+- Data and Story-telling
+
+# Syllabus 
+
+## Instructional Team 
+
+- Instructor: Annie Adams
+
+. . .
+
+- Teaching Assistant: Amelia Edwards
+- Teaching Assistant: Yuting Ma
+- Teaching Assistant: Bingjiang Xia
+
+
+## Assessments
+
+| Component | Weight |
+|:---|:---|
+| Homework | 40% |
+| Quizzes | 20% |
+| Midterm | 20% |
+| Final Exam | 20% |
+
+## Assessments: Homework
+
+- **Homework** (4 assignments, 40% final grade weight)
+    - Applications of course ideas and lab skills to analysis of real data sets
+    - 4 assignments, released/due ~biweekly
+    - Late submissions accepted up to 3 days late with 10% deduction per day. No points beyond 72 hours after the deadline.
+
+## Homework case studies: a preview
+
+## Case study 1: ACE and health
+
+Association between Adverse Childhood Experiences (ACE) and general health.
+
+<center>![](figures/brfs.png){width=80%}</center>
+
+## Case study 1: ACE and health
+
+You will:
+
+- Process 10K survey responses from CDC's Behavioral Risk Factor Surveillance System (BRFSS)
+
+## Case study 2: SEDA
+
+**Stanford Education Data Archive**
+
+Relationship between education achievement gaps and socioeconomic indicators.
+<center>![](figures/seda.png){width=80%}</center>
+
+## Case study 3: Discrimination at DDS?
+
+Apparent disparity in allocation of California Department of Developmental Services (DDS) benefits across racial groups.
+
+> *...the average annual spending on Hispanic consumers was approximately one-third of that on White non-Hispanic consumers...*
+
+Is there systematic discrimination, or are we not assessing the data carefully enough?
+
+## Case study 4: Paleoclimatology
+
+How diatom abundance reveals climate condition changes long time ago.
+
+(Diatoms are one type of algae with glass bodies. They preserve extraordinarily well over time).
+
+<center>![](figures/diatoms-sciam.jpg){width=50%}</center>
+
+Analyze diatom relative abundances from ocean sediment cores (tubes of ocean mud) spanning ~15k years.
+
+
+## Assessments: Exams
+
+- **In-person, closed-book exams** (20+20 = 40% final grade weight)
+    - Exams emphasize conceptual understanding, decision-making, and data science principles (not extended mathematical calculation).
+    - Questions can come from lecture slides and homework assignments.
+    - **Midterm (20%): Week 6, in class. Formula sheet provided.**
+    - **Final (20%): Tuesday, March 11th, 12:30–1:45 PM, in class. Cumulative. Formula sheet provided.**
+
+## Assessments: Quizzes
+
+- 4 in-person quizzes
+
+- Quizzes will take place at the end of class
+
+- Lowest quiz score dropped
+
+- 20% of final course grade
+
+## Office Hours
+
+See the [office hours page](https://pstat-100.github.io/office-hours.html) on the course website.
+
+## AI policy
+
+**Permitted uses:**
+
+- Helping understand statistical concepts or mathematical formulas
+- Debugging your own code (asking why an error occurred)
+- Clarifying course material or lecture concepts
+
+. . .
+
+**Not permitted:**
+
+- Having AI write or complete assignments for you
+- Generating code solutions or solving homework/exam problems
+- Using AI output without understanding what it does
+
+. . .
+
+**Violations will result in a lower score on the assignment.**
+
+## Platforms
+
+- **Canvas** — Grades, announcements, and file/resource distribution
+
+- **[Course Website](https://pstat-100.github.io/)** — Schedule, lecture slides, homework, and resources
+
+- **Gradescope** — Submitting assignments and viewing feedback
+
+# Data Science Life Cycle
+
+## Scope{.medium}
+
+This course develops our data science toolkit by focusing on three essential skill areas:
+
+- **Communication**: Designs and goals of a study, visualization
+
+. . . 
+
+- **Mathematics**: *engineering* math. Please review basic linear algebra (matrix, eigenvalue) and calculus.
+
+. . . 
+
+- **Computing**: Build data pipelines. Simulation-based method evaluation. Extensive `R` coding. 
+
+- **Ethics**: The responsible collection, analysis, and application of data to protect individual rights and prevent societal harm
+
+This class emphasizes the connections between math, code, data and ethics.
+
+## Data science lifecycle{.smaller}
+
+. . . 
+
+There is a consensus that doing data science involves proceeding through a **lifecycle**: *a repeated sequence of steps.*
+
+- Less consensus at the moment about how many steps and what they are. Below is a chart from Yu and Barter, 2024. 
+
+<center>![](figures/dslc-yu.png){width=35%}</center>
+
+## Illustrating the cycle
+
+We'll walk through a very simple example to get a concrete idea of how the cycle works. 
+
+. . . 
+
+**Question**: *Do large animals have larger brains? How much larger?*
+
+You will see some code displayed as we walk through the example.
+
+Don't worry about understanding them---that's what this course is for.
+
+
+## Step 0: Domain problem
+
+There are lots of datasets out there with brain and body **weight** measurements, let's make the question a bit more specific.
+
+- *What is the relationship between an animal's brain and body weight?*
+
+. . . 
+
+Other aspects of brain–body relationships can also be intriguing, but we are starting small.
+
+
+## Step 1: Collect{.smaller}
+
+Acquire a publicly available dataset comprising average body and brain weights for 62 mammals. 
+
+```{r}
+# import brain and body weights
+bb_weights <- read_csv('data/allison1976.csv') |> select(1:3)
+head(bb_weights, n=5)
+```
+
+**Units of measurement**
+
+- body weight in kilograms
+
+- brain weight in grams
+
+## Step 2: Acquaint
+
+_**Especially because we didn't collect this data ourselves**_, we should do a little background research to understand where the data came from (Allison *et al.* 1976) and what limitations might exist:
+
+. . . 
+
+- Information on mammals only: no data on birds, fish, reptiles, etc.
+
+- Species were not chosen to represent all mammals: probably shouldn’t generalize.
+
+## Step 3: Tidy---Clean up and organize
+
+This dataset is already impeccably neat: each row is an observation for some mammal, and the columns are the two variables (average weights). 
+
+. . . 
+
+So no tidying needed---we'll just check the dimensions and see if any values are missing.
+
+```{r}
+# dimensions?
+dim(bb_weights)
+```
+
+```{r}
+# missing values?
+colSums(is.na(bb_weights))
+```
+
+## Step 4: Explore{.smaller}
+
+Look for patterns, structure, properites
+
+Visualization is usually a good starting point. 
+
+:::{.columns}
+```{r, echo=TRUE, fig.height=3}
+ggplot(bb_weights, aes(x = body_wt, y = brain_wt)) +
+  geom_point() +
+  theme_minimal() +
+  labs(title = "Brain vs. Body Weight for 62 Mammals")
+```
+:::
+
+How do you feel about this plot? Do you see any patterns?
+
+. . . 
+
+
+Do you see any problems with this presentation?
+
+## Step 4: Explore
+
+A simple axis transformation reveals a clearer pattern. (And the labels encode more information too).
+
+:::{.columns}
+```{r, echo=TRUE, fig.height=3}
+ggplot(bb_weights, aes(x = body_wt, y = brain_wt)) +
+  geom_point(size = 2) +
+  theme_minimal() +
+  scale_x_log10(name = "body weight (kg)") +
+  scale_y_log10(name = "brain weight (g)") +
+  labs(title = "Brain vs. Body Weight for 62 Mammals (Log Scale)")
+```
+:::
+
+## Step 5: Analyze
+
+The plot shows us that there's a roughly linear relationship on the log scale:
+
+$$\log(\text{brain}) = \alpha \log(\text{body}) + c$$
+
+We can use some statistical methods to estimate the parameters $\alpha$ and $c$.
+
+## Step 6: Interpret
+
+So what does that mean in terms of brain and body weights? A little algebra and we have:
+
+$$(\text{brain}) \propto (\text{body})^\alpha$$ 
+
+
+. . . 
+
+This is known as a "power-law" relationship: brain weight changes in proportion to a power of body weight.
+
+So it appears that for these 62 mammals, the brain-body scaling is well-described by a power law. (Notice: no generalization/extrapolation!) 
+
+## Next Cycle
+
+We can now engage in question refinement. Do other classes of animal exhibit the same power law relationship? Is it the same or different from class to class?
+
+To investigate, we need richer data.
+
+# Appendix: Power-law of animal brain weights 
+
+##
+
+We present the second data science life cycle using the enriched data.
+
+ 
+## Step 1: Collect
+
+A number of authors have studied this problem, and, lucky us, relevant datasets are publicly available as well.
+
+Below, we’ll import a few of these datasets for three different animal classes.
+
+```{r}
+#| eval: false
+# import meta analysis datasets
+library(tidyverse)
+reptiles <- read_csv('data/reptile_meta.csv')
+birds <- read_csv('data/bird_meta.csv')
+mammals <- read_csv('data/mammal_meta.csv')
+```
+
+. . .
+
+```{r}
+#| eval: false
+head(reptiles, n = 3)
+glimpse(reptiles)
+glimpse(birds)
+```
+
+
+## Step 2: Acquaint
+
+The data we just showed are basically a convenience sample of existing scientific studies.
+
+- Multiple studies: possibly different sampling and measurement protocols.
+
+- Criteria for inclusion unknown: probably neither comprehensive nor representative.
+
+. . . 
+
+So these data, while richer, are still relatively narrow in terms of generalizability.
+
+## Step 3: Tidy
+
+These datasets are still quite neat, but have a few minor things out of order.
+
+```{r}
+#| eval: false
+# variable names and positions don't quite match up
+# Original: Variable selection and renaming
+rept_vars <- c(1, 2, 3, 4, 8, 10, 12)
+bird_vars <- c(1, 2, 3, 4, 7, 12, 11)
+mammal_vars <- c(1, 2, 3, 4, 7, 15, 12)
+
+```
+
+. . .
+
+```{r}
+#| eval: false
+# Rename and combine datasets
+rept <- reptiles |>
+  select(all_of(rept_vars)) |>
+  rename(body = `Body weight (g)`,
+         brain = `Brain weight (g)`) |>
+  mutate(class = "Reptile")
+
+bird <- birds |>
+  select(all_of(bird_vars)) |>
+  rename(body = `Body mass (g)`,
+         brain = `Brain mass (g)`) |>
+  mutate(class = "Bird")
+
+mamm <- mammals |>
+  select(all_of(mammal_vars)) |>
+  rename(body = `Body mass (g)`,
+         brain = `Brain mass (g)`) |>
+  mutate(class = "Mammal")
+
+# Combine datasets
+three_kind <- bind_rows(rept, mamm, bird)
+head(three_kind, 5)
+```
+
+## Step 3: Tidy
+
+In order to combine the datasets:
+
+- Select columns of interest;
+
+- Put in consistent order;
+
+- Give consistent names;
+
+- Combine into one single table.
+
+. . .
+
+We also added one column to indicate the class of animal
+
+```{r}
+#| eval: false
+summary(three_kind$class)
+```
+
+Opps, we were not careful about the variable type
+
+```{r}
+#| eval: false
+summary(as.factor(three_kind$class))
+```
+
+## Step 3: Tidy
+
+- This dataset has a number (actually quite a lot) of missing brain weight measurements
+
+```{r}
+#| eval: false
+# missing values?
+colMeans(is.na(three_kind))
+```
+
+- Many of the studies combined to form these datasets did not include that particular measurement.
+
+## Repeated Measures
+
+There are multiple rows for a single species (from different studies).
+
+```{r}
+#| eval: false
+three_kind[1:2, ]
+```
+
+```{r}
+#| eval: false
+# Aggregate by species
+avg_weights <- three_kind |>
+  drop_na() |>
+  group_by(class, Order, Species, Sex) |>
+  summarise(across(c(body, brain), mean)) |>
+  ungroup() |>
+  mutate(log_body = log(body),
+         log_brain = log(brain))
+head(avg_weights)
+avg_weights |> filter(Species == "mississippiensis")
+```
+
+## Step 4: Explore
+
+Looking at a similar plot and overlaying trend lines, we see the same power law relationship but with *different* proportionality constants for the three classes of animal.
+
+::: {.columns}
+```{r}
+#| eval: false
+# Create final plot with regression lines
+ggplot(avg_weights, aes(x = log_body, y = log_brain, color = class)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal()
+```
+:::
+## Step 5: Analyze
+
+So in this case there are three different linear relationships on the log scale that depend on animal class:
+
+$$(\text{brain}) = \beta_1(\text{body})^{\alpha_1} \qquad \text{(mammal)} \\
+(\text{brain}) = \beta_2(\text{body})^{\alpha_2} \qquad \text{(reptile)} \\
+(\text{brain}) = \beta_3(\text{body})^{\alpha_3} \qquad \text{(bird)} \\
+\beta_i \neq \beta_j, \alpha_i \neq \alpha_j \quad \text{for } i \neq j$$ 
+
+
+# Data Science and story telling
+
+## Data and story telling
+
+
+A good story connects data to meaning.  
+
+<br>
+The challenge is this: do we tell the story we want to tell, or the one that the data spontaneously reveals (if any)?
+
+
+## Cancer Deaths in the US
+
+Do you think cancer deaths (per 100k people) have increased or decreased since 1980?
+
+## What story does the data tell?
+
+::: {.column-page}
+
+```{r}
+#| eval: false
+cancer_data <- read_csv("data/IHME/IHME_cancer.csv")
+
+cancer_data |> filter(cause_name == "Total cancers",
+                      age_name == "All ages",
+                      metric_name == "Rate",
+                      location_name == "United States of America") |>
+  ggplot() + geom_line(aes(x=year, y=val)) +
+  theme_bw() +
+  ylab("Cancer Deaths (per 100000 people)") +
+  ggtitle("United States")
+
+```
+
+:::
+
+How do we describe the observed trend?
+
+## What story does the data tell?
+
+::: {.column-page}
+```{r}
+#| eval: false
+cancer_data <- read_csv("data/IHME/IHME_cancer.csv")
+
+cancer_data |> filter(cause_name == "Total cancers",
+                      age_name == "All ages",
+                      metric_name == "Rate",
+                      location_name %in% c("Japan", "Uganda")) |>
+  ggplot() +
+  geom_line(aes(x=year, y=val, col=location_name), linewidth = 1) +
+  theme_bw() +
+  scale_color_viridis_d()+
+  ylab("Cancer Deaths (per 100000 people)")
+
+```
+
+:::
+
+Story?
+
+. . . 
+
+Only 2% of Uganda’s population is older than 65, against 30% in Japan.
+
+## What story does the data tell?
+
+::: {.column-page}
+
+```{r}
+#| eval: false
+cancer_data <- read_csv("data/IHME/IHME_cancer.csv")
+
+cancer_data |> filter(cause_name == "Total cancers",
+                      age_name == "Age-standardized",
+                      metric_name == "Rate") |>
+  ggplot() +
+  geom_line(aes(x=year, y=val, col=location_name)) +
+  geom_point(aes(x=year, y=val,
+                 shape=location_name,
+                 col=location_name)) +
+  theme_bw() +
+  scale_color_viridis_d()+
+  ylab("Cancer Deaths (age-standardized)")
+
+```
+
+:::
+
+. . . 
+
+Age-standardized rates allow us to compare cancer death rates in Uganda and Japan as if they applied to two countries with identical age structures.
+
+## Next
+
+The Tidy data standard and basic data pipeline.
+
+

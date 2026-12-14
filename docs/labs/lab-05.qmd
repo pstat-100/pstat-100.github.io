@@ -1,0 +1,10 @@
+---
+title: "Lab 5: Kernel Methods"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Open the interactive lab below in your browser.
+:::
+
+<a href="Lab5/kernel_exercises.html" class="btn btn-primary" target="_blank">Open Lab 5</a>

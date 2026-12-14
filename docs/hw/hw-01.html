@@ -6,10 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="your name">
-<meta name="dcterms.date" content="2026-11-15">
 
-<title>Homework Assignment 1 – PSTAT 126</title>
+<title>Homework 1 – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -82,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,35 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -151,7 +120,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -332,27 +301,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -362,34 +320,62 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#data-import-and-assessment" id="toc-data-import-and-assessment" class="nav-link" data-scroll-target="#data-import-and-assessment">Data import and assessment</a>
+  <ul class="collapse">
+  <li><a href="#question-1-row-and-column-information" id="toc-question-1-row-and-column-information" class="nav-link" data-scroll-target="#question-1-row-and-column-information">Question 1: Row and column information</a></li>
+  <li><a href="#question-2-sampling-design-and-data-collection" id="toc-question-2-sampling-design-and-data-collection" class="nav-link" data-scroll-target="#question-2-sampling-design-and-data-collection">Question 2: Sampling design and data collection</a></li>
+  <li><a href="#question-3-variable-descriptions" id="toc-question-3-variable-descriptions" class="nav-link" data-scroll-target="#question-3-variable-descriptions">Question 3: Variable descriptions</a></li>
+  <li><a href="#question-4-fixing-variable-names" id="toc-question-4-fixing-variable-names" class="nav-link" data-scroll-target="#question-4-fixing-variable-names">Question 4: Fixing variable names</a></li>
+  </ul></li>
+  <li><a href="#subsampling" id="toc-subsampling" class="nav-link" data-scroll-target="#subsampling">Subsampling</a></li>
+  <li><a href="#tidying" id="toc-tidying" class="nav-link" data-scroll-target="#tidying">Tidying</a>
+  <ul class="collapse">
+  <li><a href="#question-5-recoding-variables" id="toc-question-5-recoding-variables" class="nav-link" data-scroll-target="#question-5-recoding-variables">Question 5: Recoding variables</a></li>
+  <li><a href="#question-6-value-replacement" id="toc-question-6-value-replacement" class="nav-link" data-scroll-target="#question-6-value-replacement">Question 6: Value replacement</a></li>
+  <li><a href="#question-7-define-ace-indicator-variable" id="toc-question-7-define-ace-indicator-variable" class="nav-link" data-scroll-target="#question-7-define-ace-indicator-variable">Question 7: Define ACE indicator variable</a></li>
+  <li><a href="#question-8-define-missingness-indicator-variable" id="toc-question-8-define-missingness-indicator-variable" class="nav-link" data-scroll-target="#question-8-define-missingness-indicator-variable">Question 8: Define missingness indicator variable</a></li>
+  <li><a href="#question-9-filter-respondents-who-did-not-answer-ace-questions" id="toc-question-9-filter-respondents-who-did-not-answer-ace-questions" class="nav-link" data-scroll-target="#question-9-filter-respondents-who-did-not-answer-ace-questions">Question 9: Filter respondents who did not answer ACE questions</a></li>
+  <li><a href="#question-10-define-depression-indicator-variable" id="toc-question-10-define-depression-indicator-variable" class="nav-link" data-scroll-target="#question-10-define-depression-indicator-variable">Question 10: Define depression indicator variable</a></li>
+  <li><a href="#question-11-final-dataset" id="toc-question-11-final-dataset" class="nav-link" data-scroll-target="#question-11-final-dataset">Question 11: Final dataset</a></li>
+  </ul></li>
+  <li><a href="#descriptive-analysis" id="toc-descriptive-analysis" class="nav-link" data-scroll-target="#descriptive-analysis">Descriptive analysis</a>
+  <ul class="collapse">
+  <li><a href="#question-12-proportion-of-respondents-reporting-aces" id="toc-question-12-proportion-of-respondents-reporting-aces" class="nav-link" data-scroll-target="#question-12-proportion-of-respondents-reporting-aces">Question 12: Proportion of respondents reporting ACEs</a></li>
+  <li><a href="#question-13-proportion-of-respondents-reporting-aces-by-health" id="toc-question-13-proportion-of-respondents-reporting-aces-by-health" class="nav-link" data-scroll-target="#question-13-proportion-of-respondents-reporting-aces-by-health">Question 13: Proportion of respondents reporting ACEs by health</a></li>
+  <li><a href="#question-14-association-between-smoking-status-and-aces" id="toc-question-14-association-between-smoking-status-and-aces" class="nav-link" data-scroll-target="#question-14-association-between-smoking-status-and-aces">Question 14: Association between smoking status and ACEs</a></li>
+  <li><a href="#question-15-association-between-depression-and-aces" id="toc-question-15-association-between-depression-and-aces" class="nav-link" data-scroll-target="#question-15-association-between-depression-and-aces">Question 15: Association between depression and ACEs</a></li>
+  <li><a href="#question-16-exploring-subgroupings" id="toc-question-16-exploring-subgroupings" class="nav-link" data-scroll-target="#question-16-exploring-subgroupings">Question 16: Exploring subgroupings</a></li>
+  <li><a href="#question-17" id="toc-question-17" class="nav-link" data-scroll-target="#question-17">Question 17</a></li>
+  </ul></li>
+  <li><a href="#communicating-results" id="toc-communicating-results" class="nav-link" data-scroll-target="#communicating-results">Communicating results</a>
+  <ul class="collapse">
+  <li><a href="#question-18-summary" id="toc-question-18-summary" class="nav-link" data-scroll-target="#question-18-summary">Question 18: Summary</a></li>
+  <li><a href="#question-19-scope-of-inference" id="toc-question-19-scope-of-inference" class="nav-link" data-scroll-target="#question-19-scope-of-inference">Question 19: Scope of inference</a></li>
+  <li><a href="#question-20" id="toc-question-20" class="nav-link" data-scroll-target="#question-20">Question 20</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../assignments.html">Assignments</a></li><li class="breadcrumb-item"><a href="../hw/hw-01.html">HW 1</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Homework Assignment 1</h1>
+<h1 class="title">Homework 1</h1>
+<p class="subtitle lead">PSTAT 100 — Fall 2026</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>your name </p>
-          </div>
-  </div>
     
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">November 15, 2026</p>
-    </div>
-  </div>
   
     
   </div>
@@ -399,117 +385,355 @@ window.Quarto = {
 </header>
 
 
-<p><strong>Getting Started:</strong> Download the <code>.Rmd</code> template and datasets for this assignment from <a href="https://drive.google.com/drive/folders/1Xv2OuDCwXBH1jj8rt7sqf4FjdmOLO2mL?usp=drive_link">this Google Drive folder</a>. Save all files in the same folder before beginning.</p>
-<p><strong>Instructions:</strong> Complete all answers in this <code>.qmd</code> file and render it to a PDF to submit on Gradescope by 10/17 at 11:59 PM. For problems that involve a lot of math (e.g., derivations or proofs), you may handwrite your solution, take a photo, and insert the image instead. To insert an image, add a code chunk with the following line and replace <code>"filename.jpg"</code> with your image’s filename, updating the file path if your image is not saved in the same folder as your <code>.qmd</code>:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Download the <code>.qmd</code> template below, complete your work, and submit a rendered PDF to Gradescope. <strong>Data:</strong> download the data folder <a href="https://drive.google.com/drive/folders/1P9CYG-xvIGP6u84beaUXmMAi4FXpzKNq?usp=drive_link">here</a> and place the contents in a <code>data/</code> subdirectory next to your <code>.qmd</code> file.</p>
+</div>
+</div>
+<p><a href="../downloads/hw-01.txt" class="btn btn-primary" download="hw-01.qmd">Download hw-01.qmd</a></p>
+<hr>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>The <a href="https://www.cdc.gov/brfss/index.html">Behavioral Risk Factor Surveillance System</a> (BRFSS) is a long-term effort administered by the CDC to collect data on behaviors affecting physical and mental health, past and present health conditions, and access to healthcare among U.S. residents. The BRFSS comprises telephone surveys of U.S. residents conducted annually since 1984; in the last decade, more than half a million interviews are conducted each year.</p>
+<p>In this assignment you’ll import and subsample the BRFSS 2019 data and perform a simple descriptive analysis exploring associations between adverse childhood experiences, health perceptions, tobacco use, and depressive disorders. This is an opportunity to practice:</p>
+<ul>
+<li>review of data documentation</li>
+<li>data assessment and critical thinking about data collection</li>
+<li>tabular data transformations in R</li>
+<li>communicating and interpreting grouped summaries</li>
+</ul>
+<p><strong>IMPORTANT:</strong> We’ve set <code>eval=FALSE</code> in each of the R code chunks below so that we can render the homework without filling in valid R solutions. As you fill in answers and progress through the assignment, make sure to set <code>eval=TRUE</code> (or delete <code>eval = FALSE</code>) in the code chunks you complete. Code chunks left with <code>eval = FALSE</code> will not be executed, and your homework will not be considered valid.</p>
+<hr>
+</section>
+<section id="data-import-and-assessment" class="level2">
+<h2 class="anchored" data-anchor-id="data-import-and-assessment">Data import and assessment</h2>
+<p>The cell below imports select columns from the 2019 dataset as an R <code>tibble</code>. The file is big, so this may take a while, and then have a quick look at the first few rows and columns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"filename.jpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># store variable names of interest</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>selected_vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"_SEX"</span>, <span class="st">"_AGEG5YR"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"GENHLTH"</span>, <span class="st">"ACEPRISN"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"ACEDRUGS"</span>, <span class="st">"ACEDRINK"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"ACEDEPRS"</span>, <span class="st">"ADDEPEV3"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"_SMOKER3"</span>, <span class="st">"_LLCPWT"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># import full 2019 BRFSS dataset</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>brfss <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/brfss2019.zip"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">col_select =</span> selected_vars)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># invert sampling weights</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>brfss<span class="sc">$</span><span class="st">`</span><span class="at">_LLCPWT</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">/</span>brfss<span class="sc">$</span><span class="st">`</span><span class="at">_LLCPWT</span><span class="st">`</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># print first few rows</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(brfss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="question-1-row-and-column-information" class="level3">
+<h3 class="anchored" data-anchor-id="question-1-row-and-column-information">Question 1: Row and column information</h3>
+<p>Now that you’ve imported the data, you should verify that the dimensions conform to the format you expect based on data documentation and ensure you understand what each row and each column represents.</p>
+<p>Check the number of records (interviews conducted) reported and variables measured for 2019 by reviewing the <a href="https://www.cdc.gov/brfss/annual_data/annual_2019.html">data documentation</a>, and then answer the following questions in a few sentences:</p>
+<ul>
+<li>Does the number of rows match the number of reported records?</li>
+<li>How many columns were imported, and how many columns are reported in the full dataset?</li>
+<li>What does each row in the <code>brfss</code> dataframe represent?</li>
+<li>What does each column in the <code>brfss</code> dataframe represent?</li>
+</ul>
+</section>
+<section id="question-2-sampling-design-and-data-collection" class="level3">
+<h3 class="anchored" data-anchor-id="question-2-sampling-design-and-data-collection">Question 2: Sampling design and data collection</h3>
+<p>Skim the <a href="https://www.cdc.gov/brfss/annual_data/2019/pdf/overview-2019-508.pdf">overview documentation</a> for the 2019 BRFSS data. Focus specifically on the ‘Background’ and ‘Data Collection’ sections, read selectively for relevant details, and answer the following questions in a few sentences:</p>
+<ol type="i">
+<li>Who conducts the interviews and how long does a typical interview last?</li>
+<li>Who does an interviewer speak to in each household?</li>
+<li>What criteria must a person meet to be interviewed?</li>
+<li>Who <em>can’t</em> appear in the survey? Give two examples.</li>
+<li>What is the sampling frame (<em>i.e.</em>, all individuals who could possibly be sampled)?</li>
+<li>Does the data contain any identifying information?</li>
+</ol>
+</section>
+<section id="question-3-variable-descriptions" class="level3">
+<h3 class="anchored" data-anchor-id="question-3-variable-descriptions">Question 3: Variable descriptions</h3>
+<p>You’ll work with the small subset of variables imported above: sex, age, general health self-assessment, smoking status, depressive disorder, and Adverse Childhood Experiences (ACEs). Open the <a href="https://www.cdc.gov/brfss/annual_data/2019/pdf/codebook19_llcp-v2-508.HTML">2019 BRFSS codebook</a> in your browser and use text searching to locate each of the variable names of interest. Fill in a one-sentence description of each variable identified in <code>selected_vars</code>. Rephrase the descriptions in your own words.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GENHLTH</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>_SEX</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>_AGEG5YR</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ACEPRISN</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ACEDRUGS</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ACEDRINK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ACEDEPRS</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ADDEPEV3</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>_SMOKER3</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="question-4-fixing-variable-names" class="level3">
+<h3 class="anchored" data-anchor-id="question-4-fixing-variable-names">Question 4: Fixing variable names</h3>
+<p>Notice that some variable names start with underscores and others are hard to identify given the acronyms. Use the <code>rename</code> function to rename any variables containing an underscore to the same variable name but with the underscore removed. We’ve gone ahead and renamed <code>_LLCPWT</code> to <code>sampling_weights</code> which is a much more descriptive name for the variable.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="do">## rename other variables below or modify code above</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>brfss <span class="ot">&lt;-</span> brfss <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">sampling_weights =</span> <span class="st">`</span><span class="at">_LLCPWT</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
-<p><strong>1.</strong> (3 pt) When asked to state the simple linear regression model, a student wrote it as follows:</p>
-<p><span class="math display">\[E(Y_i) = \beta_0 + \beta_1 X_i + \epsilon_i\]</span></p>
-<p>Do you agree? Explain.</p>
-<p><em>Answer:</em></p>
-<hr>
-<p><strong>2.</strong> Consider the simple linear regression model</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \epsilon_i\]</span></p>
-<p><strong>(a)</strong> (3 pt) Assume that <span class="math inline">\(X = 0\)</span> is within the scope of the model. What is the implication for the regression function if <span class="math inline">\(\beta_0 = 0\)</span>? Write the simplified regression equation and describe how the regression line would appear on a graph.</p>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (4 pt) Under the assumption of <span class="math inline">\(\beta_0 = 0\)</span>, derive the least squares estimate of <span class="math inline">\(\beta_1\)</span>.</p>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (3 pt) How do you fit such a model using the <code>lm</code> function?</p>
-<p><em>Answer:</em></p>
+</section>
+</section>
+<section id="subsampling" class="level2">
+<h2 class="anchored" data-anchor-id="subsampling">Subsampling</h2>
+<p>To simplify life a little, we’ll draw a large random sample of the rows and work with that in place of the full dataset. This is known as <strong>subsampling</strong>.</p>
+<p>The cell below draws a random subsample of 10k records. Because the subsample is randomly drawn, we should not expect it to vary in any systematic way from the overall dataset, and distinct subsamples should have similar properties.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># for reproducibility</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">32221</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># randomly sample 10k records with weights</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>samp <span class="ot">&lt;-</span> brfss <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">10000</span>, <span class="at">weight_by =</span> sampling_weights)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># proportions of missingness</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colMeans</span>(<span class="fu">is.na</span>(samp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
-<p><strong>3.</strong> Consider the simple linear regression model</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \epsilon_i\]</span></p>
-<p><strong>(a)</strong> (3 pt) What is the implication for the regression function if <span class="math inline">\(\beta_1 = 0\)</span>? Write the simplified regression equation and describe how the regression line would appear on a graph.</p>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (4 pt) Under the assumption of <span class="math inline">\(\beta_1 = 0\)</span>, derive the least squares estimate of <span class="math inline">\(\beta_0\)</span>.</p>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (3 pt) How do you fit such a model using the <code>lm</code> function?</p>
-<p><em>Answer:</em></p>
+</section>
+<section id="tidying" class="level2">
+<h2 class="anchored" data-anchor-id="tidying">Tidying</h2>
+<p>In the following series of questions you’ll tidy up the subsample by selecting columns of interest, recoding variables, and defining new variables based on existing ones.</p>
+<p>The cell below replaces the numeric values for <code>age_group</code> by a <em>factor variable</em>, the datatype in R for categorical variables.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># dictionary representing variable coding</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>age_codes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"18-24"</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="st">"25-29"</span>, <span class="st">"3"</span> <span class="ot">=</span> <span class="st">"30-34"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"4"</span> <span class="ot">=</span> <span class="st">"35-39"</span>, <span class="st">"5"</span> <span class="ot">=</span> <span class="st">"40-44"</span>, <span class="st">"6"</span> <span class="ot">=</span> <span class="st">"45-49"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"7"</span> <span class="ot">=</span> <span class="st">"50-54"</span>, <span class="st">"8"</span> <span class="ot">=</span> <span class="st">"55-59"</span>, <span class="st">"9"</span> <span class="ot">=</span> <span class="st">"60-64"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"10"</span> <span class="ot">=</span> <span class="st">"65-69"</span>, <span class="st">"11"</span> <span class="ot">=</span> <span class="st">"70-74"</span>, <span class="st">"12"</span> <span class="ot">=</span> <span class="st">"75-79"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"13"</span> <span class="ot">=</span> <span class="st">"80+"</span>, <span class="st">"14"</span> <span class="ot">=</span> <span class="st">"Unsure/refused/missing"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># recode age categories</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>samp_mod1 <span class="ot">=</span> samp <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">factor</span>(age_group,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                            <span class="at">levels=</span><span class="fu">names</span>(age_codes),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                            <span class="at">labels=</span>age_codes))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># check result</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(samp_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="question-5-recoding-variables" class="level3">
+<h3 class="anchored" data-anchor-id="question-5-recoding-variables">Question 5: Recoding variables</h3>
+<p>Following the example immediately above and referring to the <a href="https://www.cdc.gov/brfss/annual_data/2019/pdf/codebook19_llcp-v2-508.HTML">2019 BRFSS codebook</a>, replace the numeric codings with response categories for each of the following variables: <code>_SEX</code>, <code>GENHLTH</code>, <code>_SMOKER3</code>.</p>
+<ol type="i">
+<li>Recode the sex variable: define a new dataframe <code>samp_mod2</code> that is the same as <code>samp_mod1</code> but with the sex variable recoded as <code>M</code> and <code>F</code>.</li>
+<li>Recode <code>GENHLTH</code> variable: define a new dataframe <code>samp_mod3</code> that is the same as <code>samp_mod2</code> but with the <code>GENHLTH</code> variable recoded as <code>Excellent</code>, <code>Very good</code>, <code>Good</code>, <code>Fair</code>, <code>Poor</code>, <code>Unsure</code>, and <code>Refused</code>.</li>
+<li>Recode the <code>SMOKER3</code> variable: define a new dataframe <code>samp_mod4</code> that is the same as <code>samp_mod3</code> but with <code>SMOKER3</code> recoded as <code>Daily</code>, <code>Some days</code>, <code>Former</code>, <code>Never</code>, and <code>Unsure/refused/missing</code>.</li>
+<li>Print the first few rows of <code>samp_mod4</code>.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define dictionary for sex</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sex_codes <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># recode sex</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>samp_mod2 <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># define dictionary for health</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>health_codes <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># recode health</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>samp_mod3 <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># define dictionary for smoking</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>smoke_codes <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># recode smoking</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>samp_mod4 <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-6-value-replacement" class="level3">
+<h3 class="anchored" data-anchor-id="question-6-value-replacement">Question 6: Value replacement</h3>
+<p>Now all the variables <em>except</em> the adverse childhood experience and depressive disorder question responses are represented in an interpretable way. In the codebook, note that the answer key is identical for all the ACE variables. We can leverage this fact to create concise code to change the variable names.</p>
+<ol type="i">
+<li>First, we want to change variables, so we’ll use the <code>mutate</code> function combined with the <code>across</code> function which specifies which variables we want to mutate across and how to mutate them. What selecting function (<code>starts_with</code>, <code>contains()</code>…) can you use to get the ACE variables?</li>
+<li>Define a function called <code>recode_ace</code> which takes an ACE variable and recodes the variables according to the answer key <code>Yes</code>, <code>No</code>, <code>Unsure</code>, <code>Refused</code>.</li>
+</ol>
+<p>Define a new dataframe <code>samp_mod5</code> that is the same as <code>samp_mod4</code> but with the ACE variables recoded, by using <code>mutate</code>, <code>across</code> and your <code>recode_ace</code> function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-7-define-ace-indicator-variable" class="level3">
+<h3 class="anchored" data-anchor-id="question-7-define-ace-indicator-variable">Question 7: Define ACE indicator variable</h3>
+<p>Downstream analysis of ACEs will be facilitated by having an indicator variable that is a <code>1</code> if the respondent answered ‘Yes’ to any ACE question, and a <code>0</code> otherwise.</p>
+<p>Define a new logical variable, <code>adverse_conditions</code>: did the respondent answer yes to any of the adverse childhood condition questions? Store the result as <code>samp_mod7</code>, and print the first few rows using <code>head()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-8-define-missingness-indicator-variable" class="level3">
+<h3 class="anchored" data-anchor-id="question-8-define-missingness-indicator-variable">Question 8: Define missingness indicator variable</h3>
+<p>As you saw earlier, there are some missing values for the ACE questions. These arise whenever a respondent is not asked these questions. In fact, answers are missing for nearly 80% of the respondents in our subsample. We should keep track of this information. Define a missing indicator, <code>adverse_missing</code>: is a response missing for at least one of the ACE questions? Store the result as <code>samp_mod8</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-9-filter-respondents-who-did-not-answer-ace-questions" class="level3">
+<h3 class="anchored" data-anchor-id="question-9-filter-respondents-who-did-not-answer-ace-questions">Question 9: Filter respondents who did not answer ACE questions</h3>
+<p>Since values are missing for the ACE question if a respondent was not asked, we can remove these observations and do any analysis <em>conditional on respondents having been asked the ACE questions</em>. Use your indicator variable <code>adverse_missing</code> to filter out respondents who were not asked the ACE questions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>samp_mod9 <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-10-define-depression-indicator-variable" class="level3">
+<h3 class="anchored" data-anchor-id="question-10-define-depression-indicator-variable">Question 10: Define depression indicator variable</h3>
+<p>It will prove similarly helpful to define an indicator for reported depression:</p>
+<ul>
+<li><code>depression</code>: did the respondent report having been diagnosed with a depressive disorder?</li>
+</ul>
+<p>Follow the same strategy as above for the ACE variables, and store the result as <code>samp_mod10</code>. See if you can perform the calculation of the new variable in a single line of code. Print the first few rows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>samp_mod10 <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-11-final-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="question-11-final-dataset">Question 11: Final dataset</h3>
+<p>For the final dataset, drop the respondent answers to individual questions, the missingness indicator, and select just the derived indicator variables along with general health, sex, age, and smoking status. Store the result as <code>final_brfss_data</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>final_brfss_data <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
-<p><strong>4.</strong> (3 pt) The summation of residuals equals zero for the simple linear model. Does that imply the summation of random errors <span class="math inline">\(\epsilon_i\)</span> in the model equals zero? Does <span class="math inline">\(E\left(\sum_{i=1}^n \epsilon_i\right) = 0\)</span>? (<em>Hint: think about the difference between residuals <span class="math inline">\(\hat{\epsilon}_i = Y_i - \hat{Y}_i\)</span> and the true errors <span class="math inline">\(\epsilon_i = Y_i - E(Y_i)\)</span>.</em>) Explain your reasoning.</p>
-<p><em>Answer:</em></p>
+</section>
+</section>
+<section id="descriptive-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="descriptive-analysis">Descriptive analysis</h2>
+<p>Now that you have a clean dataset, you’ll use grouping and aggregation to compute several summary statistics that will help you explore whether there is an association between experiencing adverse childhood conditions and self-reported health, smoking status, and depressive disorders in areas where the ACE module was administered.</p>
+<section id="question-12-proportion-of-respondents-reporting-aces" class="level3">
+<h3 class="anchored" data-anchor-id="question-12-proportion-of-respondents-reporting-aces">Question 12: Proportion of respondents reporting ACEs</h3>
+<p>Calculate the overall proportion of respondents in the subsample that reported experiencing at least one adverse condition (given that they answered the ACE questions). Store the result as <code>mean_ace</code> and print.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proportion of respondents reporting at least one adverse condition</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>mean_ace <span class="ot">&lt;-</span> ...</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># print</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mean_ace)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-13-proportion-of-respondents-reporting-aces-by-health" class="level3">
+<h3 class="anchored" data-anchor-id="question-13-proportion-of-respondents-reporting-aces-by-health">Question 13: Proportion of respondents reporting ACEs by health</h3>
+<p><em>Does the proportion of respondents who reported experiencing adverse childhood conditions vary by general health?</em></p>
+<p>Compute the proportion of respondents reporting adverse childhood conditions separately by general health self-rating. Notice that the depression variable is dropped so that the result doesn’t also report the proportion of respondents reporting having been diagnosed with a depressive disorder. Notice also that the proportion of missing values for respondents indicating each general health rating is shown.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proportions grouped by general health</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Group by general health</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ace_health <span class="ot">&lt;-</span> final_brfss_data <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(general_health) <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">adverse_conditions =</span> <span class="fu">mean</span>(adverse_conditions))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ace_health, <span class="at">n=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-14-association-between-smoking-status-and-aces" class="level3">
+<h3 class="anchored" data-anchor-id="question-14-association-between-smoking-status-and-aces">Question 14: Association between smoking status and ACEs</h3>
+<p><em>Does the proportion of respondents who reported experiencing adverse childhood conditions vary by smoking status?</em></p>
+<p>Calculate the proportion of respondents reporting ACEs by smoking status (be sure the rows are arranged in appropriate order of smoking status) and store as <code>ace_smoking</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proportions grouped by smoking status</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ace_smoking <span class="ot">&lt;-</span> ...</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># print</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ace_smoking)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-15-association-between-depression-and-aces" class="level3">
+<h3 class="anchored" data-anchor-id="question-15-association-between-depression-and-aces">Question 15: Association between depression and ACEs</h3>
+<p><em>Does the proportion of respondents who reported experiencing adverse childhood conditions vary according to depressive disorder?</em></p>
+<p>Calculate the proportion of respondents reporting ACEs by whether respondents had been diagnosed with a depressive disorder and store as <code>ace_depression</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proportions grouped by having experienced depression</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ace_depression <span class="ot">&lt;-</span> ...</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># print</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ace_depression, <span class="at">n=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-16-exploring-subgroupings" class="level3">
+<h3 class="anchored" data-anchor-id="question-16-exploring-subgroupings">Question 16: Exploring subgroupings</h3>
+<p><em>Does the apparent association between general health and ACEs persist after accounting for sex?</em></p>
+<p>Repeat the calculation of the proportion of respondents reporting ACEs by general health rating, but also group by sex. Store the result as <code>ace_health_sex</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># group by general health and sex</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>ace_health_sex <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Use <code>pivot_wider</code> to put the sex as 2 different columns at the top of your dataframe and print it for easier readability.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-17" class="level3">
+<h3 class="anchored" data-anchor-id="question-17">Question 17</h3>
+<p>Even after rearrangement, the table in the last question is a little tricky to read. Instead, we’ll use the original longer data frame, <code>ace_health_sex</code>, to create a visual representation. Create a barplot with <code>ggplot</code> using the <code>geom_col</code> geometry. For the aesthetics (<code>aes</code>) the y-value will be proportion of respondents reporting ACEs, the x-value will be the general health rating, and the <code>fill</code> color will be according to <code>sex</code>. In <code>geom_col</code>, be sure to specify <code>position="dodge"</code> to place male and female counts next to one another for each health category (rather than stacked).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># coerce indices to columns for plotting</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <hr>
-<p><strong>5.</strong> (15 pt) Consider the simple linear regression model</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \epsilon_i\]</span></p>
-<p><strong>(a)</strong> (10 pts) Show that minimizing the sum of squared residuals leads to the following least squares coefficient estimates:</p>
-<p><span class="math display">\[\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^{n}(X_i - \bar{X})^2}\]</span></p>
-<p><span class="math display">\[\hat{\beta}_0 = \bar{Y} - \hat{\beta}_1 \bar{X}\]</span></p>
-<p>where <span class="math inline">\(\bar{X} = \sum_{i=1}^{n} X_i / n\)</span> and <span class="math inline">\(\bar{Y} = \sum_{i=1}^{n} Y_i / n\)</span>.</p>
-<p><strong>(b)</strong> (5 pts) Show that <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span> are unbiased estimators.</p>
-<p><em>Answer:</em></p>
-<hr>
-<p><strong>6.</strong> GPA. The director of admissions of a small college selected 120 students at random from the new freshman class in a study to determine whether a student’s grade point average (GPA) at the end of the freshman year can be predicted from the ACT test score.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the GPA dataset</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># gpa &lt;- read.csv("path/to/gpa_data.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>(a)</strong> (3 pt) In this problem, what is the predictor variable, and what is the response variable?</p>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (3 pt) Construct a scatter plot of the predictor and response variables. Comment on your impression of the relationship.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (3 pt) Fit a simple linear regression model using the <code>lm</code> function and report the estimated regression function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (3 pt) Add the fitted line to the scatter plot in (b). Does the estimated regression function appear to fit the data well?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(e)</strong> (3 pt) Obtain a point estimate of the mean freshman GPA for students with ACT test score equal to 30.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(f)</strong> (3 pt) What is the point estimate of the change in the mean response when the entrance test score increases by one point?</p>
-<p><em>Answer:</em></p>
-<p><strong>(g)</strong> (3 pt) Obtain the residuals and check whether they sum to zero.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(h)</strong> (3 pt) Estimate <span class="math inline">\(\sigma^2\)</span> and <span class="math inline">\(\sigma\)</span>. What are the units of them?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<hr>
-<p><strong>7.</strong> Airfreight breakage. A substance used in biological and medical research is shipped by airfreight to users in cartons of 1,000 ampules. Data were collected on the number of times the carton was transferred from one aircraft to another over the shipment route and the number of ampules found to be broken upon arrival.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the airfreight dataset</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># airfreight &lt;- read.csv("path/to/airfreight_data.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>(a)</strong> (6 pt) Obtain the estimated regression function. Plot the estimated regression function and the data. Does a linear regression function appear to give a good fit here?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (3 pt) Obtain a point estimate of the expected number of broken ampules when 1 transfer is made.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (3 pt) Estimate the increase in the expected number of ampules broken when there are 2 transfers as compared to 1 transfer.</p>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (3 pt) Verify that your fitted regression line goes through the point <span class="math inline">\((\bar{X}, \bar{Y})\)</span>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
+</section>
+</section>
+<section id="communicating-results" class="level2">
+<h2 class="anchored" data-anchor-id="communicating-results">Communicating results</h2>
+<section id="question-18-summary" class="level3">
+<h3 class="anchored" data-anchor-id="question-18-summary">Question 18: Summary</h3>
+<p><em>Is there an observed association between having ACEs and general health, smoking status, and depression among survey respondents who answered the ACE questions?</em></p>
+<p>Write a two to three sentence answer summarizing your findings. State an answer to the question in your first sentence, and then in your second/third sentences describe exactly what you observed in the foregoing descriptive analysis of the BRFSS data.</p>
+</section>
+<section id="question-19-scope-of-inference" class="level3">
+<h3 class="anchored" data-anchor-id="question-19-scope-of-inference">Question 19: Scope of inference</h3>
+<p>The BRFSS carefully collects a representative sample of U.S. adults with phone access. Do your findings suggest an association in the general public, and what concerns might limit generalization? Answer in two sentences.</p>
+</section>
+<section id="question-20" class="level3">
+<h3 class="anchored" data-anchor-id="question-20">Question 20</h3>
+<p>Notice that the language ‘association’ is non-causal: we don’t say that ACEs cause (or don’t cause) poorer health outcomes. This is intentional, because the BRFSS data are what are known as ‘observational’ data, i.e.&nbsp;not originating from a controlled experiment. There could be unobserved factors that explain the association. In a few sentences, propose a few potential factors not included in this homework that could explain this association between adverse childhood experiences and health.</p>
+<p>Answer in two or three sentences.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -918,7 +1142,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -1,10 +1,15 @@
 ---
 title: "Course Syllabus"
-subtitle: "PSTAT 126 — Linear Regression | Fall 2026 | UC Santa Barbara"
+subtitle: "PSTAT 100 — Data Science Concepts and Analysis | Winter 2027 | UC Santa Barbara"
 ---
 
+::: {.callout-warning}
+**Work in Progress** — This syllabus is not yet finalized and is subject to change.
+:::
+
 ## Course Information
-*The official syllabus document can be found [here](https://docs.google.com/document/d/13dqmvFFTKM5DPgPVuF-UN25JkuLgh17jiNmFCEDk3e0/edit?usp=sharing).*
+
+The official syllabus can be found [here](https://docs.google.com/document/d/1ZhYOe6gTvH0Xx65Q6ZsSPagvMqEl-fSdNio6N0m1iNg/edit?tab=t.0)
 
 ```{=html}
 <div class="info-grid">
@@ -14,11 +19,11 @@ subtitle: "PSTAT 126 — Linear Regression | Fall 2026 | UC Santa Barbara"
   </div>
   <div class="info-card">
     <div class="info-card-label">Lectures</div>
-    <p class="info-card-value">Mon / Wed<br>12:30 – 1:45 PM · TD-W 1701</p>
+    <p class="info-card-value">Tue/Thu 12:30–1:45 PM<br>North Hall 1006</p>
   </div>
   <div class="info-card">
     <div class="info-card-label">Office Hours</div>
-    <p class="info-card-value">Tuesday 10 – 11 AM on <a href="https://ucsb.zoom.us/j/81194403106?pwd=sQo3HO4iaAnzcY0apRmIyAdC1KbVfT.1">Zoom</a><br>See <a href="office-hours.html">office hours page</a></p>
+    <p class="info-card-value">See <a href="office-hours.html">office hours page</a></p>
   </div>
   <div class="info-card">
     <div class="info-card-label">Units</div>
@@ -26,91 +31,79 @@ subtitle: "PSTAT 126 — Linear Regression | Fall 2026 | UC Santa Barbara"
   </div>
   <div class="info-card">
     <div class="info-card-label">Prerequisites</div>
-    <p class="info-card-value">PSTAT 10 and PSTAT 120B</p>
+    <p class="info-card-value">PSTAT 120A, CS 9 or CS 16, and Math 4A</p>
+  </div>
+  <div class="info-card">
+    <div class="info-card-label">Teaching Assistants</div>
+    <p class="info-card-value">
+      Amelia Edwards<br><a href="mailto:amelia_edwards@ucsb.edu">amelia_edwards@ucsb.edu</a><br><br>
+      Yuting Ma<br><a href="mailto:yutingma@ucsb.edu">yutingma@ucsb.edu</a><br><br>
+      Bingjiang Xia<br><a href="mailto:bxia@ucsb.edu">bxia@ucsb.edu</a>
+    </p>
+  </div>
+  <div class="info-card">
+    <div class="info-card-label">Discussion Sections</div>
+    <p class="info-card-value">
+      Wed 9:00–9:50 AM · PHELP 1518<br>
+      Wed 10:00–10:50 AM · PHELP 1517<br>
+      Wed 11:00–11:50 AM · PHELP 1518<br>
+      Wed 12:00–12:50 PM · SSMS 1007<br>
+      Wed 1:00–1:50 PM · SSMS 1304
+    </p>
   </div>
 </div>
 ```
 
-**Computing requirements:** R version 4.4.0 or higher · RStudio version 2024.04.02 or higher
-
-## Readings
-
-**Faraway, J.J. (2004).** *Linear Models with R.* Chapman and Hall/CRC. [Free PDF →](https://utstat.toronto.edu/~brunner/books/LinearModelsWithR.pdf)
-
-**Weisberg, S. (2014).** *Applied Linear Regression.* Wiley. [Free PDF →](https://www.stat.purdue.edu/~qfsong/teaching/525/book/Weisberg-Applied-Linear-Regression-Wiley.pdf)
-
 ## Course Description
 
-Linear and multiple regression, analysis of residuals, transformations, variable and model selection including stepwise regression, and analysis of covariance. The course will stress the use of computer packages to solve real-world problems.
+Overview of data science key concepts and the use of tools for data retrieval, analysis, visualization, and reproducible research in preparation for advanced data science courses. Topics include an introduction to inference and prediction, principles of measurement, missing data, and notions of causality, statistical traps, and concepts in data ethics and privacy.
+
+## Computing Requirements
+
+- **R** version 4.4.0 or higher
+- **RStudio** version 2024.04.02 or higher
 
 ## Learning Objectives
 
 By the end of this course, students will be able to:
 
-- Formulate, fit, and interpret simple and multiple linear regression models
-- Conduct residual analysis and diagnose violations of model assumptions
-- Identify and handle outliers, leverage points, and multicollinearity
-- Apply transformations to linearize relationships and stabilize variance
-- Implement variable selection methods
-- Perform statistical inference and prediction in regression models
-- Use R to perform exploratory data analysis, model fitting, diagnostic plotting, and visualization
-
 ## Grading
 
 | Component | Weight | Notes |
 |:---|:---|:---|
-| Homework (4) | 40% | ~2 weeks per assignment |
-| Quizzes (4) | 10% | Lowest score dropped |
-| Labs (8) | 15% | Completed in your weekly section|
+| Homework | 40% | 4 assignments |
+| Quizzes | 10% | Lowest score dropped |
+| Labs | 15% | 8 assignments |
 | Midterm | 15% | Week 6, closed book |
 | Final Exam | 20% | Cumulative |
 
 ### Homework
 
-There will be four homework assignments. You will have approximately two weeks to complete each assignment. Assignments are due at **11:59 PM** on the date listed.
+There will be four homework assignments. You will have approximately two weeks to complete each assignment. All assignments are due at 11:59 PM on the date listed and must be submitted through Gradescope.
 
-You will have the opportunity to earn **two late passes** in this course. Each pass can be used for a 24-hour extension on a homework assignment. Late passes cannot be stacked.
-
-All homework must be submitted through [Gradescope](https://www.gradescope.com). Assignments marked "Late" (within 24 hours of the original deadline) on Gradescope will automatically use one of your late passes. If your assignment says "Late" and you don't have a pass remaining, you will receive a zero.
+**Late submissions:** Homeworks submitted after the deadline will be accepted for up to 3 days late, with a 10% deduction per day (1 day late = 90% max score, 2 days = 80% max, 3 days = 70% max). Submissions more than 3 days late will not be accepted and will receive a 0.
 
 ### Quizzes
 
-There will be four in-person quizzes. Quizzes will take place at the beginning of class — refer to the assignment calendar below for dates. Your **lowest quiz score will be dropped**.
+There will be four in-person quizzes. Please refer to the schedule for quiz dates. Quizzes will take place at the end of class. Your lowest quiz score will be dropped.
 
 ### Labs
 
-There will be 8 lab assignments to submit in the course. Labs will take place at your designated section time. 
+There will be 8 lab assignments. Labs will take place at your designated discussion section time and are submitted through Gradescope.
 
 ### Midterm
 
-The midterm will take place in class on **Monday of Week 6 (November 2nd)**. The exam will be closed book. A formula sheet will be provided.
+A midterm will take place in class during Week 6. The midterm is closed book; a formula sheet will be provided.
 
 ### Final Exam
 
-The final exam will take place on **Tuesday, December 8th from 12:00 – 3:00 PM**. The exam is cumulative. A formula sheet will be provided.
-
-## Assignment Calendar
-
-| Week Assigned | Assignment | Date Due | Week Due |
-|:---:|:---|:---:|:---:|
-| 1 | Optional Late Pass Questionnaire | Fri, Oct 3 | 1 |
-| 2 | HW 1 | Sat, Oct 17 | 3 |
-| 3 | Quiz 1 | Mon, Oct 12 | 3 |
-| 4 | HW 2 | Sat, Oct 31 | 5 |
-| 5 | Quiz 2 | Mon, Oct 26 | 5 |
-| 6 | Optional Late Pass Questionnaire | Sat, Nov 7 | 6 |
-| 6 | **Midterm** | Mon, Nov 2 | 6 |
-| 7 | HW 3 | Sat, Nov 14 | 8 |
-| 8 | Quiz 3 | Mon, Nov 16 | 8 |
-| 9 | HW 4 | Sat, Nov 28 | Finals |
-| 10 | Quiz 4 | Mon, Nov 30 | 10 |
-| Finals | **Final Exam** | Tue, Dec 8 · 12–3 PM | Finals |
+The final exam will take place on **Monday, March 15th from 12:00–3:00 PM**. The exam is cumulative and closed book; a formula sheet will be provided.
 
 ## Platforms
 
 **Canvas** — Grades, course announcements, and file/resource distribution.
 
-**[Course Website](https://pstat-126.github.io/)** — All course materials live here: the week-by-week schedule, lecture slides, homework assignments, and resources.
+**[Course Website](https://pstat-100.github.io/)** — All course materials live here: the week-by-week schedule, lecture slides, homework assignments, and resources.
 
 **[Gradescope](https://www.gradescope.com)** — Submitting assignments, viewing feedback, and viewing quiz/midterm/final scores.
 

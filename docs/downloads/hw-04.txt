@@ -1,0 +1,314 @@
+---
+title: "Homework 4"
+subtitle: "PSTAT 100 — Fall 2026"
+author: "Your Name Here"
+date: today
+format: pdf
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(broom)
+knitr::opts_chunk$set(fig.width = 7, fig.height = 5, warning = FALSE, message = FALSE)
+options(digits = 4)
+```
+
+**Instructions:** Complete all questions below and submit your rendered PDF to Gradescope. When uploading, assign pages to each question. If the `broom` package is missing, run `install.packages("broom")` in the console before rendering.
+
+**Data:** Download the data folder [here](https://drive.google.com/drive/folders/1m2K7Mi4-zI-Xs6kBZo6tcueEuSeEnQHH?usp=drive_link) and place the contents in a `data/` subdirectory next to this `.qmd` file.
+
+---
+
+## Background: California Department of Developmental Services
+
+From Taylor, S. A., & Mickel, A. E. (2014). Simpson's Paradox: A Data Set and Discrimination Case Study Exercise. *Journal of Statistics Education*, 22(1).
+
+> Most states in the USA provide services and support to individuals with developmental disabilities (e.g., intellectual disability, cerebral palsy, autism, etc.) and their families. The agency through which the State of California serves the developmentally-disabled population is the California Department of Developmental Services (DDS) ... One of the responsibilities of DDS is to allocate funds that support over 250,000 developmentally-disabled residents. A number of years ago, an allegation of discrimination was made and supported by a univariate analysis that examined average annual expenditures on consumers by ethnicity. The analysis revealed that the average annual expenditures on Hispanic consumers was approximately one-third of the average expenditures on White non-Hispanic consumers.
+
+In this assignment, you'll analyze the deidentified DDS data to answer the question: *is there evidence of ethnic or gender discrimination in allocation of DDS funds?*
+
+---
+
+## DDS data
+
+```{r import}
+dds <- read_csv('data/california-dds.csv')
+print(dds)
+```
+
+Take a moment to open and read the data documentation (`data > california-dds-documentation.md`).
+
+---
+
+## Question 1: Data description
+
+Write a short paragraph answering the following questions based on the data documentation.
+
+- (i) Why were the data collected? What is the purpose of this dataset?
+- (ii) What are the observational units?
+- (iii) What is the population of interest?
+- (iv) How was the sample obtained (*e.g.* random sampling, administrative data, convenience sampling, etc.)?
+- (v) Can inferences about the population be drawn from the sample?
+
+In addition, make a table summarizing the variables measured. Use the format below.
+
+| Name | Variable description | Type | Units of measurement |
+|------|---------------------|------|---------------------|
+| ID   | Unique consumer identifier | Numeric | None |
+
+*Type your answer here, replacing this text.*
+
+---
+
+## Exploratory analysis
+
+### Question 2: Alleged discrimination
+
+Construct a data frame showing the median expenditure for each ethnicity, along with the sample size for each ethnic group, sorted from the largest group to the smallest. Store it as `median_expend_by_eth`.
+
+In one or two sentences: how do the median expenditures for Hispanic and White non-Hispanic consumers compare, and which ethnic groups have very few consumers in the sample?
+
+```{r alleged-discrimination}
+median_expend_by_eth <- ...
+
+print(median_expend_by_eth, n = 15)
+```
+
+*Type your answer here, replacing this text.*
+
+### Question 3: Plot median expenditures
+
+Construct a point-and-line plot of median expenditure (y) against ethnicity (x), with:
+
+- ethnicities sorted by descending median expenditure;
+- the median expenditure axis shown on the log scale;
+- the y-axis labeled 'Median expenditure'; and
+- no x-axis label.
+
+A point-and-line plot uses both `geom_point` and `geom_line` with the same x and y aesthetics. (Hint: when x is categorical, `geom_line()` needs `aes(group = 1)` to connect the points.) Store the result as `fig_1` and display the plot.
+
+```{r plot-median-expenditures}
+fig_1 <- ...
+
+print(fig_1)
+```
+
+### Question 4: Age and expenditure
+
+How does expenditure differ by age? Construct a scatterplot of expenditure (y) against age (x). Store the plot as `fig_2`. In one or two sentences, comment on the plot: what is the main pattern it reveals? *Hint:* consider transforming the y-axis to better visualize the results.
+
+```{r age-expenditure}
+fig_2 <- ...
+
+print(fig_2)
+```
+
+*Type your answer here, replacing this text.*
+
+```{r dds-cat}
+dds_cat <- dds |>
+  mutate(across(c(`Age Cohort`, Ethnicity, Gender), as.factor),
+         `Age Cohort` = fct_relevel(`Age Cohort`, "0 to 5", "6 to 12"))
+
+levels(dds_cat$`Age Cohort`)
+```
+
+### Question 5: Age structure of the sample
+
+Here you'll explore the age composition of each ethnic group in the sample.
+
+- (i) Count the number of consumers in each combination of ethnicity and age cohort. Use `dds_cat` so that the order of age cohorts is preserved. Store the result as `samp_sizes`.
+- (ii) Construct a point-and-line plot of the sample size (y) against age cohort (x), with one line per ethnic group (mapped to color). Make sure the age cohorts appear in order on the x-axis. Store the plot as `fig_3` and display it.
+- (iii) Are there differences in age composition between ethnic groups? Then look at the Multi Race group: given what you saw in Question 4, why might the median expenditure for this group be lower than for the others? Answer in 2-3 sentences.
+
+```{r age-structure}
+samp_sizes <- ...
+
+fig_3 <- ...
+
+print(fig_3)
+```
+
+*Type your answer here, replacing this text.*
+
+### Question 6: Correcting for age
+
+Construct a point-and-line chart based on `dds_cat` with:
+
+- ethnicity on the x axis
+- no x axis label
+- median expenditure on the y axis
+- the y axis displayed on the log scale
+- age cohort mapped to color and sorted in order of age
+- lines connecting points that display the median expenditure for each ethnicity and cohort, with one line per age cohort
+
+Store the result as `fig_4` and display the graphic. Then, in one sentence: comparing consumers *in the same age cohort*, how do median expenditures for Hispanic and White non-Hispanic consumers compare?
+
+```{r correcting-for-age}
+fig_4 <- ...
+
+print(fig_4)
+```
+
+*Type your answer here, replacing this text.*
+
+---
+
+## Statistical inference: adjusting for age
+
+### Question 7: The unadjusted difference
+
+We'll start by comparing minorities and non-minorities without any adjustment. Define "non-minority" as "White not Hispanic" and "minority" as all other ethnicities.
+
+- (i) Add a logical variable named `Minority` to `dds_cat` (`TRUE` for minority consumers).
+- (ii) Write a function, `compute_mean_diff`, that takes a data frame and returns the mean expenditure of minority consumers minus the mean expenditure of non-minority consumers (in dollars). Apply it to `dds_cat`.
+- (iii) Bootstrap this difference: resample whole rows (consumers) of `dds_cat` with replacement 1000 times, as in lecture, and apply `compute_mean_diff` to each bootstrap sample. Plot a histogram of the bootstrap distribution, and compute a 95% bootstrap percentile confidence interval.
+- (iv) Based on your interval, what range of values for the mean difference **in the population** is consistent with the data? Based on the previous questions, why can we **not** take this as evidence of discrimination? Answer in 2-3 sentences.
+
+```{r unadjusted-difference}
+## (i) add Minority to dds_cat
+dds_cat <- ...
+
+## (ii) difference in mean expenditure
+compute_mean_diff <- function(data) {
+  ...
+}
+compute_mean_diff(dds_cat)
+
+## (iii) bootstrap
+set.seed(100)
+n_bootstrap <- 1000
+boot_mean_diff <- numeric(n_bootstrap)
+for (rep_id in 1:n_bootstrap) {
+  ...
+}
+
+## 95% confidence interval and histogram
+...
+```
+
+*Type your answer here, replacing this text.*
+
+### Question 8: Using IPW to adjust for age
+
+The **propensity score** $e(X_i)$ is the probability that a consumer in age cohort $X_i$ is a minority. We estimate it by the fraction of consumers in that cohort who are minorities.
+
+The age-adjusted mean for each group is a weighted mean:
+
+$$\hat{\mu}_{\text{minority}} = \frac{\sum_{i: Z_i=1} w_i Y_i}{\sum_{i: Z_i=1} w_i} \quad \text{with } w_i = \frac{1}{e(X_i)}$$
+
+$$\hat{\mu}_{\text{non-minority}} = \frac{\sum_{i: Z_i=0} w_i Y_i}{\sum_{i: Z_i=0} w_i} \quad \text{with } w_i = \frac{1}{1 - e(X_i)}$$
+
+- (i) Write a function, `compute_adjusted_diff`, that takes a data frame and returns the age-adjusted difference. First add the propensity score as a column `e_x` (hint: `group_by(`Age Cohort`) |> mutate(e_x = mean(Minority)) |> ungroup()`), then compute the weights and the two weighted means. Apply it to `dds_cat`.
+- (ii) Bootstrap `compute_adjusted_diff` 1000 times, as in Question 7. Plot a histogram of the bootstrap distribution with a dashed vertical line at 0, and compute a 95% bootstrap percentile confidence interval.
+
+```{r ipw}
+## (i) IPW age-adjusted difference
+compute_adjusted_diff <- function(data) {
+  ...
+}
+compute_adjusted_diff(dds_cat)
+
+## (ii) bootstrap
+set.seed(101)
+boot_adjusted_diff <- numeric(n_bootstrap)
+for (rep_id in 1:n_bootstrap) {
+  ...
+}
+
+## 95% confidence interval and histogram
+...
+```
+
+### Question 9: Interpreting the IPW results
+
+Based on your 95% confidence interval, what range of values for the age-adjusted difference in the population is consistent with the data? How does this compare to the unadjusted interval from Question 7? Does there still seem to be a difference in expenditures after adjusting for age? Answer in 2-3 sentences.
+
+*Type your answer here, replacing this text.*
+
+---
+
+## Regression analysis
+
+```{r dds-lm}
+dds_lm <- dds_cat |>
+  mutate(Ethnicity = fct_relevel(Ethnicity, "White not Hispanic"))
+```
+
+### Question 10: Model fitting
+
+Fit the linear regression of `log(Expenditures)` on `Age Cohort`, `Gender`, and `Ethnicity` (in that order), using `dds_lm`. Store the result as `expenditures_fit`.
+
+The rest of the code stores the estimates and standard errors as a tidy data frame, `coef_tbl`, with an extra column `ratio = exp(estimate)`.
+
+```{r model-fitting}
+expenditures_fit <- ...
+
+coef_tbl <- tidy(expenditures_fit) |>
+  mutate(ratio = exp(estimate)) |>
+  select(term, estimate, std.error, ratio)
+print(coef_tbl, n = 15)
+```
+
+### Question 11: Interpretation
+
+Answer in 3-5 sentences total.
+
+- (i) Are the differences between age cohorts large compared with their standard errors? How many *times* larger are expenditures typically for a consumer aged 51+ than for a consumer aged 0 to 5 of the same gender and ethnicity? (Hint: use the `ratio` column.)
+- (ii) Are any of the ethnicity coefficients large compared with their standard errors? Interpret the `EthnicityHispanic` coefficient on the ratio scale.
+- (iii) Which ethnicity coefficients have the largest standard errors, and why? (Look back at Question 2.)
+
+*Type your answer here, replacing this text.*
+
+### Question 12: Bootstrap confidence intervals
+
+- (i) Resample whole rows of `dds_lm` with replacement 1000 times. For each bootstrap sample, refit the model from Question 10 and save three coefficients: `EthnicityHispanic`, `GenderMale`, and `` `Age Cohort`22 to 50 ``. The code below pulls these out by name with `coef(boot_fit)[terms]`.
+- (ii) Complete the table `boot_summary`. For each of the three coefficients, it should show the estimate, the formula standard error (`std.error` from Question 10), the bootstrap standard error, and a 95% bootstrap percentile confidence interval. Exponentiate the interval for `EthnicityHispanic` and interpret it in one sentence, comparing consumers of the same age cohort and gender. Is there evidence of a gender difference?
+- (iii) The two standard errors are about the same for `EthnicityHispanic` and `GenderMale`, but not for `` `Age Cohort`22 to 50 ``. Compute the standard deviation of log expenditures within each age cohort, and use it to explain why. (Hint: the 22 to 50 coefficient compares the 22-50 cohort with the 0-5 cohort. What does the formula assume about the spread?)
+
+```{r bootstrap-ci}
+terms <- c("EthnicityHispanic", "GenderMale", "`Age Cohort`22 to 50")
+
+## (i) paired bootstrap
+set.seed(200)
+boot_coefs <- matrix(NA, nrow = n_bootstrap, ncol = length(terms),
+                     dimnames = list(NULL, terms))
+for (rep_id in 1:n_bootstrap) {
+  boot_dds <- ...  # resample whole rows of dds_lm
+  boot_fit <- ...  # refit the Question 10 model
+  boot_coefs[rep_id, ] <- coef(boot_fit)[terms]
+}
+
+## (ii) summary table: one row per coefficient
+boot_summary <- tibble(
+  term = terms,
+  estimate = ...,
+  formula_se = ...,
+  boot_se = ...,
+  lower = ...,
+  upper = ...
+)
+boot_summary
+
+## Hispanic interval on the ratio scale
+...
+
+## (iii) standard deviation of log expenditures in each age cohort
+...
+```
+
+*Type your answer here, replacing this text.*
+
+### Question 13: Summary
+
+Write a one-paragraph summary of your analysis. Focus on answering the question, 'do the data provide evidence of ethnic or gender discrimination in allocation of DDS funds?'
+
+Your summary should include the following:
+
+- a description of the data indicating observations, variables, and sampling mechanism;
+- a description of any important exploratory findings;
+- a description of the methods you used to analyze the data (don't worry about capturing every detail);
+- a description of the findings of the analysis, including confidence intervals;
+- an answer to the question.
+
+*Type your answer here, replacing this text.*

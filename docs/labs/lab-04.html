@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 4: Prediction, ANOVA, and Model Diagnostics – PSTAT 126</title>
+<title>Lab 4: Data Visualization – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,35 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,7 +120,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -330,27 +301,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -365,35 +325,21 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#load-and-inspect-the-data" id="toc-load-and-inspect-the-data" class="nav-link" data-scroll-target="#load-and-inspect-the-data">Load and inspect the data</a>
+  <li><a href="#background-elements-of-graphics" id="toc-background-elements-of-graphics" class="nav-link active" data-scroll-target="#background-elements-of-graphics">Background: elements of graphics</a></li>
+  <li><a href="#data-import-gdp-and-life-expectancy" id="toc-data-import-gdp-and-life-expectancy" class="nav-link" data-scroll-target="#data-import-gdp-and-life-expectancy">Data import: GDP and life expectancy</a></li>
+  <li><a href="#life-expectancy-and-gdp-per-capita" id="toc-life-expectancy-and-gdp-per-capita" class="nav-link" data-scroll-target="#life-expectancy-and-gdp-per-capita">Life expectancy and GDP per capita</a>
   <ul class="collapse">
-  <li><a href="#quick-visual-review-of-the-data" id="toc-quick-visual-review-of-the-data" class="nav-link" data-scroll-target="#quick-visual-review-of-the-data">Quick visual review of the data</a></li>
+  <li><a href="#basic-scatterplots" id="toc-basic-scatterplots" class="nav-link" data-scroll-target="#basic-scatterplots">Basic scatterplots</a></li>
+  <li><a href="#adjusting-axis-scales-labels-and-limits" id="toc-adjusting-axis-scales-labels-and-limits" class="nav-link" data-scroll-target="#adjusting-axis-scales-labels-and-limits">Adjusting axis scales, labels, and limits</a></li>
   </ul></li>
-  <li><a href="#fitting-the-model" id="toc-fitting-the-model" class="nav-link" data-scroll-target="#fitting-the-model">Fitting the model</a></li>
-  <li><a href="#confidence-and-prediction-intervals" id="toc-confidence-and-prediction-intervals" class="nav-link" data-scroll-target="#confidence-and-prediction-intervals">Confidence and Prediction Intervals</a>
+  <li><a href="#using-aesthetic-attributes-to-display-other-variables" id="toc-using-aesthetic-attributes-to-display-other-variables" class="nav-link" data-scroll-target="#using-aesthetic-attributes-to-display-other-variables">Using aesthetic attributes to display other variables</a>
   <ul class="collapse">
-  <li><a href="#point-prediction" id="toc-point-prediction" class="nav-link" data-scroll-target="#point-prediction">Point prediction</a></li>
-  <li><a href="#confidence-interval-for-the-mean-response" id="toc-confidence-interval-for-the-mean-response" class="nav-link" data-scroll-target="#confidence-interval-for-the-mean-response">Confidence interval for the mean response</a></li>
-  <li><a href="#prediction-interval-for-a-new-observation" id="toc-prediction-interval-for-a-new-observation" class="nav-link" data-scroll-target="#prediction-interval-for-a-new-observation">Prediction interval for a new observation</a></li>
-  <li><a href="#coding-exercise" id="toc-coding-exercise" class="nav-link" data-scroll-target="#coding-exercise">Coding exercise</a></li>
-  <li><a href="#visualizing-both-intervals" id="toc-visualizing-both-intervals" class="nav-link" data-scroll-target="#visualizing-both-intervals">Visualizing both intervals</a></li>
+  <li><a href="#question-1-color-encoding" id="toc-question-1-color-encoding" class="nav-link" data-scroll-target="#question-1-color-encoding">Question 1: Color encoding</a></li>
   </ul></li>
-  <li><a href="#analysis-of-variance" id="toc-analysis-of-variance" class="nav-link" data-scroll-target="#analysis-of-variance">Analysis of Variance</a>
+  <li><a href="#faceting" id="toc-faceting" class="nav-link" data-scroll-target="#faceting">Faceting</a>
   <ul class="collapse">
-  <li><a href="#extracting-anova-components" id="toc-extracting-anova-components" class="nav-link" data-scroll-target="#extracting-anova-components">Extracting ANOVA components</a></li>
-  <li><a href="#r2" id="toc-r2" class="nav-link" data-scroll-target="#r2"><span class="math inline">\(R^2\)</span></a></li>
-  <li><a href="#connection-between-f-and-t" id="toc-connection-between-f-and-t" class="nav-link" data-scroll-target="#connection-between-f-and-t">Connection between <span class="math inline">\(F\)</span> and <span class="math inline">\(t\)</span></a></li>
+  <li><a href="#question-2-panel-resizing" id="toc-question-2-panel-resizing" class="nav-link" data-scroll-target="#question-2-panel-resizing">Question 2: Panel resizing</a></li>
   </ul></li>
-  <li><a href="#model-diagnostics" id="toc-model-diagnostics" class="nav-link" data-scroll-target="#model-diagnostics">Model Diagnostics</a>
-  <ul class="collapse">
-  <li><a href="#plot-1-residuals-vs.-x-linearity" id="toc-plot-1-residuals-vs.-x-linearity" class="nav-link" data-scroll-target="#plot-1-residuals-vs.-x-linearity">Plot 1: Residuals vs.&nbsp;<span class="math inline">\(X\)</span> (linearity)</a></li>
-  <li><a href="#plot-2-residuals-vs.-fitted-values-equal-variance" id="toc-plot-2-residuals-vs.-fitted-values-equal-variance" class="nav-link" data-scroll-target="#plot-2-residuals-vs.-fitted-values-equal-variance">Plot 2: Residuals vs.&nbsp;Fitted Values (equal variance)</a></li>
-  <li><a href="#plot-3-qq-plot-normality" id="toc-plot-3-qq-plot-normality" class="nav-link" data-scroll-target="#plot-3-qq-plot-normality">Plot 3: QQ-plot (normality)</a></li>
-  </ul></li>
-  <li><a href="#wrap-up" id="toc-wrap-up" class="nav-link" data-scroll-target="#wrap-up">Wrap-up</a></li>
-  <li><a href="#submission-instructions" id="toc-submission-instructions" class="nav-link" data-scroll-target="#submission-instructions">Submission Instructions</a></li>
   </ul>
 </nav>
     </div>
@@ -402,8 +348,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-04.html">Lab 4</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 4: Prediction, ANOVA, and Model Diagnostics</h1>
-<p class="subtitle lead">PSTAT 126 — Mon, Oct 26</p>
+<h1 class="title">Lab 4: Data Visualization</h1>
+<p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
 
@@ -420,303 +366,240 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Download the <code>.Rmd</code> file below, open it in RStudio, and work through the exercises inside.</p>
-</div>
-</div>
-<p><a href="lab-04.Rmd" class="btn btn-primary" download="lab-04.Rmd">Download lab-04.Rmd</a></p>
-<section id="learning-goals" class="level2">
-<h2 class="anchored" data-anchor-id="learning-goals">Learning goals</h2>
-<p>In this lab, we will work with the <strong>Palmer Penguins</strong> dataset. Our main goals are:</p>
-<ol type="1">
-<li>Distinguish between <strong>confidence intervals for the mean response</strong> and <strong>prediction intervals for new observations</strong>.</li>
-<li>Compute and visualize CI and PI bands using <code>predict()</code>.</li>
-<li>Partition variation using the <strong>ANOVA table</strong> and interpret <span class="math inline">\(R^2\)</span>.</li>
-<li>Verify the <span class="math inline">\(F = t^2\)</span> relationship in simple linear regression.</li>
-<li>Check model assumptions using <strong>residual plots</strong> and <strong>QQ-plots</strong>.</li>
-</ol>
+<p>Data visualizations are graphical representations of quantitative or qualitative data. Visualizations are essential for both exploration and presentation: they help identify patterns, guide model development, check assumptions, and communicate results effectively. Creating good visualizations is an iterative process—plot, evaluate, and revise—where exploratory graphics prioritize speed and insight, while presentation graphics focus on clarity and refinement.</p>
+<p><strong>Objectives</strong></p>
+<p>In this lab you’ll become familiar with the basic functionality of ggplot — the basic kinds of graphics it generates and how to construct these graphics from a dataframe — and get a taste of the process of constructing good graphics.</p>
+<p><strong>Technical tutorial</strong>. You’ll get an introduction to each of these steps:</p>
+<ul>
+<li>Creating a chart object from a dataframe</li>
+<li>Encodings: mapping columns to graphical elements</li>
+<li>Marks: geometric objects displayed on a plot (<em>e.g.</em>, points, lines, polygons)</li>
+<li>Aesthetics: display attributes of geometric objects (<em>e.g.</em>, color, shape, transparency)</li>
+<li>Customization: adjusting axes, labels, scales.</li>
+</ul>
+<p><strong>Visualization process</strong>. In addition, our goal is to model for you the process of constructing a good visualization through iterative revisions.</p>
+<ul>
+<li>Identifying and fixing display problems</li>
+<li>Discerning informative from non-informative graphical elements</li>
+<li>Designing efficient displays</li>
+</ul>
+<hr>
+<section id="background-elements-of-graphics" class="level2">
+<h2 class="anchored" data-anchor-id="background-elements-of-graphics">Background: elements of graphics</h2>
+<p>To understand why ggplot works the way it does, it is helpful to have a framework for characterizing the elements of a graphic. Broadly speaking, graphics consist of sets of <strong>axes</strong>, <strong>geometric objects</strong> plotted on those axes, <strong>aesthetic attributes</strong> of geometric objects, and <strong>text</strong> used to label axes, objects, or aesthetics.</p>
+<section id="axes" class="level4">
+<h4 class="anchored" data-anchor-id="axes">Axes</h4>
+<p>Axes provide a reference system for a graphic, defining the space and scale—such as Cartesian, polar, or geographic coordinates—within which the graphic is constructed.</p>
 </section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<section id="geometric-objects" class="level4">
+<h4 class="anchored" data-anchor-id="geometric-objects">Geometric objects</h4>
+<p>Geometric objects are shapes like points, lines, and bars placed on axes, and visualizations are often defined by the type of object used, such as points for scatterplots or bars for bar plots.</p>
+</section>
+<section id="aesthetic-attributes" class="level4">
+<h4 class="anchored" data-anchor-id="aesthetic-attributes">Aesthetic attributes</h4>
+<p>In graphics, ‘aesthetic attributes’ are features of geometric objects—such as color, opacity, shape, and size—that help convey information.</p>
+</section>
+<section id="text" class="level4">
+<h4 class="anchored" data-anchor-id="text">Text</h4>
+<p>Text in graphics labels axes, objects, and legends, providing essential information for interpreting a plot, and is especially important in presentation graphics.</p>
+<hr>
+</section>
+</section>
+<section id="data-import-gdp-and-life-expectancy" class="level2">
+<h2 class="anchored" data-anchor-id="data-import-gdp-and-life-expectancy">Data import: GDP and life expectancy</h2>
+<p>We’ll be illustrating ggplot functionality and visualization process using a dataset comprising observations of life expectancies at birth for men, women, and the general population, along with GDP per capita and total population for 158 countries at approximately five-year intervals from 2000 to 2019.</p>
+<ul>
+<li><strong>Observational units:</strong> countries</li>
+<li><strong>Variables:</strong> country, year, life expectancy at birth (men, women, overall), GDP per capita, total population, region (continent), and subregion</li>
+</ul>
+<p>The data come from merging several smaller datasets, mostly collected from <a href="https://data.worldbank.org/">World Bank Open Data</a>. The cell below imports and merges component datasets.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Import and format country regional information</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>countryinfo <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'Lab4/country-info.csv'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">7</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">'Country Code'</span> <span class="ot">=</span> <span class="st">'alpha-3'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import and format GDP per capita</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>gdp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'Lab4/gdp-per-capita.csv'</span>, <span class="at">locale =</span> <span class="fu">locale</span>(<span class="at">encoding =</span> <span class="st">'latin1'</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="st">'Indicator Name'</span>, <span class="sc">-</span><span class="st">'Indicator Code'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span><span class="fu">c</span>(<span class="st">'Country Name'</span>, <span class="st">'Country Code'</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">'Year'</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">'GDP_per_capita'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">as.integer</span>(Year))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Import and format life expectancies</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>life <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'Lab4/life-expectancy.csv'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Life_Expectancy =</span> All,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">Male_Life_Expectancy =</span> Male,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">Female_Life_Expectancy =</span> Female)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import population data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'Lab4/population.csv'</span>, <span class="at">locale =</span> <span class="fu">locale</span>(<span class="at">encoding =</span> <span class="st">'latin1'</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span><span class="fu">c</span>(<span class="st">'Country Name'</span>, <span class="st">'Country Code'</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">'Year'</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">'Population'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">as.integer</span>(Year)) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(<span class="st">'Country Name'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>merge1 <span class="ot">&lt;-</span> <span class="fu">left_join</span>(life, gdp, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'Country Name'</span>, <span class="st">'Year'</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>merge2 <span class="ot">&lt;-</span> <span class="fu">left_join</span>(merge1, countryinfo, <span class="at">by =</span> <span class="st">'Country Code'</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>merge3 <span class="ot">&lt;-</span> <span class="fu">left_join</span>(merge2, pop, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'Country Code'</span>, <span class="st">'Year'</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> merge3 <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="st">'Country Code'</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 </section>
-<section id="load-and-inspect-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="load-and-inspect-the-data">Load and inspect the data</h2>
-<p>We will again use the <code>penguins</code> dataset.</p>
+<section id="life-expectancy-and-gdp-per-capita" class="level2">
+<h2 class="anchored" data-anchor-id="life-expectancy-and-gdp-per-capita">Life expectancy and GDP per capita</h2>
+<p>Here you’ll see how marks and encodings work in a basic sense, along with some examples of how to adjust encodings.</p>
+<section id="basic-scatterplots" class="level3">
+<h3 class="anchored" data-anchor-id="basic-scatterplots">Basic scatterplots</h3>
+<p>The following code constructs a scatterplot of life expectancy at birth against GDP per capita; each point corresponds to one country in one year. <code>ggplot(data, aes(...))</code> constructs a ggplot object from the dataframe and specifies the aesthetic mappings. The result is passed to <code>geom_point()</code>, which adds points to the plot. Additional layers—such as scales and themes—are added to refine the visualization.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"penguins"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"GDP per capita"</span>, <span class="at">y =</span> <span class="st">"Life Expectancy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>For this lab, we will focus on the variables:</p>
-<ul>
-<li><code>body_mass_g</code>: body mass in grams</li>
-<li><code>bill_length_mm</code>: bill length in millimeters</li>
-<li><code>species</code>: penguin species</li>
-</ul>
-<p>Let us keep only the variables we need and remove missing values.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>penguins_lab <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, bill_length_mm, body_mass_g) <span class="sc">%&gt;%</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins_lab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="quick-visual-review-of-the-data" class="level3">
-<h3 class="anchored" data-anchor-id="quick-visual-review-of-the-data">Quick visual review of the data</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins_lab, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> species)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Body Mass vs Bill Length"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Bill Length (mm)"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Body Mass (g)"</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Does the relationship look linear? Does the spread of points appear roughly constant across the range of bill lengths?</p>
 </section>
-</section>
-<section id="fitting-the-model" class="level2">
-<h2 class="anchored" data-anchor-id="fitting-the-model">Fitting the model</h2>
-<p>We model body mass (<code>body_mass_g</code>) using bill length (<code>bill_length_mm</code>) as the predictor.</p>
+<section id="adjusting-axis-scales-labels-and-limits" class="level3">
+<h3 class="anchored" data-anchor-id="adjusting-axis-scales-labels-and-limits">Adjusting axis scales, labels, and limits</h3>
+<p>In ggplot2, axis adjustments are made using <code>scale_x_*()</code> and <code>scale_y_*()</code> functions, which allow you to modify scale types, labels, limits, and tick formatting.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>reg_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> penguins_lab)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(reg_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Custom axis label</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy)) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"GDP per capita"</span>, <span class="at">y =</span> <span class="st">"Life Expectancy at Birth"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Don't start y axis at zero</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy)) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"GDP per capita"</span>, <span class="at">y =</span> <span class="st">"Life Expectancy at Birth"</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="fu">min</span>(data<span class="sc">$</span>Life_Expectancy), <span class="cn">NA</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Log scale for x axis</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy)) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"GDP per capita"</span>, <span class="at">y =</span> <span class="st">"Life Expectancy at Birth"</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="fu">min</span>(data<span class="sc">$</span>Life_Expectancy), <span class="cn">NA</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 </section>
-<section id="confidence-and-prediction-intervals" class="level2">
-<h2 class="anchored" data-anchor-id="confidence-and-prediction-intervals">Confidence and Prediction Intervals</h2>
-<p>When predicting at a new value <span class="math inline">\(x^*\)</span>, there are two distinct questions:</p>
-<ul>
-<li><strong>Confidence interval for the mean response:</strong> What is the average body mass for <em>all</em> penguins with bill length <span class="math inline">\(x^*\)</span>? Uncertainty comes only from estimating the regression line.</li>
-<li><strong>Prediction interval for a new observation:</strong> What will the body mass of <em>one new</em> penguin with bill length <span class="math inline">\(x^*\)</span> be? Uncertainty comes from both the estimated line and irreducible individual noise <span class="math inline">\(\varepsilon^*\)</span>.</li>
-</ul>
-<p>The formulas are:</p>
-<p><span class="math display">\[\text{CI: } \hat{Y}^* \pm t_{1-\alpha/2,\, n-2}\sqrt{\text{MSE}\!\left(\frac{1}{n} + \frac{(x^* - \bar{X})^2}{S_{xx}}\right)}\]</span></p>
-<p><span class="math display">\[\text{PI: } \hat{Y}^* \pm t_{1-\alpha/2,\, n-2}\sqrt{\text{MSE}\!\left(1 + \frac{1}{n} + \frac{(x^* - \bar{X})^2}{S_{xx}}\right)}\]</span></p>
-<p>The extra <span class="math inline">\(1\)</span> under the radical in the PI accounts for the irreducible individual noise <span class="math inline">\(\varepsilon^*\)</span>.</p>
-<section id="point-prediction" class="level3">
-<h3 class="anchored" data-anchor-id="point-prediction">Point prediction</h3>
-<p>Suppose a new penguin has bill length 45 mm.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>new_penguin <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">bill_length_mm =</span> <span class="dv">45</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(reg_fit, <span class="at">newdata =</span> new_penguin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
-<section id="confidence-interval-for-the-mean-response" class="level3">
-<h3 class="anchored" data-anchor-id="confidence-interval-for-the-mean-response">Confidence interval for the mean response</h3>
+<section id="using-aesthetic-attributes-to-display-other-variables" class="level2">
+<h2 class="anchored" data-anchor-id="using-aesthetic-attributes-to-display-other-variables">Using aesthetic attributes to display other variables</h2>
+<p>You can adjust the transparency of points globally by setting the <code>alpha</code> argument inside <code>geom_point()</code>. This reduces overplotting and reveals underlying patterns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(reg_fit, <span class="at">newdata =</span> new_penguin, <span class="at">interval =</span> <span class="st">"confidence"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 1.</strong> Interpret this confidence interval in context.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="prediction-interval-for-a-new-observation" class="level3">
-<h3 class="anchored" data-anchor-id="prediction-interval-for-a-new-observation">Prediction interval for a new observation</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(reg_fit, <span class="at">newdata =</span> new_penguin, <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 2.</strong> Compare the widths of the CI and PI. Which is wider? Why?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="coding-exercise" class="level3">
-<h3 class="anchored" data-anchor-id="coding-exercise">Coding exercise</h3>
-<p>Obtain a 99% CI and 99% PI for a penguin with bill length 50 mm.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>new_penguin2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">bill_length_mm =</span> <span class="dv">50</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: compute 99% CI for the mean response at bill_length_mm = 50</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ci_99 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: compute 99% PI for a new observation at bill_length_mm = 50</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>pi_99 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy)) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="visualizing-both-intervals" class="level3">
-<h3 class="anchored" data-anchor-id="visualizing-both-intervals">Visualizing both intervals</h3>
+<p>You can also map a variable to an aesthetic using <code>aes()</code> so that the visual attribute represents data dynamically.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ci <span class="ot">&lt;-</span> <span class="fu">predict</span>(reg_fit, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pi <span class="ot">&lt;-</span> <span class="fu">predict</span>(reg_fit, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins_lab, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> pi[, <span class="st">"lwr"</span>], <span class="at">ymax =</span> pi[, <span class="st">"upr"</span>]), <span class="at">fill =</span> <span class="st">"orange"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> ci[, <span class="st">"lwr"</span>], <span class="at">ymax =</span> ci[, <span class="st">"upr"</span>]), <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> ci[, <span class="st">"fit"</span>]), <span class="at">color =</span> <span class="st">"firebrick"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Regression Line with Confidence and Prediction Bands"</span>,</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Bill Length (mm)"</span>,</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Body Mass (g)"</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use opacity as an encoding channel</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">alpha =</span> Year)) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Question 3.</strong> Where are the bands narrowest on the plot? What happens to the width of both intervals as <span class="math inline">\(x^*\)</span> moves away from <span class="math inline">\(\bar{X}\)</span>? What does this say about making predictions far from the center of the data?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="analysis-of-variance" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-of-variance">Analysis of Variance</h2>
-<p>ANOVA partitions the total variation in <span class="math inline">\(Y\)</span> into a component explained by the model and a residual component:</p>
-<p><span class="math display">\[\underbrace{\sum_{i=1}^n (Y_i - \bar{Y})^2}_{\text{SST}} = \underbrace{\sum_{i=1}^n (\hat{Y}_i - \bar{Y})^2}_{\text{SSR}} + \underbrace{\sum_{i=1}^n (Y_i - \hat{Y}_i)^2}_{\text{SSE}}\]</span></p>
+<p>Notice that the legend includes a value for 2005 even though there’s no data for that year — because <code>Year</code> is treated as a continuous integer. To use a discrete scale, convert <code>Year</code> to a factor with <code>as.factor()</code>.</p>
+<section id="question-1-color-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="question-1-color-encoding">Question 1: Color encoding</h3>
+<p>Map <code>Year</code> to color and treat it as a nominal variable. Try the following color scale options and compare them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(reg_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> <span class="fu">factor</span>(Year), <span class="at">shape =</span> <span class="fu">factor</span>(Year))) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_discrete</span>(<span class="at">name =</span> <span class="st">"Year"</span>) <span class="sc">+</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> <span class="fu">factor</span>(Year), <span class="at">shape =</span> <span class="fu">factor</span>(Year))) <span class="sc">+</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>(<span class="at">name =</span> <span class="st">"Year"</span>) <span class="sc">+</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> <span class="fu">factor</span>(Year), <span class="at">shape =</span> <span class="fu">factor</span>(Year))) <span class="sc">+</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">name =</span> <span class="st">"Year"</span>, <span class="at">palette =</span> <span class="st">"Set1"</span>) <span class="sc">+</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The ANOVA table includes:</p>
-<ul>
-<li><strong>Df</strong>: degrees of freedom (1 for model, <span class="math inline">\(n - 2\)</span> for residuals)</li>
-<li><strong>Sum Sq</strong>: SSR and SSE</li>
-<li><strong>Mean Sq</strong>: <span class="math inline">\(\text{MSR} = \text{SSR}/1\)</span>, <span class="math inline">\(\text{MSE} = \text{SSE}/(n-2)\)</span></li>
-<li><strong>F value</strong>: <span class="math inline">\(F^* = \text{MSR}/\text{MSE}\)</span></li>
-</ul>
-<p>Under <span class="math inline">\(H_0: \beta_1 = 0\)</span>, <span class="math inline">\(F^* \sim F_{1,\, n-2}\)</span>. We reject <span class="math inline">\(H_0\)</span> at level <span class="math inline">\(\alpha\)</span> when <span class="math inline">\(F^*\)</span> exceeds the critical value <span class="math inline">\(F_{1-\alpha;\, 1,\, n-2}\)</span>, found with <code>qf()</code>.</p>
+<p>Color by year doesn’t add much — there’s no clear pattern. Let’s try mapping region to color instead.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(penguins_lab)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>F_crit <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Critical value:"</span>, <span class="fu">round</span>(F_crit, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 4.</strong> Report the F-statistic from the ANOVA table. Compare it to the critical value above and state whether you reject <span class="math inline">\(H_0: \beta_1 = 0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>. State your conclusion in context.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<section id="extracting-anova-components" class="level3">
-<h3 class="anchored" data-anchor-id="extracting-anova-components">Extracting ANOVA components</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>anova_tbl <span class="ot">&lt;-</span> <span class="fu">anova</span>(reg_fit)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>SSR    <span class="ot">&lt;-</span> anova_tbl[<span class="dv">1</span>, <span class="st">"Sum Sq"</span>]</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>SSE    <span class="ot">&lt;-</span> anova_tbl[<span class="dv">2</span>, <span class="st">"Sum Sq"</span>]</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>SST    <span class="ot">&lt;-</span> SSR <span class="sc">+</span> SSE</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>MSR    <span class="ot">&lt;-</span> anova_tbl[<span class="dv">1</span>, <span class="st">"Mean Sq"</span>]</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>MSE    <span class="ot">&lt;-</span> anova_tbl[<span class="dv">2</span>, <span class="st">"Mean Sq"</span>]</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>F_stat <span class="ot">&lt;-</span> anova_tbl[<span class="dv">1</span>, <span class="st">"F value"</span>]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"SSR ="</span>, <span class="fu">round</span>(SSR, <span class="dv">2</span>), <span class="st">" SSE ="</span>, <span class="fu">round</span>(SSE, <span class="dv">2</span>), <span class="st">" SST ="</span>, <span class="fu">round</span>(SST, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"MSR ="</span>, <span class="fu">round</span>(MSR, <span class="dv">2</span>), <span class="st">" MSE ="</span>, <span class="fu">round</span>(MSE, <span class="dv">2</span>), <span class="st">" F ="</span>, <span class="fu">round</span>(F_stat, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="r2" class="level3">
-<h3 class="anchored" data-anchor-id="r2"><span class="math inline">\(R^2\)</span></h3>
-<p><span class="math inline">\(R^2 = \text{SSR}/\text{SST}\)</span> is the proportion of total variation in <span class="math inline">\(Y\)</span> explained by the model.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: compute R-squared as SSR / SST</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"R^2 ="</span>, <span class="fu">round</span>(R2, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Verify against <code>summary()</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(reg_fit)<span class="sc">$</span>r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 5.</strong> Interpret <span class="math inline">\(R^2\)</span> in context. Does a high <span class="math inline">\(R^2\)</span> guarantee the linear model is appropriate? Why or why not?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="connection-between-f-and-t" class="level3">
-<h3 class="anchored" data-anchor-id="connection-between-f-and-t">Connection between <span class="math inline">\(F\)</span> and <span class="math inline">\(t\)</span></h3>
-<p>In simple linear regression, <span class="math inline">\(F^* = (t^*)^2\)</span>. The F-test and the two-sided t-test for <span class="math inline">\(\beta_1 = 0\)</span> always lead to the same conclusion.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>t_from_model <span class="ot">&lt;-</span> <span class="fu">summary</span>(reg_fit)<span class="sc">$</span>coefficients[<span class="st">"bill_length_mm"</span>, <span class="st">"t value"</span>]</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"t^2 ="</span>, <span class="fu">round</span>(t_from_model<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="st">"  F ="</span>, <span class="fu">round</span>(F_stat, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> region, <span class="at">shape =</span> region)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>(<span class="at">name =</span> <span class="st">"Region"</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 </section>
 </section>
-<section id="model-diagnostics" class="level2">
-<h2 class="anchored" data-anchor-id="model-diagnostics">Model Diagnostics</h2>
-<p>All inference (CIs, PIs, F-tests) is only valid if the model assumptions hold. The regression model <span class="math inline">\(Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i\)</span> with <span class="math inline">\(\varepsilon_i \stackrel{iid}{\sim} N(0, \sigma^2)\)</span> encodes four assumptions:</p>
-<ol type="1">
-<li><strong>Linearity:</strong> <span class="math inline">\(E(Y) = \beta_0 + \beta_1 X\)</span></li>
-<li><strong>Independence:</strong> observations are uncorrelated</li>
-<li><strong>Equal variance (homoscedasticity):</strong> <span class="math inline">\(\text{Var}(\varepsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span></li>
-<li><strong>Normality:</strong> <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span></li>
-</ol>
-<p>We check these assumptions using <strong>residual plots</strong>. The key functions are <code>residuals()</code> for the residuals <span class="math inline">\(e_i = Y_i - \hat{Y}_i\)</span> and <code>fitted()</code> for the fitted values <span class="math inline">\(\hat{Y}_i\)</span>.</p>
-<section id="plot-1-residuals-vs.-x-linearity" class="level3">
-<h3 class="anchored" data-anchor-id="plot-1-residuals-vs.-x-linearity">Plot 1: Residuals vs.&nbsp;<span class="math inline">\(X\)</span> (linearity)</h3>
-<p>Random scatter around zero suggests linearity is met. A curved pattern indicates the true relationship is nonlinear.</p>
+<section id="faceting" class="level2">
+<h2 class="anchored" data-anchor-id="faceting">Faceting</h2>
+<p>The previous graphic doesn’t display year information, so each country appears multiple times in the same plot. Faceting creates multiple subplots—one per subset of data—and addresses this.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(penguins_lab<span class="sc">$</span>bill_length_mm, <span class="fu">residuals</span>(reg_fit),</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Bill Length (mm)"</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs X"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#003660"</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> region, <span class="at">size =</span> Population)) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.07</span>))) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">trans =</span> <span class="st">"sqrt"</span>, <span class="at">guide =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">"Population"</span>)) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">"Region"</span>)) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Year, <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="plot-2-residuals-vs.-fitted-values-equal-variance" class="level3">
-<h3 class="anchored" data-anchor-id="plot-2-residuals-vs.-fitted-values-equal-variance">Plot 2: Residuals vs.&nbsp;Fitted Values (equal variance)</h3>
-<p>Constant vertical spread suggests equal variance. A fan shape — spread increasing or decreasing with fitted values — indicates heteroscedasticity.</p>
+<section id="question-2-panel-resizing" class="level3">
+<h3 class="anchored" data-anchor-id="question-2-panel-resizing">Question 2: Panel resizing</h3>
+<p>Adjust the facet panel size and spacing using <code>theme()</code>. Save the final plot with <code>ggsave()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(reg_fit), <span class="fu">residuals</span>(reg_fit),</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fitted Values"</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Fitted"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#003660"</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita, <span class="at">y =</span> Life_Expectancy, <span class="at">color =</span> region, <span class="at">size =</span> Population)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">name =</span> <span class="st">"Life Expectancy at Birth"</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.07</span>))) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">trans =</span> <span class="st">"sqrt"</span>, <span class="at">guide =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">"Population"</span>)) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">"Region"</span>)) <span class="sc">+</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Year) <span class="sc">+</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="dv">1</span>, <span class="st">"lines"</span>),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">aspect.ratio =</span> <span class="fl">0.8</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>p</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"faceted_plot.png"</span>, <span class="at">plot =</span> p, <span class="at">width =</span> <span class="dv">12</span>, <span class="at">height =</span> <span class="dv">8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Question 6.</strong> Examine both residual plots. Does the linearity assumption appear to be met? Does the equal variance assumption appear to be met? Describe any patterns you observe.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-</section>
-<section id="plot-3-qq-plot-normality" class="level3">
-<h3 class="anchored" data-anchor-id="plot-3-qq-plot-normality">Plot 3: QQ-plot (normality)</h3>
-<p>Points near the diagonal indicate the residuals are approximately normally distributed. A U-shaped or S-shaped curve indicates departures from normality.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: create a QQ-plot of the residuals using qqnorm(); add the reference line with qqline()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<blockquote class="blockquote">
-<p><strong>Question 7.</strong> Do the residuals appear approximately normal based on the QQ-plot? Describe any departures from the reference line.</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>Question 8.</strong> Based on the three plots, do the linearity, equal variance, and normality assumptions appear to be satisfied for this model? Which assumption, if any, concerns you most?</p>
-<p><em>Answer:</em></p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="wrap-up" class="level2">
-<h2 class="anchored" data-anchor-id="wrap-up">Wrap-up</h2>
-<p>In this lab, you practiced:</p>
-<ul>
-<li>distinguishing between <strong>confidence intervals for the mean response</strong> and <strong>prediction intervals for new observations</strong>,</li>
-<li>computing and visualizing CI and PI bands using <code>predict()</code>,</li>
-<li>partitioning total variation via the <strong>ANOVA table</strong> and interpreting <span class="math inline">\(R^2\)</span>,</li>
-<li>verifying the <span class="math inline">\(F = t^2\)</span> relationship in simple linear regression,</li>
-<li>and checking regression assumptions with <strong>residual plots</strong> and <strong>QQ-plots</strong>.</li>
-</ul>
-<hr>
-</section>
-<section id="submission-instructions" class="level2">
-<h2 class="anchored" data-anchor-id="submission-instructions">Submission Instructions</h2>
-<p>Before submitting, knit your completed lab to PDF:</p>
-<ol type="1">
-<li>At the top of the file, confirm the output format includes <code>pdf_document</code> in the YAML header.</li>
-<li>Click the <strong>Knit</strong> button in RStudio (or use Ctrl/Cmd + Shift + K).</li>
-<li>Review the PDF to confirm all plots, computed values, and written answers appear correctly.</li>
-<li>Upload the PDF to <strong>Gradescope</strong> under the Lab 4 assignment.</li>
-</ol>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1126,7 +1009,7 @@ Note
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

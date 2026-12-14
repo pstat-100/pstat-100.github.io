@@ -1,0 +1,10 @@
+---
+title: "Lab 7: Bootstrapping"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Open the interactive lab below in your browser.
+:::
+
+<a href="lab_7.html" class="btn btn-primary" target="_blank">Open Lab 7</a>

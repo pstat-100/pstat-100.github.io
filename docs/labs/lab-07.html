@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 7: Multiple Linear Regression — A Complete Case Study – PSTAT 126</title>
+<title>Lab 7: Bootstrapping – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -80,7 +45,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,35 +74,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,7 +85,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -336,27 +272,10 @@ window.Quarto = {
  <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -366,33 +285,16 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The Data</a></li>
-  <li><a href="#part-1-exploratory-data-analysis" id="toc-part-1-exploratory-data-analysis" class="nav-link" data-scroll-target="#part-1-exploratory-data-analysis">Part 1: Exploratory Data Analysis</a></li>
-  <li><a href="#part-2-fitting-the-multiple-regression-model" id="toc-part-2-fitting-the-multiple-regression-model" class="nav-link" data-scroll-target="#part-2-fitting-the-multiple-regression-model">Part 2: Fitting the Multiple Regression Model</a></li>
-  <li><a href="#part-3-residual-diagnostics" id="toc-part-3-residual-diagnostics" class="nav-link" data-scroll-target="#part-3-residual-diagnostics">Part 3: Residual Diagnostics</a></li>
-  <li><a href="#part-4-applying-a-log-transformation" id="toc-part-4-applying-a-log-transformation" class="nav-link" data-scroll-target="#part-4-applying-a-log-transformation">Part 4: Applying a Log Transformation</a></li>
-  <li><a href="#part-5-anova-table-and-model-fit" id="toc-part-5-anova-table-and-model-fit" class="nav-link" data-scroll-target="#part-5-anova-table-and-model-fit">Part 5: ANOVA Table and Model Fit</a></li>
-  <li><a href="#part-6-inference-on-individual-coefficients" id="toc-part-6-inference-on-individual-coefficients" class="nav-link" data-scroll-target="#part-6-inference-on-individual-coefficients">Part 6: Inference on Individual Coefficients</a></li>
-  <li><a href="#part-7-estimation-and-prediction" id="toc-part-7-estimation-and-prediction" class="nav-link" data-scroll-target="#part-7-estimation-and-prediction">Part 7: Estimation and Prediction</a>
-  <ul class="collapse">
-  <li><a href="#submission-instructions" id="toc-submission-instructions" class="nav-link" data-scroll-target="#submission-instructions">Submission Instructions</a></li>
-  </ul></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-07.html">Lab 7</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 7: Multiple Linear Regression — A Complete Case Study</h1>
-<p class="subtitle lead">PSTAT 126 — Mon, Nov 23</p>
+<h1 class="title">Lab 7: Bootstrapping</h1>
+<p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
 
@@ -419,298 +321,12 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Download the <code>.Rmd</code> file below, open it in RStudio, and work through the exercises inside.</p>
+<p>Open the interactive lab below in your browser.</p>
 </div>
 </div>
-<p><a href="lab7.Rmd" class="btn btn-primary" download="lab7.Rmd">Download lab7.Rmd</a></p>
-<section id="learning-goals" class="level2">
-<h2 class="anchored" data-anchor-id="learning-goals">Learning goals</h2>
-<p>By the end of this lab you will be able to:</p>
-<ol type="1">
-<li>Perform exploratory data analysis on a multivariate dataset.</li>
-<li>Fit a multiple linear regression model and interpret each coefficient as a <strong>partial effect</strong>.</li>
-<li>Check regression assumptions with residual plots and identify violations.</li>
-<li>Apply a log response transformation and verify it resolves those violations.</li>
-<li>Build the ANOVA table, perform the overall <span class="math inline">\(F\)</span>-test, and compute <span class="math inline">\(R^2\)</span> on the validated model.</li>
-<li>Conduct <span class="math inline">\(t\)</span>-tests and construct confidence intervals on the validated model.</li>
-<li>Compute and interpret confidence and prediction intervals, with back-transformation to the original scale.</li>
-</ol>
-<hr>
-</section>
-<section id="the-data" class="level1">
-<h1>The Data</h1>
-<p>The built-in R dataset <code>airquality</code> contains 153 daily air quality measurements collected in New York from May through September 1973. We will model <strong>ozone concentration</strong> as a function of three meteorological variables.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: left;">Units</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>Ozone</code></td>
-<td style="text-align: left;">Mean ozone concentration</td>
-<td style="text-align: left;">Parts per billion (ppb)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Temp</code></td>
-<td style="text-align: left;">Maximum daily temperature</td>
-<td style="text-align: left;">Degrees Fahrenheit (°F)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>Wind</code></td>
-<td style="text-align: left;">Average wind speed</td>
-<td style="text-align: left;">Miles per hour (mph)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Solar.R</code></td>
-<td style="text-align: left;">Solar radiation</td>
-<td style="text-align: left;">Langleys (lang)</td>
-</tr>
-</tbody>
-</table>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(airquality)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>aq <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(airquality[, <span class="fu">c</span>(<span class="st">"Ozone"</span>, <span class="st">"Temp"</span>, <span class="st">"Wind"</span>, <span class="st">"Solar.R"</span>)])</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(aq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Calling <code>na.omit()</code> removes rows with any missing values. The cleaned dataset has 111 complete observations.</p>
-<hr>
-</section>
-<section id="part-1-exploratory-data-analysis" class="level1">
-<h1>Part 1: Exploratory Data Analysis</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(aq,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">main =</span> <span class="st">"Pairwise scatterplots: Ozone, Temp, Wind, Solar.R"</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">pch  =</span> <span class="dv">16</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">col  =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 1.</strong> Describe the direction (positive or negative) of each relationship between <code>Ozone</code> and the three predictors. Do any of the predictor–response relationships appear nonlinear? Explain briefly.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-2-fitting-the-multiple-regression-model" class="level1">
-<h1>Part 2: Fitting the Multiple Regression Model</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Temp <span class="sc">+</span> Wind <span class="sc">+</span> Solar.R, <span class="at">data =</span> aq)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 2.</strong> Using the <code>Estimate</code> column from <code>summary(fit)</code>, write the fitted regression equation:</p>
-<p><span class="math display">\[\widehat{\text{Ozone}} = \hat{\beta}_0 + \hat{\beta}_1 \cdot \text{Temp} + \hat{\beta}_2 \cdot \text{Wind} + \hat{\beta}_3 \cdot \text{Solar.R}\]</span></p>
-<p>Fill in the numerical values. Round to three decimal places.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<p><strong>Question 3.</strong> Interpret each of the three slope coefficients. For each, state the direction, magnitude, units, and what is held constant.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-3-residual-diagnostics" class="level1">
-<h1>Part 3: Residual Diagnostics</h1>
-<p>Before drawing any conclusions from the model, we check whether the regression assumptions hold.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Temp,    <span class="fu">residuals</span>(fit),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Temp (°F)"</span>,      <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Temp"</span>,    <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Wind,    <span class="fu">residuals</span>(fit),</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Wind (mph)"</span>,     <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Wind"</span>,    <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Solar.R, <span class="fu">residuals</span>(fit),</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Solar.R (lang)"</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Solar.R"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(fit), <span class="fu">residuals</span>(fit),</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fitted values"</span>,  <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Fitted"</span>,  <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(fit), <span class="at">main =</span> <span class="st">"Normal QQ-Plot"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">residuals</span>(fit), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 4.</strong> For each plot, state <strong>(i)</strong> which assumption it checks and <strong>(ii)</strong> whether you see evidence of a violation. Then summarize which of the four assumptions — linearity, independence, equal variance, normality — appear to be violated and what the visual evidence is.</p>
-<blockquote class="blockquote">
-<p><strong>(a) Residuals vs.&nbsp;Temp:</strong></p>
-<p><strong>(b) Residuals vs.&nbsp;Wind:</strong></p>
-<p><strong>(c) Residuals vs.&nbsp;Solar.R:</strong></p>
-<p><strong>(d) Residuals vs.&nbsp;Fitted:</strong></p>
-<p><strong>(e) Normal QQ-Plot:</strong></p>
-<p><strong>Summary:</strong></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-4-applying-a-log-transformation" class="level1">
-<h1>Part 4: Applying a Log Transformation</h1>
-<p>The diagnostic plots reveal violations of equal variance and normality. Because ozone concentrations are bounded below by zero and tend to be right-skewed, a <strong>log transformation</strong> of the response is a natural remedy.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>TODO:</strong> Fill in the code below to fit the log-transformed model. The response should be <code>log(Ozone)</code> and the predictors are the same three variables as before. Then call <code>summary()</code> on the result.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit a linear model with log(Ozone) as the response</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit_log <span class="ot">&lt;-</span> <span class="fu">lm</span>(___ <span class="sc">~</span> ___ <span class="sc">+</span> ___ <span class="sc">+</span> ___, <span class="at">data =</span> ___)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Temp,    <span class="fu">residuals</span>(fit_log),</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Temp (°F)"</span>,      <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Temp"</span>,    <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Wind,    <span class="fu">residuals</span>(fit_log),</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Wind (mph)"</span>,     <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Wind"</span>,    <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aq<span class="sc">$</span>Solar.R, <span class="fu">residuals</span>(fit_log),</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Solar.R (lang)"</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Solar.R"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(fit_log), <span class="fu">residuals</span>(fit_log),</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fitted values"</span>,  <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Fitted"</span>,  <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(fit_log), <span class="at">main =</span> <span class="st">"Normal QQ-Plot"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">residuals</span>(fit_log), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 5.</strong> Compare the residual plots from the original model (Part 3) to those from the log-transformed model. Did the log transformation improve the violated assumptions? Describe what changed.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-5-anova-table-and-model-fit" class="level1">
-<h1>Part 5: ANOVA Table and Model Fit</h1>
-<p>Having verified that the log model satisfies the regression assumptions, we now conduct formal inference using <code>fit_log</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The <code>anova()</code> output gives one row per predictor plus a Residuals row. It does not directly report the overall model <span class="math inline">\(F^*\)</span>. To compute it manually:</p>
-<ol type="1">
-<li><strong>SSR</strong>: sum the <code>Sum Sq</code> values across the three predictor rows (Temp, Wind, Solar.R).</li>
-<li><strong>MSR</strong>: divide SSR by the regression degrees of freedom, <span class="math inline">\(p - 1 = 3\)</span>.</li>
-<li><strong>MSE</strong>: read the <code>Mean Sq</code> value from the Residuals row.</li>
-<li><strong><span class="math inline">\(F^*\)</span></strong>: compute MSR / MSE.</li>
-</ol>
-<p><span class="math display">\[F^* = \frac{\text{MSR}}{\text{MSE}} = \frac{\text{SSR} / (p-1)}{\text{MSE}}\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>aov_out <span class="ot">&lt;-</span> <span class="fu">anova</span>(fit_log)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>SSR   <span class="ot">&lt;-</span> <span class="fu">sum</span>(aov_out<span class="sc">$</span><span class="st">`</span><span class="at">Sum Sq</span><span class="st">`</span>[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>])   <span class="co"># sum predictor rows</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>MSE   <span class="ot">&lt;-</span> aov_out<span class="sc">$</span><span class="st">`</span><span class="at">Mean Sq</span><span class="st">`</span>[<span class="dv">4</span>]         <span class="co"># residuals row</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>MSR   <span class="ot">&lt;-</span> SSR <span class="sc">/</span> <span class="dv">3</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>Fstar <span class="ot">&lt;-</span> MSR <span class="sc">/</span> MSE</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>Fstar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 6.</strong> Using the <span class="math inline">\(F^*\)</span> computed above and the critical value <span class="math inline">\(F_{0.95}(3, 107) \approx 2.69\)</span>, state your conclusion from the overall <span class="math inline">\(F\)</span>-test at <span class="math inline">\(\alpha = 0.05\)</span>. The hypotheses are <span class="math inline">\(H_0: \beta_1 = \beta_2 = \beta_3 = 0\)</span> vs.&nbsp;<span class="math inline">\(H_a:\)</span> at least one <span class="math inline">\(\beta_k \neq 0\)</span>.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<p><strong>Question 7.</strong> Report <span class="math inline">\(R^2\)</span> from <code>summary(fit_log)</code> and interpret it in context. Then explain in one sentence why this <span class="math inline">\(R^2\)</span> cannot be directly compared to the <span class="math inline">\(R^2\)</span> from <code>fit</code>.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-6-inference-on-individual-coefficients" class="level1">
-<h1>Part 6: Inference on Individual Coefficients</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fit_log, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 8.</strong> Interpret the 95% confidence interval for <span class="math inline">\(\beta_1\)</span> (<code>Temp</code>) in the log model. Does the 95% CI for <code>Solar.R</code> include zero, and what does that tell you?</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(fit_log))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 9.</strong> Using <code>exp(coef(fit_log))</code>, complete this sentence: “Holding wind speed and solar radiation constant, each 1°F increase in temperature is associated with ozone levels being multiplied by a factor of _____, on average.” Briefly explain where that number comes from.</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-</section>
-<section id="part-7-estimation-and-prediction" class="level1">
-<h1>Part 7: Estimation and Prediction</h1>
-<p>Since <code>fit_log</code> models <span class="math inline">\(\log(\text{Ozone})\)</span>, <code>predict()</code> returns values on the <strong>log scale</strong>. We apply <code>exp()</code> to back-transform to the original ppb scale.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>TODO:</strong> Fill in the code below to produce three outputs for the new observation:</p>
-<ol type="1">
-<li>A back-transformed point prediction (just <code>exp(predict(...))</code>).</li>
-<li>A back-transformed 95% <strong>confidence</strong> interval (add <code>interval = "confidence"</code>).</li>
-<li>A back-transformed 95% <strong>prediction</strong> interval (add <code>interval = "prediction"</code>).</li>
-</ol>
-<p>Remember: <code>predict()</code> returns values on the log scale, so wrap each call in <code>exp()</code>.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>new_day <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Temp =</span> <span class="dv">80</span>, <span class="at">Wind =</span> <span class="dv">10</span>, <span class="at">Solar.R =</span> <span class="dv">200</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Point prediction (back-transformed)</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">predict</span>(___, <span class="at">newdata =</span> ___))</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 95% confidence interval (back-transformed)</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">predict</span>(___, <span class="at">newdata =</span> ___, <span class="at">interval =</span> ___, <span class="at">level =</span> <span class="fl">0.95</span>))</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 95% prediction interval (back-transformed)</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">predict</span>(___, <span class="at">newdata =</span> ___, <span class="at">interval =</span> ___, <span class="at">level =</span> <span class="fl">0.95</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Question 10.</strong> Report the back-transformed point prediction. What does this value represent?</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<p><strong>Question 11.</strong> Interpret the back-transformed confidence interval and prediction interval in context. How do they differ in what they describe, and why is the prediction interval wider?</p>
-<blockquote class="blockquote">
-<p><em>Your answer here.</em></p>
-</blockquote>
-<hr>
-<section id="submission-instructions" class="level2">
-<h2 class="anchored" data-anchor-id="submission-instructions">Submission Instructions</h2>
-<p>Before submitting, knit your completed lab to PDF:</p>
-<ol type="1">
-<li>At the top of the file, confirm the output format includes <code>pdf_document</code> in the YAML header.</li>
-<li>Click the <strong>Knit</strong> button in RStudio (or use Ctrl/Cmd + Shift + K).</li>
-<li>Review the PDF to confirm all plots, computed values, and written answers appear correctly.</li>
-<li>Upload the PDF to <strong>Gradescope</strong> under the Lab 7 assignment.</li>
-</ol>
+<p><a href="lab_7.html" class="btn btn-primary" target="_blank">Open Lab 7</a></p>
 
 
-</section>
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1119,7 +735,7 @@ Important
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -51,3 +51,8 @@ rsconnect/
 /.quarto/
 /_site/
 **/*.quarto_ipynb
+
+# Data directories (large files excluded from repo)
+docs/**/data/
+hw/**/data/
+slides/**/data/

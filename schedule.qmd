@@ -1,6 +1,6 @@
 ---
 title: "Course Schedule"
-subtitle: "PSTAT 126 — Fall 2026"
+subtitle: "PSTAT 100 — Fall 2026"
 toc: false
 ---
 
@@ -22,215 +22,165 @@ This schedule will be updated as the quarter progresses. Topics, readings, and d
   </thead>
   <tbody>
 
-    <tr class="week-row"><td colspan="5">Week 1 — Introduction &amp; Simple Linear Regression</td></tr>
+    <tr class="week-row"><td colspan="5">Week 1</td></tr>
     <tr>
-      <td class="date-cell">Mon, Sep 28</td>
-      <td class="topic-cell">Welcome to PSTAT 126!
-        <span class="sub-topic">Course Information &amp; Overview</span>
-        <br>The Simple Linear Regression Model
-        <span class="sub-topic">Linear Regression Intro</span></td>
-      <td><a class="badge-slide" href="slides/syllabus-slides.html">Slides</a><br><br><br><br><a class="badge-slide" href="slides/lec-01.html">Slides</a></td>
-      <td></td>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Data Science Lifecycle</td>
+      <td><a href="slides/11_data_science_lifecycle/slides_life_cycle.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-01.html" target="_blank"><span class="badge-lab">Lab 1</span></a></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell">Wed, Sep 30</td>
-      <td class="topic-cell">Least Squares Estimation
-        <span class="sub-topic">Deriving OLS estimators</span></td>
-      <td><a class="badge-slide" href="slides/lec-02.html">Slides</a></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr class="due-row">
-      <td class="date-cell">Sat, Oct 3</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="https://docs.google.com/document/d/1Pof9S4uuy5uUBTCQY95d5jJpExjRXXVdpZA2zfaQZAI/edit?usp=sharing">Late Pass Q <em>(optional)</em></a></td>
-    </tr>
-
-   
-    <tr class="week-row"><td colspan="5">Week 2 — Properties of OLS</td></tr>
-    <tr>
-      <td class="date-cell">Mon, Oct 5</td>
-      <td class="topic-cell">Properties of OLS Estimators
-      <td><a class="badge-slide" href="slides/lec-03.html">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-01.html">Lab 1</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Oct 7</td>
-      <td class="topic-cell">Residuals and Estimating Error Variance
-      <td><a class="badge-slide" href="slides/lec-04.html">Slides</a></td>
-      <td></td>
-      <td></td>
-
-
-    <tr class="week-row"><td colspan="5">Week 3 — Inference in Regression</td></tr>
-    <tr>
-      <td class="date-cell">Mon, Oct 12</td>
-      <td class="topic-cell">Inference in Regression
-        <span class="sub-topic">Maximum Likelihood Estimation</span></td>
-      <td><a class="badge-slide" href="slides/lec-05.html">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-02.html">Lab 2</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Oct 14</td>
-      <td class="topic-cell">Inference in Regression
-        <span class="sub-topic">Hypothesis tests and confidence intervals for OLS estimates</span></td>
-      <td><a class="badge-slide" href="slides/lec-06.html">Slides</a></td>
-      <td></td>
-    </tr>
-       <tr class="due-row">
-      <td class="date-cell">Sat, Oct 17</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="hw/hw-01.html">Homework 1</em></a></td>
-    </tr>
-    <tr class="week-row"><td colspan="5">Week 4 — Inference in Regression + Model Diagnostics</td></tr>  
-      <td class="date-cell">Mon, Oct 19</td>
-      <td class="topic-cell">Prediction Intervals + Model Fit
-        <span class="sub-topic">PI for a new observation vs. CI for mean response; SST, SSR, SSE</span></td>
-      <td><a class="badge-slide" href="slides/lec-07.html">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-03.html">Lab 3</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Oct 19</td>
-      <td class="topic-cell">Model Diagnostics Overview
-        <span class="sub-topic"> </span></td>
-      <td><a class="badge-slide" href="slides/lec-08.html">Slides</a></td>
-      <td></td>
-      <td></td>
-    </tr>
-
-    <tr class="week-row"><td colspan="5">Week 5 — Transformations </td></tr>
-    <tr>
-      <td class="date-cell">Mon, Oct 26</td>
-      <td class="topic-cell"> Formal Model Diagnostic Tests and Transformations
-        <span class="sub-topic">F Test for Lack of Fit, Box Cox</span></td>
-      <td><a class="badge-slide" href="slides/lec-09.html">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-04.html">Lab 4</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Oct 28</td>
-      <td class="topic-cell"> Midterm Review</td>
-      <td><a class="badge-slide" href="slides/lec-10.html">Slides</a></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr class="due-row">
-      <td class="date-cell">Sat, Oct 31</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="hw/hw-02.html">Homework 2</a></td>
-    </tr>
-
-    <tr class="week-row"><td colspan="5">Week 6 — Midterm &amp; Multiple Linear Regression</td></tr>
-    <tr>
-      <td class="date-cell">Mon, Nov 28</td>
-      <td class="topic-cell"> Midterm!
-      <td><a class="badge-lab" href="">No Lab Today. Office Hours Instead</a></td>
-
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Nov 4</td>
-      <td class="topic-cell">Multiple Linear Regression
-      <span class="sub-topic">Intro to MLR, Dummy Variables</span></td>
-      <td><a class="badge-slide" href="slides/lec-12.html">Slides</a></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr class="due-row">
-      <td class="date-cell">Sat, Nov 7</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="https://docs.google.com/document/d/1i98S-nAKDZVmXBWezBcUOK0pKUZmLzxD_Lv62Qbxr_s/edit?usp=sharing">Late Pass Q #2 (optional)</em></a></td>
-    </tr>
-        <tr class="week-row"><td colspan="5">Week 7 — Multiple Linear Regression</td></tr>
-    <tr>
-      <td class="date-cell">Mon, Nov 9</td>
-      <td class="topic-cell">Least Squares Estimator for MLR
-      <span class="sub-topic">Matrix operations, Deriving the LS Estimator</span></td>
-      <td><a class="badge-slide" href="slides/lec-13.html">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-05.html">Lab 5</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Nov 11</td>
-      <td class="topic-cell"> No Class - Veteran's Day
-      <td></td>
-      <td></td>
-    </tr>
-    <tr class="due-row">
-      <td class="date-cell">Sat, Nov 14</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="hw/hw-03.html">Homework 3</a></td>
-    </tr>
-
-    <tr class="week-row"><td colspan="5">Week 8 — Multiple Linear Regression via Matrices</td></tr>
-    <tr>
-      <td class="date-cell">Mon, Nov 16</td>
-      <td class="topic-cell">Analysis of Variance for Multiple Linear Regression
-        <span class="sub-topic">Degrees of freedom for MLR, Adjusted R^2</span></td>
-        <td><a class="badge-slide" href="slides/lec-14.html">Slides</a></td>
-      <td></td>
-      <td><a class="badge-lab" href="labs/lab-06.html">Lab 6</a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell">Wed, Nov 18</td>
-      <td class="topic-cell">Inference, Prediction, and Diagnostics in MLR
-        <span class="sub-topic">t-tests for coefficients, CI vs PI, residual plots</span></td>
-        <td><a class="badge-slide" href="slides/lec-15.html">Slides</a></td>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
       <td></td>
       <td></td>
       <td></td>
     </tr>
 
-    </tr>
-        <tr class="week-row"><td colspan="5">Week 9 — Variable Selection</td></tr>
+    <tr class="week-row"><td colspan="5">Week 2</td></tr>
     <tr>
-      <td class="date-cell">Mon, Nov 23</td>
-      <td class="topic-cell">Variable Selection
-      <span class="sub-topic"></span></td>
-      <td><a class="badge-slide" href="slides/lec-16.qmd">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-07.qmd">Lab 7</a></td>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Tidy Tabular Data</td>
+      <td><a href="slides/21_tidy_long_short_tables/slides_tidy_long_short_tables.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-02.html" target="_blank"><span class="badge-lab">Lab 2</span></a></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell">Wed, Nov 25</td>
-      <td class="topic-cell"> Cross Validation (Asynchronous Lecture)
-      <td><a class="badge-slide" href="slides/lec-17.qmd">Slides</a></td>
-
+      <td class="date-cell"></td>
+      <td class="topic-cell">Dataframe Transformations</td>
+      <td><a href="slides/22_transform/slides-transform.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
-      <td></td>
-    </tr>
-    <tr class="due-row">
-      <td class="date-cell">Sat, Nov 14</td>
-      <td colspan="3"></td>
-      <td><a class="badge-optional" href="hw/hw-04.html">Homework 4</a></td>
+      <td><a href="hw/hw-01.html"><span class="badge-hw">HW 1</span></a></td>
     </tr>
 
-    </tr>
-        <tr class="week-row"><td colspan="5">Week 10 — Variable Selection and Course Wrap Up</td></tr>
+    <tr class="week-row"><td colspan="5">Week 3</td></tr>
     <tr>
-      <td class="date-cell">Mon, Nov 30</td>
-      <td class="topic-cell">Lasso and Case Study
-      <span class="sub-topic"></span></td>
-      <td><a class="badge-slide" href="slides/lec-18.qmd">Slides</a></td>
-      <td><a class="badge-lab" href="labs/lab-08.qmd">Lab 8</a></td>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Sampling</td>
+      <td><a href="slides/30_sampling/slides_sampling.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell">Wed, Dec 2</td>
-      <td class="topic-cell"> Course Wrap Up
-      <td><a class="badge-slide" href="slides/lec-19.qmd">Slides</a></td>
-
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
       <td></td>
       <td></td>
     </tr>
 
+    <tr class="week-row"><td colspan="5">Week 4</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Visualization</td>
+      <td><a href="slides/41_visualization/week4-visualization.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td><a href="hw/hw-02.html"><span class="badge-hw">HW 2</span></a></td>
+    </tr>
 
+    <tr class="week-row"><td colspan="5">Week 5</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Density Estimation and Smoothing</td>
+      <td><a href="slides/50_smoothing/density_and_smoothing.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-05.html" target="_blank"><span class="badge-lab">Lab 5</span></a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+
+    <tr class="week-row"><td colspan="5">Week 6</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Principal Component Analysis</td>
+      <td><a href="slides/6_PCA/week6-pca.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-06.html" target="_blank"><span class="badge-lab">Lab 6</span></a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+
+    <tr class="week-row"><td colspan="5">Week 7</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Bootstrapping</td>
+      <td><a href="slides/71_bootstrapping/slides_bootstrap.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-07.html" target="_blank"><span class="badge-lab">Lab 7</span></a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td><a href="hw/hw-03.html"><span class="badge-hw">HW 3</span></a></td>
+    </tr>
+
+    <tr class="week-row"><td colspan="5">Week 8</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Randomized Responses and Data Privacy</td>
+      <td><a href="slides/8_privacy/slides_randomized_responses.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+
+    <tr class="week-row"><td colspan="5">Week 9</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Linear Models</td>
+      <td><a href="slides/9_linear_models/linear_models.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+
+    <tr class="week-row"><td colspan="5">Week 10</td></tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell">Causality</td>
+      <td><a href="slides/92_causality/causality.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><a href="labs/lab-08.html" target="_blank"><span class="badge-lab">Lab 8</span></a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell"></td>
+      <td class="topic-cell"></td>
+      <td></td>
+      <td></td>
+      <td><a href="hw/hw-04.html"><span class="badge-hw">HW 4</span></a></td>
+    </tr>
 
   </tbody>
 </table>
@@ -240,4 +190,3 @@ This schedule will be updated as the quarter progresses. Topics, readings, and d
   document.querySelectorAll('.schedule-table a[href^="http"]').forEach(a => a.target = '_blank');
 </script>
 ```
-

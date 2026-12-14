@@ -1,0 +1,10 @@
+---
+title: "Lab 3: Sampling Designs and Statistical Bias"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Download the PDF below and work through the exercises in RStudio.
+:::
+
+<a href="Lab3/PSTAT100_Lab3.pdf" class="btn btn-primary" target="_blank">Download Lab 3 PDF</a>

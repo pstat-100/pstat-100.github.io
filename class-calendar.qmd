@@ -1,6 +1,6 @@
 ---
 title: "Class Calendar"
-subtitle: "PSTAT 126 — Fall 2026"
+subtitle: "PSTAT 100 — Fall 2026"
 toc: false
 ---
 

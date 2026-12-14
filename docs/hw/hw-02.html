@@ -6,10 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Your Name">
-<meta name="dcterms.date" content="2026-11-15">
 
-<title>Homework Assignment 2 – PSTAT 126</title>
+<title>Homework 2 – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -82,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,35 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -151,7 +120,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -332,27 +301,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -367,10 +325,46 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#data" id="toc-data" class="nav-link active" data-scroll-target="#data">Data</a>
+  <li><a href="#part-1-seda-data-set" id="toc-part-1-seda-data-set" class="nav-link active" data-scroll-target="#part-1-seda-data-set">Part 1: SEDA data set</a>
   <ul class="collapse">
-  <li><a href="#dataset-1-world-happiness-problem-1" id="toc-dataset-1-world-happiness-problem-1" class="nav-link" data-scroll-target="#dataset-1-world-happiness-problem-1">Dataset 1 — World Happiness (Problem 1)</a></li>
-  <li><a href="#dataset-2-noaa-global-surface-temperature-anomalies-problem-2" id="toc-dataset-2-noaa-global-surface-temperature-anomalies-problem-2" class="nav-link" data-scroll-target="#dataset-2-noaa-global-surface-temperature-anomalies-problem-2">Dataset 2 — NOAA Global Surface Temperature Anomalies (Problem 2)</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
+  <li><a href="#import-and-assessment-of-datasets" id="toc-import-and-assessment-of-datasets" class="nav-link" data-scroll-target="#import-and-assessment-of-datasets">Import and assessment of datasets</a>
+  <ul class="collapse">
+  <li><a href="#test-score-data" id="toc-test-score-data" class="nav-link" data-scroll-target="#test-score-data">Test score data</a></li>
+  <li><a href="#question-1-interpreting-test-score-values" id="toc-question-1-interpreting-test-score-values" class="nav-link" data-scroll-target="#question-1-interpreting-test-score-values">Question 1: Interpreting test score values</a></li>
+  <li><a href="#covariate-data" id="toc-covariate-data" class="nav-link" data-scroll-target="#covariate-data">Covariate data</a></li>
+  <li><a href="#question-2-data-semantics" id="toc-question-2-data-semantics" class="nav-link" data-scroll-target="#question-2-data-semantics">Question 2: Data semantics</a></li>
+  <li><a href="#question-3-sample-sizes" id="toc-question-3-sample-sizes" class="nav-link" data-scroll-target="#question-3-sample-sizes">Question 3: Sample sizes</a></li>
+  <li><a href="#question-4-sample-characteristics-and-scope-of-inference" id="toc-question-4-sample-characteristics-and-scope-of-inference" class="nav-link" data-scroll-target="#question-4-sample-characteristics-and-scope-of-inference">Question 4: Sample characteristics and scope of inference</a></li>
+  </ul></li>
+  <li><a href="#data-tidying" id="toc-data-tidying" class="nav-link" data-scroll-target="#data-tidying">Data tidying</a>
+  <ul class="collapse">
+  <li><a href="#question-5-variable-names-of-interest" id="toc-question-5-variable-names-of-interest" class="nav-link" data-scroll-target="#question-5-variable-names-of-interest">Question 5: Variable names of interest</a></li>
+  <li><a href="#question-6-slice-columns" id="toc-question-6-slice-columns" class="nav-link" data-scroll-target="#question-6-slice-columns">Question 6: Slice columns</a></li>
+  <li><a href="#question-7-merge" id="toc-question-7-merge" class="nav-link" data-scroll-target="#question-7-merge">Question 7: Merge</a></li>
+  <li><a href="#question-8-rename-and-reorder-columns" id="toc-question-8-rename-and-reorder-columns" class="nav-link" data-scroll-target="#question-8-rename-and-reorder-columns">Question 8: Rename and reorder columns</a></li>
+  <li><a href="#question-9-pivot" id="toc-question-9-pivot" class="nav-link" data-scroll-target="#question-9-pivot">Question 9: Pivot</a></li>
+  <li><a href="#question-10-missing-values" id="toc-question-10-missing-values" class="nav-link" data-scroll-target="#question-10-missing-values">Question 10: Missing values</a></li>
+  <li><a href="#question-11-missing-mechanism" id="toc-question-11-missing-mechanism" class="nav-link" data-scroll-target="#question-11-missing-mechanism">Question 11: Missing mechanism</a></li>
+  <li><a href="#question-12-santa-barbara-unified" id="toc-question-12-santa-barbara-unified" class="nav-link" data-scroll-target="#question-12-santa-barbara-unified">Question 12: Santa Barbara Unified</a></li>
+  </ul></li>
+  <li><a href="#exploratory-graphics" id="toc-exploratory-graphics" class="nav-link" data-scroll-target="#exploratory-graphics">Exploratory graphics</a>
+  <ul class="collapse">
+  <li><a href="#gender-gaps-and-socioeconomic-factors" id="toc-gender-gaps-and-socioeconomic-factors" class="nav-link" data-scroll-target="#gender-gaps-and-socioeconomic-factors">Gender gaps and socioeconomic factors</a></li>
+  <li><a href="#question-13-scatter-plot" id="toc-question-13-scatter-plot" class="nav-link" data-scroll-target="#question-13-scatter-plot">Question 13: Scatter Plot</a></li>
+  <li><a href="#question-14-linear-fits" id="toc-question-14-linear-fits" class="nav-link" data-scroll-target="#question-14-linear-fits">Question 14: Linear fits</a></li>
+  <li><a href="#question-15-relationships-by-grade-level" id="toc-question-15-relationships-by-grade-level" class="nav-link" data-scroll-target="#question-15-relationships-by-grade-level">Question 15: Relationships by grade level</a></li>
+  <li><a href="#question-16-does-locale-matter" id="toc-question-16-does-locale-matter" class="nav-link" data-scroll-target="#question-16-does-locale-matter">Question 16: Does locale matter?</a></li>
+  <li><a href="#question-17-aggregation-across-grade-levels" id="toc-question-17-aggregation-across-grade-levels" class="nav-link" data-scroll-target="#question-17-aggregation-across-grade-levels">Question 17: Aggregation across grade levels</a></li>
+  <li><a href="#question-18-proportion-of-districts-with-a-math-gap" id="toc-question-18-proportion-of-districts-with-a-math-gap" class="nav-link" data-scroll-target="#question-18-proportion-of-districts-with-a-math-gap">Question 18: Proportion of districts with a math gap</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#part-2-a-simulation-study" id="toc-part-2-a-simulation-study" class="nav-link" data-scroll-target="#part-2-a-simulation-study">Part 2: a simulation study</a>
+  <ul class="collapse">
+  <li><a href="#question-19" id="toc-question-19" class="nav-link" data-scroll-target="#question-19">Question 19</a></li>
+  <li><a href="#question-20" id="toc-question-20" class="nav-link" data-scroll-target="#question-20">Question 20</a></li>
+  <li><a href="#question-21" id="toc-question-21" class="nav-link" data-scroll-target="#question-21">Question 21</a></li>
+  <li><a href="#question-22" id="toc-question-22" class="nav-link" data-scroll-target="#question-22">Question 22</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -380,26 +374,15 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../assignments.html">Assignments</a></li><li class="breadcrumb-item"><a href="../hw/hw-02.html">HW 2</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Homework Assignment 2</h1>
+<h1 class="title">Homework 2</h1>
+<p class="subtitle lead">PSTAT 100 — Fall 2026</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Your Name </p>
-          </div>
-  </div>
     
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">November 15, 2026</p>
-    </div>
-  </div>
   
     
   </div>
@@ -409,127 +392,411 @@ window.Quarto = {
 </header>
 
 
-<p><a href="../downloads/hw2.Rmd" class="btn btn-primary" download="hw2.Rmd">Download hw2.Rmd</a></p>
-<p><strong>Instructions:</strong> Download the <code>.Rmd</code> template using the button above. Complete all answers in the <code>.Rmd</code> file and knit it to a PDF to submit on Gradescope by 10/31 at 11:59 PM. When uploading to Gradescope, you must assign pages to each question. <strong>Not assigning pages to the rubric items will deduct 5 points from your overall score.</strong> For problems that involve a lot of math (e.g., derivations or proofs), you may handwrite your solution, take a photo, and insert the image instead. To insert an image, add a code chunk with the following line and replace <code>"filename.jpg"</code> with your image’s filename, updating the file path if your image is not saved in the same folder as your <code>.Rmd</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"filename.jpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Download the <code>.qmd</code> template below, complete your work, and submit a rendered PDF to Gradescope. <strong>Data:</strong> download the data folder <a href="https://drive.google.com/drive/folders/18NdRtfU5pQ1r56v6TtWzeY7QwEAibGD6?usp=drive_link">here</a> and place the contents in a <code>data/</code> subdirectory next to your <code>.qmd</code> file.</p>
+</div>
+</div>
+<p><a href="../downloads/hw-02.txt" class="btn btn-primary" download="hw-02.qmd">Download hw-02.qmd</a></p>
 <hr>
-<section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>Download both data files from this Google Drive folder: <strong><a href="https://drive.google.com/drive/folders/1mVoWddGN_f0kiWmDOpdibV9Rrdx6yxfo?usp=sharing">https://drive.google.com/drive/folders/1mVoWddGN_f0kiWmDOpdibV9Rrdx6yxfo?usp=sharing</a></strong></p>
-<p>Place both files in the <strong>same folder</strong> as this <code>.Rmd</code> before knitting.</p>
-<section id="dataset-1-world-happiness-problem-1" class="level3">
-<h3 class="anchored" data-anchor-id="dataset-1-world-happiness-problem-1">Dataset 1 — World Happiness (Problem 1)</h3>
-<p><code>happiness.csv</code> contains country-level data from the <strong>World Happiness Report</strong>, an annual survey that ranks countries by self-reported well-being. Respondents rate their own lives on the <strong>Cantril ladder</strong> — a 0–10 scale where higher scores reflect greater life satisfaction. The dataset includes one observation per country (most recent available year) with two variables:</p>
+<p>This homework consists of two parts: the first is an extended data analysis similar to Homework 1; the second is a brief simulation study to help you distinguish concepts related to simulation studies.</p>
+<p><strong>IMPORTANT:</strong> We’ve set <code>eval=FALSE</code> in each of the R code chunks below so that we can render the homework without filling in valid R solutions. As you fill in answers and progress through the assignment, make sure to set <code>eval=TRUE</code> (or delete <code>eval = FALSE</code>) in the code chunks you complete.</p>
+<hr>
+<section id="part-1-seda-data-set" class="level1">
+<h1>Part 1: SEDA data set</h1>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>Gender achievement gaps in education have been well-documented over the years — studies consistently find boys outperforming girls on math tests and girls outperforming boys on reading and language tests. It is only recently that data-driven research has begun to reveal socioeconomic drivers of achievement gaps.</p>
+<p>The <a href="https://edopportunity.org/">Stanford Educational Data Archive</a> (SEDA) — also known as the Educational Opportunity Project at Stanford University — is a publicly available database on academic achievement and educational opportunity in U.S. schools. The database standardizes average test scores for more than 10k U.S. school districts relative to national standards.</p>
+<p>A <a href="https://www.science.org/doi/10.1126/science.aau0872">2018 study using SEDA data</a> identified the following persistent patterns across grade levels 3-8 and school years from 2008 through 2015:</p>
 <ul>
-<li><code>log_gdp</code>: log GDP per capita (natural log of GDP per person in international dollars)</li>
-<li><code>happiness</code>: average Cantril ladder score (0–10 scale)</li>
+<li>A consistent reading and language achievement gap favoring girls;</li>
+<li><em>No</em> national math achievement gap on average; and</li>
+<li>Local math achievement gaps that depend on the socioeconomic conditions of school districts.</li>
 </ul>
+<p>In this assignment, you’ll explore achievement gaps in California school districts in 2018, reproducing the findings described in the article above on a more local scale.</p>
+</section>
+<section id="import-and-assessment-of-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="import-and-assessment-of-datasets">Import and assessment of datasets</h2>
+<p>You’ll work with test data and socioeconomic covariates aggregated to the school district level. These data are stored in two separate tables.</p>
+<section id="test-score-data" class="level3">
+<h3 class="anchored" data-anchor-id="test-score-data">Test score data</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>happy <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/happiness.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ca_main <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/ca-main.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ca_main <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The test score means for each district are named <code>cs_mn_...</code> with an abbreviation indicating subgroup (such as mean score for all <code>cs_mean_all</code>, for boys <code>cs_mean_mal</code>, for white students <code>cs_mn_wht</code>, and so on). These means are <em>estimated</em> from a number of individual student tests and <em>standardized</em> relative to national averages. They represent the number of standard deviations by which a district mean differs from the national average.</p>
+</section>
+<section id="question-1-interpreting-test-score-values" class="level3">
+<h3 class="anchored" data-anchor-id="question-1-interpreting-test-score-values">Question 1: Interpreting test score values</h3>
+<p>Interpret the average math test score for all 4th grade students in Acton-Agua Dulce Unified School District (the first row of the dataset shown above).</p>
+</section>
+<section id="covariate-data" class="level3">
+<h3 class="anchored" data-anchor-id="covariate-data">Covariate data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ca_cov <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/ca-cov.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ca_cov <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="dataset-2-noaa-global-surface-temperature-anomalies-problem-2" class="level3">
-<h3 class="anchored" data-anchor-id="dataset-2-noaa-global-surface-temperature-anomalies-problem-2">Dataset 2 — NOAA Global Surface Temperature Anomalies (Problem 2)</h3>
-<p><code>noaa_temp.csv</code> contains annual global surface temperature data from the <strong>National Oceanic and Atmospheric Administration (NOAA)</strong>. Each observation is a yearly average of land and ocean temperature anomalies — the departure (in °C) from the 20th-century baseline average (1901–2000). Positive values indicate a warmer-than-average year; negative values indicate a cooler-than-average year. The dataset covers 1960–2023 with three variables:</p>
+<section id="question-2-data-semantics" class="level3">
+<h3 class="anchored" data-anchor-id="question-2-data-semantics">Question 2: Data semantics</h3>
+<p>In the non-public data, observational units are students — test scores are measured for each student. However, in the SEDA data you’ve imported, scores are aggregated values. Assuming that the <code>ca_main</code> table has one observation per row (i.e., it is already tidy), what is the observational unit? Is it one district? One grade in one district? Or something else?</p>
+<p>Are the units the same or different for the covariate table <code>ca_cov</code>, assuming it is also one observation per row?</p>
+</section>
+<section id="question-3-sample-sizes" class="level3">
+<h3 class="anchored" data-anchor-id="question-3-sample-sizes">Question 3: Sample sizes</h3>
+<p>How many observations are in each dataset? Count the number of units in the test dataset and the number of units in the covariate dataset separately. Store the values as <code>ca_main_units</code> and <code>ca_cov_units</code>, respectively. It is tempting to use <code>nrow()</code>, but how do we know for sure that there is no replicated observations (multiple rows corresponding to the same unit)? (<em>Hint</em>: use <code>distinct()</code>)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count unique districts in each dataset</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ca_main_units <span class="ot">&lt;-</span> ...</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>ca_cov_units <span class="ot">&lt;-</span> ...</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'units in test score data: '</span>, ca_main_units))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'units in covariate data: '</span>, ca_cov_units))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-4-sample-characteristics-and-scope-of-inference" class="level3">
+<h3 class="anchored" data-anchor-id="question-4-sample-characteristics-and-scope-of-inference">Question 4: Sample characteristics and scope of inference</h3>
+<p>Answer the questions below about the sampling design in a short paragraph.</p>
 <ul>
-<li><code>year</code>: calendar year</li>
-<li><code>anomaly</code>: mean annual temperature departure from the 20th-century average (°C)</li>
-<li><code>year_c</code>: year centered at 1960 (i.e., <code>year - 1960</code>), used as the predictor so the intercept has a meaningful interpretation</li>
+<li><ol type="i">
+<li>What is the relevant population for the datasets you’ve imported?</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li>About what proportion (to within 0.1) of the population is captured in the sample? (<em>Hint</em>: have a look at <a href="https://nces.ed.gov/ccd/districtsearch/">this website</a>.)</li>
+</ol></li>
+<li><ol start="3" type="i">
+<li>Considering that the sampling frame is not identified clearly, what kind of dataset do you suspect this is (<em>e.g.</em>, administrative, data from a ‘typical sample’, census, etc.)?</li>
+</ol></li>
+<li><ol start="4" type="i">
+<li>In light of your description of the sample characteristics, what is the scope of inference for this dataset?</li>
+</ol></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="data-tidying" class="level2">
+<h2 class="anchored" data-anchor-id="data-tidying">Data tidying</h2>
+<p>You’ll work with the following variables from each dataset:</p>
+<p><strong>Test score data</strong></p>
+<ul>
+<li>District ID, District name, Grade, Test subject</li>
+<li>Estimated male score (<em>Hint</em>: <code>cs_mn_mal</code>)</li>
+<li>Estimated female score</li>
+</ul>
+<p><strong>Covariate data</strong></p>
+<ul>
+<li>District ID, Locale, Grade</li>
+<li>Socioeconomic index (all demographic groups) (<em>Hint</em>: try <code>ses</code>)</li>
+<li>Log median income, Poverty rate, Unemployment rate, SNAP benefit receipt rate (all demographic groups)</li>
+</ul>
+<section id="question-5-variable-names-of-interest" class="level3">
+<h3 class="anchored" data-anchor-id="question-5-variable-names-of-interest">Question 5: Variable names of interest</h3>
+<p>Download the codebooks by opening the ‘data’ directory and downloading the codebook files. Identify the variables listed above, and store the column names in lists named <code>main_vars</code> and <code>cov_vars</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Store variable names of interest</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>main_vars <span class="ot">&lt;-</span> ...</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cov_vars <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-6-slice-columns" class="level3">
+<h3 class="anchored" data-anchor-id="question-6-slice-columns">Question 6: Slice columns</h3>
+<p>Use your result from above to slice the columns of interest from the test score and covariate data. Store the resulting data frames as <code>main_sub</code> and <code>cov_sub</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Slice columns to select variables of interest</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>main_sub <span class="ot">&lt;-</span> ...</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>cov_sub <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-7-merge" class="level3">
+<h3 class="anchored" data-anchor-id="question-7-merge">Question 7: Merge</h3>
+<p>Merge the covariate and test score data on both the <strong>district ID</strong> and <strong>grade level</strong> columns, and retain all the columns from the test score data (meaning, merge the covariate data <em>to</em> the test score data). You should use the <code>left_join()</code> with <code>main_sub</code> as the main table. Store the resulting data frame as <code>rawdata</code> and print the first four rows. (We need to learn how to join by two columns.)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rawdata <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-8-rename-and-reorder-columns" class="level3">
+<h3 class="anchored" data-anchor-id="question-8-rename-and-reorder-columns">Question 8: Rename and reorder columns</h3>
+<p>Use <code>mutate</code> to create a new variable called <code>gender_gap</code> which is <code>cs_mn_mal - cs_mn_fem</code>. Then rename and rearrange the columns of <code>rawdata</code> so that they appear in the following order and with the following names:</p>
+<ul>
+<li><code>district_id</code>, <code>District</code>, <code>Locale</code>, <code>log_median_income</code>, <code>poverty_rate</code>, <code>unemployment_rate</code>, <code>snap_rate</code>, <code>socioeconomic_index</code>, <code>Grade</code>, <code>Subject</code>, <code>gender_gap</code>.</li>
+</ul>
+<p>Select only the columns above, store the resulting data frame as <code>rawdata_mod1</code> and print the first four rows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define dictionary for renaming columns</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>name_dict <span class="ot">&lt;-</span> ...</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Specify column order</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>col_order <span class="ot">&lt;-</span> ...</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename and reorder and calculate gender gap</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>rawdata_mod1 <span class="ot">&lt;-</span> ...</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Print first four rows</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-9-pivot" class="level3">
+<h3 class="anchored" data-anchor-id="question-9-pivot">Question 9: Pivot</h3>
+<p>Notice that the <code>gender_gap</code> column contains the values of two variables: the gap in estimated mean test scores for math tests, and the gap in estimated mean test scores for reading and language tests. To put the data in tidy format, use <code>pivot_wider</code> to pivot the table so that the gender gap column is spread into two columns <code>mth</code> and <code>rla</code>. Rename these columns <code>Math</code> and <code>Reading</code>. Store the result as <code>seda_data</code> and print the first four rows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot to unstack gender gap</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>seda_data <span class="ot">&lt;-</span> ...</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Print first four rows</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># intended result</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>data_reference <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/tidy-seda-check.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-10-missing-values" class="level3">
+<h3 class="anchored" data-anchor-id="question-10-missing-values">Question 10: Missing values</h3>
+<p>Gap estimates were not calculated for certain grades in certain districts due to small sample sizes (not enough individual tests recorded). Answer the following:</p>
+<ul>
+<li><ol type="i">
+<li>What proportion of rows are missing for each of the reading and math gap variables? Store these values as <code>math_missing</code> and <code>reading_missing</code>, respectively.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li>What proportion of <em>districts</em> (not rows!) have missing gap estimates for at least one test subject for at least one grade level? Store the value as <code>district_missing</code>.</li>
+</ol></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>temp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/noaa_temp.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proportion of missing values</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>math_missing <span class="ot">&lt;-</span> ...</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>reading_missing <span class="ot">&lt;-</span> ...</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># proportion of districts with missing values</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>district_missing <span class="ot">&lt;-</span> ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-11-missing-mechanism" class="level3">
+<h3 class="anchored" data-anchor-id="question-11-missing-mechanism">Question 11: Missing mechanism</h3>
+<p>Do you notice that missing values tend to occur more frequently in certain districts than in others? How might simply dropping all districts with any missing data harm our analysis?</p>
+</section>
+<section id="question-12-santa-barbara-unified" class="level3">
+<h3 class="anchored" data-anchor-id="question-12-santa-barbara-unified">Question 12: Santa Barbara Unified</h3>
+<p>It’s often helpful to build intuition and check your data by exploring observations for which you are (or might be) familiar. Filter the district to “SANTA BARBARA UNIFIED”, the district for the city of Santa Barbara schools. Select <code>Grade</code>, <code>Math</code> and <code>Reading</code>. Print all rows of the data frame for these 3 columns only. For which grades and subjects did boys outperform girls in Santa Barbara?</p>
+<p><em>Optional:</em> if you went to elementary school or Junior High in California, complete the exercise for your former school district instead.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
-<p><strong>1.</strong> World Happiness: GDP and Life Satisfaction.</p>
-<p>Using the happiness data loaded above, we examine whether a country’s wealth (log GDP per capita, <span class="math inline">\(X\)</span>) predicts its average happiness score (<span class="math inline">\(Y\)</span>, on a 0–10 scale).</p>
-<p><strong>(a)</strong> (3 pt) Fit a simple linear regression model with <code>happiness</code> as the response and <code>log_gdp</code> as the predictor. Report the estimated regression equation <span class="math inline">\(\hat{Y} = \hat{\beta}_0 + \hat{\beta}_1 X\)</span>.</p>
+</section>
+</section>
+<section id="exploratory-graphics" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-graphics">Exploratory graphics</h2>
+<p>For the purpose of visualizing the relationship between estimated gender gaps and socioeconomic variables, you’ll find it more helpful to work with a longer <em>non-tidy</em> version of the data. The cell below rearranges the data so that one column contains an estimated gap, one column contains the value of a socioeconomic variable, and the remaining columns record the gap type and variable identity.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plot_df <span class="ot">&lt;-</span> seda_data <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(Math, Reading),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"Subject"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">"Gap"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> log_median_income<span class="sc">:</span>socioeconomic_index,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"socioeconomic_type"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">"socioeconomic_measure"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># preview</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(plot_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (4 pt) Obtain a 99% confidence interval for <span class="math inline">\(\beta_1\)</span>. Interpret this interval in context — what does <span class="math inline">\(\beta_1\)</span> represent here? Based on the interval alone, would you reject <span class="math inline">\(H_0: \beta_1 = 0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>? Explain.</p>
+<section id="gender-gaps-and-socioeconomic-factors" class="level3">
+<h3 class="anchored" data-anchor-id="gender-gaps-and-socioeconomic-factors">Gender gaps and socioeconomic factors</h3>
+</section>
+<section id="question-13-scatter-plot" class="level3">
+<h3 class="anchored" data-anchor-id="question-13-scatter-plot">Question 13: Scatter Plot</h3>
+<p>Create a panel of scatter plots showing the relationship between estimated gender gap and socioeconomic factors, with points colored by test subject. Use <code>facet_wrap</code> to show a plot for each of the 5 socioeconomic variables. Adjust the size and transparency of the points to reduce the impact of overplotting. Which subject has the larger gap, reading or math? Which gender is performing better in this subject?</p>
+<p><em>Hint:</em> use <code>scales="free_x"</code> in the <code>facet_wrap</code> call to ensure that each faceted plot gets its own x-limits.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig1 <span class="ot">&lt;-</span> ...</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>fig1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (4 pt) Formally test <span class="math inline">\(H_0: \beta_1 = 0\)</span> versus <span class="math inline">\(H_1: \beta_1 \neq 0\)</span> at significance level <span class="math inline">\(\alpha = 0.01\)</span>. Report the test statistic, p-value, and conclusion in context.</p>
+</section>
+<section id="question-14-linear-fits" class="level3">
+<h3 class="anchored" data-anchor-id="question-14-linear-fits">Question 14: Linear fits</h3>
+<p>You can tell from the previous plot which subject has the larger gender gap and who is outperforming, but it’s hard to distinguish more subtle patterns about how these relationships depend on socioeconomic variables. Instead of a scatter plot, we’ll use <code>geom_smooth(method="lm")</code>, where here <code>lm</code> stands for “linear model”. Again, color the lines by subject (setting the <code>col</code> aesthetic) and facet by socioeconomic variable (and set <code>scale="free_x"</code> again in the <code>facet_call</code>).</p>
+<p>For what subjects and socioeconomic values do boys outperform girls? Is the relationship between socioeconomic variables and gender gap the same for each subject?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig2 <span class="ot">&lt;-</span> ...</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>fig2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (4 pt) Obtain a 95% <strong>confidence interval</strong> for the mean happiness score of all countries with <span class="math inline">\(\log\)</span> GDP per capita equal to 9.5. Interpret this interval.</p>
+</section>
+<section id="question-15-relationships-by-grade-level" class="level3">
+<h3 class="anchored" data-anchor-id="question-15-relationships-by-grade-level">Question 15: Relationships by grade level</h3>
+<p>Modify the plot above to show these relationships by grade level: generate a panel of scatterplots of gap against socioeconomic measures by subject (which defines <code>linetype</code>), coloring the lines according to <code>Grade</code>.</p>
+<p>Since <code>Grade</code> is a numeric variable by default, if we want separate colored lines for each grade, we need to specify that <code>Grade</code> should be treated as factor in the aesthetics. To do so, set <code>col=as.factor(Grade)</code>. After your first pass, try adding <code>colorspace::scale_color_discrete_sequential(palette="Viridis")</code> to your <code>ggplot</code> to set the grades to the Viridis color palette.</p>
+<p>Does the pattern shown in the plot above persist within each grade level? For which grades are the gender gaps the largest? Is this pattern consistent across subjects?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig3 <span class="ot">&lt;-</span> ...</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>fig3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(e)</strong> (4 pt) Obtain a 95% <strong>prediction interval</strong> for the happiness score of a single new country with <span class="math inline">\(\log\)</span> GDP per capita equal to 9.5. Interpret this interval.</p>
+</section>
+<section id="question-16-does-locale-matter" class="level3">
+<h3 class="anchored" data-anchor-id="question-16-does-locale-matter">Question 16: Does locale matter?</h3>
+<p>Let’s focus just on math scores and consider whether or not locale matters. The chunk below adds a new variable, <code>locale_coarse</code> which is a coarser summary of locale which includes just “Rural”, “Town”, “Suburb” and “City”, but not the more detailed descriptions.</p>
+<ul>
+<li><ol type="i">
+<li>What are all the possible values that <code>plot_df$Locale</code> may take? Did you notice a typo in the data?</li>
+</ol></li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(f)</strong> (2 pt) Compare the widths of the intervals from (d) and (e). Which is wider, and why? Explain in terms of the sources of uncertainty captured by each interval.</p>
-<p><em>Answer:</em></p>
-<p><strong>(g)</strong> (4 pt) Construct a scatter plot of <code>log_gdp</code> vs.&nbsp;<code>happiness</code>. Add the fitted regression line and a 95% confidence band for the mean response. Comment on whether the linear model appears appropriate.</p>
+<ul>
+<li><ol start="2" type="i">
+<li>Create the new variable <code>locale_coarse</code>. You may need <code>case_when()</code> and a regular expression function.</li>
+</ol></li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>plot_df <span class="ot">&lt;-</span> plot_df <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">locale_coarse =</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                    <span class="co"># create new variable locale_coarse here</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(h)</strong> (3 pt) Obtain the ANOVA table for this model. Report SSR, SSE, SST, MSR, MSE, and the F-statistic in a table.</p>
+<ul>
+<li><ol start="3" type="i">
+<li>As you did above, make a plot showing the relationship between socioeconomic variables and the math gap. Do so by first filtering <code>plot_df</code> to only include math subjects and then use <code>geom_smooth(method="lm", se=FALSE)</code>. Set the color aesthetic to <code>locale_coarse</code> so that a line is produced for each locale. Use any color palette you’d like for the lines. Does any locales have larger average gaps than others? Do some locales show a stronger or weaker relationship with the socioeconomic variables?</li>
+</ol></li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>(i)</strong> (3 pt) What quantities do MSR and MSE each estimate? Under what condition on <span class="math inline">\(\beta_1\)</span> do they estimate the same quantity?</p>
-<p><em>Answer:</em></p>
-<p><strong>(j)</strong> (2 pt) In simple linear regression, what is the mathematical relationship between the F-statistic from the ANOVA table and the t-statistic from the test in (c)? Do they lead to the same conclusion?</p>
-<p><em>Answer:</em></p>
-<p><strong>(k)</strong> (4 pt) Report <span class="math inline">\(R^2\)</span> from the model summary and interpret it in context.</p>
+<p><strong>Type your answer here in 2-3 sentences, replacing this text</strong></p>
+</section>
+<section id="question-17-aggregation-across-grade-levels" class="level3">
+<h3 class="anchored" data-anchor-id="question-17-aggregation-across-grade-levels">Question 17: Aggregation across grade levels</h3>
+<p>Compute the mean estimated achievement gap in each subject, averaged across grade levels to the <code>District</code> level. We also want to retain the district-level socioeconomic variables. Store the resulting data frame as <code>seda_data_agg</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># aggregate across grades</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>seda_data_agg <span class="ot">&lt;-</span> ...</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="do">## Filter nans</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>seda_data_agg <span class="ot">&lt;-</span> seda_data_agg <span class="sc">|&gt;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Math, Reading, log_median_income) <span class="sc">|&gt;</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">income_bracket =</span> <span class="fu">cut</span>(</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">exp</span>(log_median_income),</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">breaks =</span> <span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
+</section>
+<section id="question-18-proportion-of-districts-with-a-math-gap" class="level3">
+<h3 class="anchored" data-anchor-id="question-18-proportion-of-districts-with-a-math-gap">Question 18: Proportion of districts with a math gap</h3>
+<p>What proportion of districts in each income bracket have an average estimated math achievement gap favoring boys?</p>
+<ul>
+<li>Append an indicator variable <code>math_gap_favoring_boys</code> to <code>seda_data_agg</code> that records whether the average estimated math gap favors boys <em>by more than 0.1 standard deviations relative to the national average</em>.</li>
+<li>Compute the proportion of districts in each income bracket for which the indicator is true: group by bracket and summarize <code>math_gap_favoring_boys</code> by taking the mean. Store the resulting data frame as <code>income_bracket_boys_favored</code>. What fraction of districts with a log income of $95,000-$119,000 have a math gap favoring boys by more than 0.1 standard deviations?</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define indicator</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>income_bracket_boys_favored <span class="ot">&lt;-</span> ...</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print result</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Type your answer here, replacing this text.</strong></p>
 <hr>
-<p><strong>2.</strong> Climate Trends: Year and Global Temperature Anomaly.</p>
-<p>Using the NOAA data loaded above, we model how global temperature anomalies (°C, relative to the 20th-century average) have changed over time. The predictor is the <strong>centered year</strong> <code>year_c</code> <span class="math inline">\(= \text{Year} - 1960\)</span>, and the response is the <strong>annual temperature anomaly</strong> <code>anomaly</code>.</p>
-<p><strong>(a)</strong> (6 pt) Fit a simple linear regression model of <code>anomaly</code> on <code>year_c</code>. Plot the data with the estimated regression line. Does a linear fit appear reasonable? Comment on what the slope <span class="math inline">\(\hat{\beta}_1\)</span> tells you about the rate of warming.</p>
+</section>
+</section>
+</section>
+<section id="part-2-a-simulation-study" class="level1">
+<h1>Part 2: a simulation study</h1>
+<p>In lecture, we used the following code to simulate a population of red-tailed hawks:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">8888</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>n_female <span class="ot">&lt;-</span> <span class="dv">250</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>n_male <span class="ot">&lt;-</span> <span class="dv">250</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>female_hawks <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">length =</span> <span class="fu">rnorm</span>(<span class="at">n =</span> n_female, <span class="at">mean =</span> <span class="fl">57.5</span>, <span class="at">sd =</span> <span class="dv">3</span>),</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="st">"female"</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>male_hawks <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">length =</span> <span class="fu">rnorm</span>(<span class="at">n =</span> n_male, <span class="at">mean =</span> <span class="fl">50.5</span>, <span class="at">sd =</span> <span class="dv">3</span>),</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="st">"male"</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>hawk_pop <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(female_hawks, male_hawks) <span class="sc">|&gt;</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bird_id =</span> <span class="fu">str_c</span>(<span class="st">"H"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="fu">row_number</span>()))) <span class="sc">|&gt;</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(bird_id, sex, length)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>num_hawks <span class="ot">&lt;-</span> <span class="fu">nrow</span>(hawk_pop)</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>population_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(hawk_pop<span class="sc">$</span>length)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (4 pt) Obtain the 95% confidence interval for <span class="math inline">\(\beta_1\)</span>. Interpret this interval — what does it say about the rate of global warming per year? Does the interval include 0?</p>
+<p>We now use a simulation study to investigate how the variance of the sample mean (under simple random sampling with replacement) changes as a function of the sample size.</p>
+<section id="question-19" class="level3">
+<h3 class="anchored" data-anchor-id="question-19">Question 19</h3>
+<p>Complete the code below to approximate the variance of the sample mean for a given value of <code>sample_size</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>sample_size <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>num_reps <span class="ot">&lt;-</span> xxxxx</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">numeric</span>(num_reps)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (rep_index <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>num_reps) {</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  xxxxxx</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  xxxxxx</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>var_sample_mean <span class="ot">&lt;-</span> <span class="fu">var</span>(xxxxx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (6 pt) Test <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs.&nbsp;<span class="math inline">\(H_1: \beta_1 \neq 0\)</span> <strong>by hand</strong> — extract <span class="math inline">\(\hat{\beta}_1\)</span> and <span class="math inline">\(\text{SE}(\hat{\beta}_1)\)</span> from the model object, compute the t-statistic and two-sided p-value using R arithmetic (not just <code>summary()</code>), and verify your values match <code>summary()</code>.</p>
+</section>
+<section id="question-20" class="level3">
+<h3 class="anchored" data-anchor-id="question-20">Question 20</h3>
+<p>We now approximate the variance of the sample mean for several values of <code>sample_size</code>. For this purpose, create a function <code>one_sample_size()</code> that takes a single sample size as input and returns the corresponding approximated variance.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>one_sample_size <span class="ot">&lt;-</span> <span class="cf">function</span>(sample_size , <span class="at">num_reps =</span> xxxxx){</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  sample_means <span class="ot">&lt;-</span> <span class="fu">numeric</span>(num_reps)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (rep_index <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>num_reps) {</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    xxxxxx</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    xxxxxx</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  var_sample_mean <span class="ot">&lt;-</span> <span class="fu">var</span>(xxxxxx)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">tibble</span>(<span class="at">sample_size =</span> sample_size,</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>                <span class="at">var_sample_mean =</span> var_sample_mean))</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (4 pt) Obtain the 95% confidence interval for <span class="math inline">\(\beta_0\)</span>. What does <span class="math inline">\(\beta_0\)</span> represent in this model? (Recall that <code>year_c = 0</code> corresponds to the year 1960.) Does the interval include 0? What does that tell you?</p>
+</section>
+<section id="question-21" class="level3">
+<h3 class="anchored" data-anchor-id="question-21">Question 21</h3>
+<p>Using the function defined above, approximate the variance of the sample mean for each of the given sample sizes.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sample_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>all_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>()</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(sample_size <span class="cf">in</span> sample_sizes){</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  one_sample_size_results <span class="ot">&lt;-</span> xxxxxx</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  all_results <span class="ot">&lt;-</span> <span class="fu">rbind</span>(all_results,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>                       one_sample_size_results)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
-<p><strong>(e)</strong> (5 pt) Test the one-sided hypothesis <span class="math inline">\(H_0: \beta_1 \leq 0\)</span> versus <span class="math inline">\(H_1: \beta_1 &gt; 0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>. Compute the t-statistic, find the one-sided critical value, report the p-value, and state your conclusion about whether there is statistical evidence of warming.</p>
+</section>
+<section id="question-22" class="level3">
+<h3 class="anchored" data-anchor-id="question-22">Question 22</h3>
+<p>Describe what quantities are plotted in the figure below.</p>
+<p>Then think about a theoretical explanation for why the dots lie (almost) on a straight line. (The second part is for your own reflection and is not required to be submitted.)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(f)</strong> (4 pt) Obtain a 99% confidence interval for the <strong>mean</strong> temperature anomaly in the year 2030 (<code>year_c</code> = 70). Interpret this interval.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(g)</strong> (4 pt) Obtain a 99% <strong>prediction interval</strong> for the temperature anomaly in a single year, 2030. Interpret this interval and note that this involves extrapolation beyond the observed data range.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(h)</strong> (4 pt) Plot the data, the fitted regression line, and <strong>both</strong> the 95% confidence band and the 95% prediction band over the range of observed years. Make the two bands visually distinct (e.g., different colors or linetypes) and include a legend.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_results,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log10</span>(sample_size), <span class="at">y =</span> <span class="fu">log10</span>(var_sample_mean))) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -943,7 +1210,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

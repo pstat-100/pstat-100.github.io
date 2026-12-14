@@ -6,10 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Your Name">
-<meta name="dcterms.date" content="2026-11-17">
 
-<title>Homework Assignment 3 – PSTAT 126</title>
+<title>Homework 3 – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -82,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c451ecae6b3fd3fd51d90e743501ab34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,35 +109,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -151,7 +120,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">PSTAT 126</span>
+    <span class="navbar-title">PSTAT 100</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -275,7 +244,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../hw/hw-04.pdf" class="sidebar-item-text sidebar-link">
+  <a href="../hw/hw-04.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">HW 4</span></a>
   </div>
 </li>
@@ -332,27 +301,16 @@ window.Quarto = {
  <span class="menu-text">Lab 6</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Exams</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/midterm-formula-sheet.pdf" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Midterm</span></a>
+  <a href="../labs/lab-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 7</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../exams/final.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Final</span></a>
+  <a href="../labs/lab-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 8</span></a>
   </div>
 </li>
       </ul>
@@ -362,34 +320,58 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#background-diatoms-and-paleoclimatology" id="toc-background-diatoms-and-paleoclimatology" class="nav-link active" data-scroll-target="#background-diatoms-and-paleoclimatology">Background: diatoms and paleoclimatology</a></li>
+  <li><a href="#diatom-data" id="toc-diatom-data" class="nav-link" data-scroll-target="#diatom-data">Diatom data</a></li>
+  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#question-1-filling-nas" id="toc-question-1-filling-nas" class="nav-link" data-scroll-target="#question-1-filling-nas">Question 1: Filling NAs</a></li>
+  <li><a href="#question-2-counts-to-proportions" id="toc-question-2-counts-to-proportions" class="nav-link" data-scroll-target="#question-2-counts-to-proportions">Question 2: Counts to proportions</a></li>
+  <li><a href="#question-3-time-span" id="toc-question-3-time-span" class="nav-link" data-scroll-target="#question-3-time-span">Question 3: Time span</a></li>
+  <li><a href="#question-4-time-resolution" id="toc-question-4-time-resolution" class="nav-link" data-scroll-target="#question-4-time-resolution">Question 4: Time resolution</a></li>
+  </ul></li>
+  <li><a href="#univariate-explorations" id="toc-univariate-explorations" class="nav-link" data-scroll-target="#univariate-explorations">Univariate explorations</a>
+  <ul class="collapse">
+  <li><a href="#question-5-summary-statistics" id="toc-question-5-summary-statistics" class="nav-link" data-scroll-target="#question-5-summary-statistics">Question 5: Summary statistics</a></li>
+  <li><a href="#question-6-most-and-least-abundant-taxa" id="toc-question-6-most-and-least-abundant-taxa" class="nav-link" data-scroll-target="#question-6-most-and-least-abundant-taxa">Question 6: Most and least abundant taxa</a></li>
+  <li><a href="#question-7-distribution-of-diatom-abundances-over-time" id="toc-question-7-distribution-of-diatom-abundances-over-time" class="nav-link" data-scroll-target="#question-7-distribution-of-diatom-abundances-over-time">Question 7: Distribution of diatom abundances over time</a></li>
+  <li><a href="#question-8-conditional-distributions-of-relative-abundance" id="toc-question-8-conditional-distributions-of-relative-abundance" class="nav-link" data-scroll-target="#question-8-conditional-distributions-of-relative-abundance">Question 8: Conditional distributions of relative abundance</a></li>
+  <li><a href="#question-9-abundance-and-sea-surface-temperature" id="toc-question-9-abundance-and-sea-surface-temperature" class="nav-link" data-scroll-target="#question-9-abundance-and-sea-surface-temperature">Question 9: Abundance and sea surface temperature</a></li>
+  </ul></li>
+  <li><a href="#visualizing-community-composition-with-pca" id="toc-visualizing-community-composition-with-pca" class="nav-link" data-scroll-target="#visualizing-community-composition-with-pca">Visualizing community composition with PCA</a>
+  <ul class="collapse">
+  <li><a href="#question-10-pairwise-correlations-in-relative-abundances" id="toc-question-10-pairwise-correlations-in-relative-abundances" class="nav-link" data-scroll-target="#question-10-pairwise-correlations-in-relative-abundances">Question 10: Pairwise correlations in relative abundances</a></li>
+  <li><a href="#question-11-computing-and-selecting-principal-components" id="toc-question-11-computing-and-selecting-principal-components" class="nav-link" data-scroll-target="#question-11-computing-and-selecting-principal-components">Question 11: Computing and selecting principal components</a></li>
+  <li><a href="#question-12-interpreting-component-loadings" id="toc-question-12-interpreting-component-loadings" class="nav-link" data-scroll-target="#question-12-interpreting-component-loadings">Question 12: Interpreting component loadings</a></li>
+  <li><a href="#question-13-visualizing-community-composition-shift" id="toc-question-13-visualizing-community-composition-shift" class="nav-link" data-scroll-target="#question-13-visualizing-community-composition-shift">Question 13: Visualizing community composition shift</a></li>
+  <li><a href="#question-14-multi-panel-visualization" id="toc-question-14-multi-panel-visualization" class="nav-link" data-scroll-target="#question-14-multi-panel-visualization">Question 14: Multi-panel visualization</a></li>
+  </ul></li>
+  <li><a href="#communicating-results" id="toc-communicating-results" class="nav-link" data-scroll-target="#communicating-results">Communicating results</a>
+  <ul class="collapse">
+  <li><a href="#question-15-summary" id="toc-question-15-summary" class="nav-link" data-scroll-target="#question-15-summary">Question 15: Summary</a></li>
+  <li><a href="#question-16-further-work" id="toc-question-16-further-work" class="nav-link" data-scroll-target="#question-16-further-work">Question 16: Further work</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../assignments.html">Assignments</a></li><li class="breadcrumb-item"><a href="../hw/hw-03.html">HW 3</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Homework Assignment 3</h1>
+<h1 class="title">Homework 3</h1>
+<p class="subtitle lead">PSTAT 100 — Fall 2026</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Your Name </p>
-          </div>
-  </div>
     
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">November 17, 2026</p>
-    </div>
-  </div>
   
     
   </div>
@@ -399,111 +381,361 @@ window.Quarto = {
 </header>
 
 
-<p><a href="../downloads/hw3.Rmd" class="btn btn-primary" download="hw3.Rmd">Download hw3.Rmd</a></p>
-<p><strong>Instructions:</strong> Download the <code>.Rmd</code> template using the button above. Complete all answers in the <code>.Rmd</code> file and knit it to a PDF to submit on Gradescope by 11/14 at 11:59 PM. When uploading to Gradescope, you must assign pages to each question. <strong>Not assigning pages to the rubric items will deduct 5 points from your overall score.</strong> For problems that involve a lot of math (e.g., derivations or proofs), you may handwrite your solution, take a photo, and insert the image instead. To insert an image, add a code chunk with the following line and replace <code>"filename.jpg"</code> with your image’s filename, updating the file path if your image is not saved in the same folder as your <code>.Rmd</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"filename.jpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p><strong>Data note:</strong> All data for this assignment is either embedded directly in the problem or available in R via built-in datasets or the <code>MASS</code> and <code>car</code> packages. No external files need to be downloaded.</p>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Download the <code>.qmd</code> template below, complete your work, and submit a rendered PDF to Gradescope. <strong>Data:</strong> download the data folder <a href="https://drive.google.com/drive/folders/1L-MP9NHnn6-ovbLxT-rL1C4bct1mYe4j?usp=drive_link">here</a> and place the contents in a <code>data/</code> subdirectory next to your <code>.qmd</code> file.</p>
+</div>
+</div>
+<p><a href="../downloads/hw-03.txt" class="btn btn-primary" download="hw-03.qmd">Download hw-03.qmd</a></p>
 <hr>
-<p><strong>1.</strong> Model Diagnostics.</p>
-<p>For parts (a)–(d), use the <code>trees</code> dataset built into R. This dataset records the girth (<code>Girth</code>, diameter in inches) and timber volume (<code>Volume</code>, in cubic feet) of 31 black cherry trees.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(trees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>(a)</strong> (8 pt) Fit a simple linear regression of <code>Volume</code> on <code>Girth</code>. Then produce three diagnostic plots: (i) residuals vs.&nbsp;<code>Girth</code>, (ii) residuals vs.&nbsp;fitted <span class="math inline">\(\hat{Y}\)</span>, and (iii) a Normal QQ-plot. For each plot, describe what pattern you see (if any) and state which assumption — if any — appears to be violated.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (6 pt) Based on your diagnostic plots in (a), which transformation — of <span class="math inline">\(X\)</span>, of <span class="math inline">\(Y\)</span>, or of both — seems most appropriate as a first remedy? Explain your reasoning using the diagnostic patterns you observed.</p>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (8 pt) Use <code>boxcox()</code> from the <code>MASS</code> package to find the best power transformation of <code>Volume</code>. Plot the Box-Cox profile likelihood. Identify <span class="math inline">\(\hat{\lambda}\)</span> from the plot, state which common transformation it corresponds to (e.g., <span class="math inline">\(\sqrt{Y}\)</span>, <span class="math inline">\(\log Y\)</span>, <span class="math inline">\(1/Y\)</span>), and explain how you chose it.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("MASS")</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (8 pt) Refit the regression using the transformation you identified in (c) as the response. Reproduce the same three diagnostic plots from part (a). Has the model improved? Be specific about which assumption violations (if any) remain.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
+<p><strong>IMPORTANT:</strong> We’ve set <code>eval=FALSE</code> in each of the R code chunks below so that we can render the homework without filling in valid R solutions. As you fill in answers and progress through the assignment, make sure to set <code>eval=TRUE</code> (or delete <code>eval = FALSE</code>) in the code chunks you complete.</p>
 <hr>
-<p><strong>2.</strong> F Test for Lack of Fit.</p>
-<p>A researcher studying athletic training records the <strong>improvement in sprint time</strong> (seconds faster than baseline) for athletes at four different training volumes. Each training level was assigned to two athletes.</p>
+<section id="background-diatoms-and-paleoclimatology" class="level2">
+<h2 class="anchored" data-anchor-id="background-diatoms-and-paleoclimatology">Background: diatoms and paleoclimatology</h2>
+<p>Diatoms are one type of phytoplankton — they are photosynthetic algae that function as primary producers in aquatic ecosystems. Because they are made of glass, diatoms preserve extraordinarily well over time. When they die, their bodies sink and form part of the sediment.</p>
+<p>A branch of paleoclimatology is dedicated to studying changes in biological productivity on geologic time scales, and much research in this area has involved studying the relative abundances of diatoms. In this assignment, you’ll analyze the relative abundances of diatom taxa over a time span of 15,000 years using data from sediment cores taken in the Gulf of California.</p>
+<p>Data source: Barron, J.A., <em>et al.</em> 2005. High Resolution Guaymas Basin Geochemical, Diatom, and Silicoflagellate Data. IGBP PAGES/World Data Center for Paleoclimatology Data Contribution Series # 2005-022. NOAA/NGDC Paleoclimatology Program, Boulder CO, USA.</p>
+<hr>
+</section>
+<section id="diatom-data" class="level2">
+<h2 class="anchored" data-anchor-id="diatom-data">Diatom data</h2>
+<p>The variables in the dataset are:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 49%">
+<col style="width: 37%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;">Training weeks (<span class="math inline">\(X\)</span>)</th>
-<th style="text-align: center;">Sprint improvement (<span class="math inline">\(Y\)</span>, sec)</th>
+<th>Variable</th>
+<th>Description</th>
+<th>Units</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1.2, 0.8</td>
+<td>Depth</td>
+<td>Depth interval location of sampled material</td>
+<td>Centimeters (cm)</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">3.1, 2.9</td>
+<td>Age</td>
+<td>Radiocarbon age</td>
+<td>Thousands of years before present (KyrBP)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">6.0, 5.6</td>
+<td>A_curv</td>
+<td>Abundance of <em>Actinocyclus curvatulus</em></td>
+<td>Count (n)</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">9.5, 10.1</td>
+<td>A_octon</td>
+<td>Abundance of <em>Actinocyclus octonarius</em></td>
+<td>Count (n)</td>
+</tr>
+<tr class="odd">
+<td>ActinSpp</td>
+<td>Abundance of <em>Actinoptychus</em> species</td>
+<td>Count (n)</td>
+</tr>
+<tr class="even">
+<td>A_nodul</td>
+<td>Abundance of <em>Azpeitia nodulifer</em></td>
+<td>Count (n)</td>
+</tr>
+<tr class="odd">
+<td>CoscinSpp</td>
+<td>Abundance of <em>Coscinodiscus</em> species</td>
+<td>Count (n)</td>
+</tr>
+<tr class="even">
+<td>CyclotSpp</td>
+<td>Abundance of <em>Cyclotella</em> species</td>
+<td>Count (n)</td>
+</tr>
+<tr class="odd">
+<td>Rop_tess</td>
+<td>Abundance of <em>Roperia tesselata</em></td>
+<td>Count (n)</td>
+</tr>
+<tr class="even">
+<td>StephanSpp</td>
+<td>Abundance of <em>Stephanopyxis</em> species</td>
+<td>Count (n)</td>
+</tr>
+<tr class="odd">
+<td>Num.counted</td>
+<td>Number of phytoplankton counted in sample</td>
+<td>Count (n)</td>
 </tr>
 </tbody>
 </table>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">8</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.2</span>, <span class="fl">0.8</span>, <span class="fl">3.1</span>, <span class="fl">2.9</span>, <span class="fl">6.0</span>, <span class="fl">5.6</span>, <span class="fl">9.5</span>, <span class="fl">10.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import diatom data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>diatoms_raw <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">'data/barron-diatoms.csv'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>diatoms_raw</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># check missingness by taxon</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>diatoms_raw <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="fu">across</span>(A_curv<span class="sc">:</span>StephanSpp, \(x) <span class="fu">mean</span>(<span class="fu">is.na</span>(x))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>(a)</strong> (4 pt) State the null and alternative hypotheses for the lack of fit F test. Identify which model is “full” and which is “restricted,” and explain what each model assumes about the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (8 pt) Compute <strong>SSPE</strong> in R by fitting the full model (treating <span class="math inline">\(X\)</span> as a factor, <code>factor(x)</code>) and extracting its residual sum of squares. Then fit the restricted model (simple linear regression of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>) to obtain <span class="math inline">\(SSE(R)\)</span>. Using the identity <span class="math inline">\(SSE(R) = SSPE + SSLF\)</span>, manually compute SSLF and its degrees of freedom. Report the degrees of freedom for SSPE as well.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (6 pt) Manually compute the F statistic <span class="math inline">\(F^* = MSLF/MSPE\)</span>. Find the critical value <span class="math inline">\(F(0.95;\, df_{LF},\, df_{PE})\)</span> using <code>qf()</code>. State your decision and conclusion at <span class="math inline">\(\alpha = 0.05\)</span>. Does the linear model adequately fit these data?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
-<p><strong>(d)</strong> (4 pt) Verify your result by running <code>anova()</code> with your full and restricted fitted models. Confirm that the F statistic and p-value match your calculation.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><em>Answer:</em></p>
+<p>The data are already in tidy format, because each row is an observation (a set of measurements on one sample of sediment) and each column is a variable (one of age, depth, or counts). However, there are two issues to address: NAs are present, and the number of individuals counted varies a lot from sample to sample.</p>
 <hr>
-<p><strong>3.</strong> Introduction to Multiple Regression.</p>
-<p>For parts (a)–(c), use the <code>Salaries</code> dataset from the <code>car</code> package. This dataset records annual salary (<code>salary</code>, in dollars), years of service (<code>yrs.service</code>), and academic rank (<code>rank</code>) for 397 university faculty. Rank has three levels: <strong>AsstProf</strong>, <strong>AssocProf</strong>, and <strong>Prof</strong>. Use <strong>AsstProf as the baseline</strong> throughout.</p>
+</section>
+<section id="data-preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="data-preprocessing">Data preprocessing</h2>
+<section id="question-1-filling-nas" class="level3">
+<h3 class="anchored" data-anchor-id="question-1-filling-nas">Question 1: Filling NAs</h3>
+<p>The NAs are an artifact of the data recording — if <em>no</em> diatoms in a particular taxon are observed, the entry is recorded as NA. In these cases the value isn’t missing, but rather zero. Use <code>replace_na</code> to replace all NAs by zeros, and store the result as <code>diatoms1</code>. Store rows 94 and 95 of the resulting dataframe as <code>diatoms_mod1_examplerows</code> and display these rows.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("car")</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(Salaries)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>diatoms1 <span class="ot">&lt;-</span> <span class="co"># SOLUTION HERE</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>diatoms_mod1_examplerows <span class="ot">&lt;-</span> diatoms1 <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">94</span><span class="sc">:</span><span class="dv">95</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diatoms_mod1_examplerows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>(a)</strong> (8 pt)</p>
+</section>
+<section id="question-2-counts-to-proportions" class="level3">
+<h3 class="anchored" data-anchor-id="question-2-counts-to-proportions">Question 2: Counts to proportions</h3>
+<p>Since the total number of phytoplankton counted in each sample varies, the raw counts are not directly comparable. Convert the counts to proportions by dividing the diatom counts by the total number of phytoplankton recorded in the <code>Num.counted</code> column. You can do this succinctly using the <code>across</code> function.</p>
+<p>In addition, multiply the Age variable by -1. This will be useful since in the raw dataset, larger values correspond to older samples.</p>
+<p>Save the data frame with the proportions and negative ages to a new variable called <code>diatoms2</code>. Print the first few rows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diatoms2 <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diatoms2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-3-time-span" class="level3">
+<h3 class="anchored" data-anchor-id="question-3-time-span">Question 3: Time span</h3>
+<p>What is the geological time span covered by the data? Compute the age of the oldest and newest samples. Express the ages in years.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>oldest_age <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>newest_age <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">c</span>(oldest_age, newest_age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-4-time-resolution" class="level3">
+<h3 class="anchored" data-anchor-id="question-4-time-resolution">Question 4: Time resolution</h3>
+<p><strong>(i) How are the observations spaced in time?</strong></p>
+<ol type="1">
+<li>Use <code>diatoms2</code> and the <code>arrange</code> function to sort the <code>Age</code> column in ascending order. Then create a new column called <code>Gap</code> which is the gap in ages between consecutive samples using the <code>diff</code> function. Set the first value of <code>Gap</code> to NA and the rest to the result of <code>diff</code> called on the <code>Age</code> column. Save the updated data to <code>diatoms3</code>.</li>
+<li>Make a simple count histogram with bins of width 0.02 (20 years). Store this as <code>gap_histogram</code> and display the figure. Label the x axis ‘Time step between consecutive samples’. Put the y axis on a square root scale using <code>after_stat(sqrt(count))</code>.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># store differences</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>diatoms3 <span class="ot">&lt;-</span>  <span class="co"># SOLUTION</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>gap_histogram <span class="ot">&lt;-</span> <span class="do">## Plot Histogram</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>gap_histogram</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) What is the most common time gap, specified in years?</strong></p>
+<p>Write your answer based on the count histogram.</p>
+<hr>
+</section>
+</section>
+<section id="univariate-explorations" class="level2">
+<h2 class="anchored" data-anchor-id="univariate-explorations">Univariate explorations</h2>
+<section id="question-5-summary-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="question-5-summary-statistics">Question 5: Summary statistics</h3>
+<p>Use <code>summarize(across(A_curv:StephanSpp, ...))</code> to summarize the mean and standard deviation of the relative diatom abundances in <code>diatoms3</code>. The output should have column names of the form <code>(diatom_name)_(aggregation_type)</code>, e.g.&nbsp;<code>A_curv_mean</code> or <code>ActinSpp_sd</code>. Save the result in <code>diatom_summary</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>diatom_summary <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print the dataframe</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>diatom_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="question-6-most-and-least-abundant-taxa" class="level3">
+<h3 class="anchored" data-anchor-id="question-6-most-and-least-abundant-taxa">Question 6: Most and least abundant taxa</h3>
+<p>It will be easier to determine which taxa are most/least abundant by reorganizing the dataframe.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>diatom_summary2 <span class="ot">&lt;-</span> diatom_summary <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_pattern =</span> <span class="st">"(.+)_(mean|sd)$"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"statistic"</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>statistic, <span class="at">values_from=</span>value)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diatom_summary2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Based on the data frame above, answer the following questions.</p>
+<ol type="1">
+<li>Which taxon is most abundant on average over time?</li>
+<li>Which taxon is least abundant on average over time?</li>
+<li>Which taxon varies most in relative abundance over time?</li>
+</ol>
+</section>
+<section id="question-7-distribution-of-diatom-abundances-over-time" class="level3">
+<h3 class="anchored" data-anchor-id="question-7-distribution-of-diatom-abundances-over-time">Question 7: Distribution of diatom abundances over time</h3>
+<p><strong>(i)</strong> Use the <code>diatoms3</code> dataframe to make a line plot of Age vs relative abundance faceted by taxon. Set <code>scales="free"</code> in the call to <code>facet_wrap</code> to give each facet its own y-scale. You may need to <code>pivot_longer</code> on <code>diatoms3</code> to make plotting easier.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>diatom_abundances_plot <span class="ot">&lt;-</span> <span class="do">## SOLUTION</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>diatom_abundances_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) Answer the following questions in a few sentences.</strong></p>
 <ul>
-<li>How many dummy variables are needed to encode <code>rank</code>? Define each one.</li>
-<li>Write the full first-order linear regression model equation for <code>salary</code> on <code>yrs.service</code> and your dummy variables.</li>
-<li>What does <span class="math inline">\(\beta_0\)</span> represent in this model?</li>
+<li>Which values are common?</li>
+<li>Which values are rare?</li>
+<li>How spread out are the values?</li>
+<li>Are values spread evenly or irregularly?</li>
 </ul>
-<p><em>Answer:</em></p>
-<p><strong>(b)</strong> (4 pt) Interpret the coefficient on the AssocProf dummy variable. Be explicit about what comparison is being made and what is held constant.</p>
-<p><em>Answer:</em></p>
-<p><strong>(c)</strong> (8 pt) Using <code>ifelse()</code>, explicitly create the two dummy variables for <code>rank</code> in the <code>Salaries</code> data frame. Fit the multiple regression model for <code>salary</code> on <code>yrs.service</code> and your two dummy variables. Then use <code>predict()</code> to estimate the salary of a new Associate Professor with 10 years of service. Report the predicted salary and interpret it in context.</p>
+<p>There was a transition between geological epochs during the time span covered by the diatom data. The oldest data points in the diatom data correspond to the end of the Pleistocene epoch (ice age), at which time there was a pronounced warming (Late Glacial Interstadial, 14.7 - 12.9 KyrBP) followed by a return to glacial conditions (Younger Dryas, 12.9 - 11.7 KyrBP).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import sea surface temp reconstruction</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>seatemps <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/barron-sst.csv'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Age =</span> <span class="sc">-</span><span class="dv">1</span><span class="sc">*</span>Age)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>seatemps <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>Age, <span class="at">y=</span>SST)) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin=</span><span class="sc">-</span><span class="dv">15</span>, <span class="at">xmax=</span><span class="sc">-</span><span class="dv">11</span>, <span class="at">ymin=</span><span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax=</span><span class="cn">Inf</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill=</span><span class="st">"orange"</span>, <span class="at">alpha=</span><span class="fl">0.25</span>) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Thousands of years before present"</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Answer:</em></p>
+</section>
+<section id="question-8-conditional-distributions-of-relative-abundance" class="level3">
+<h3 class="anchored" data-anchor-id="question-8-conditional-distributions-of-relative-abundance">Question 8: Conditional distributions of relative abundance</h3>
+<p>Does the distribution of relative abundance of <em>Azpeitia nodulifer</em> differ when variation in sea temperatures was higher (before 11KyrBP)?</p>
+<p><strong>(i) Plot separate kernel density estimates to show the distribution of relative abundances both before and after 11KyrBP.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="do">## YOUR ANSWER HERE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) Does the distribution seem to change between epochs? If so, how?</strong></p>
+<p>Answer based on the figure in a few sentences.</p>
+</section>
+<section id="question-9-abundance-and-sea-surface-temperature" class="level3">
+<h3 class="anchored" data-anchor-id="question-9-abundance-and-sea-surface-temperature">Question 9: Abundance and sea surface temperature</h3>
+<p>Does the abundance of <em>A. nodulifer</em> change with sea surface temperature (SST)? The code below uses kernel smoothing to predict SST at the ages for which we have diatom measurements.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="do">## ksmooth returns its fit sorted by x, so sort the diatom data by Age first</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>diatoms3 <span class="ot">&lt;-</span> diatoms3 <span class="sc">|&gt;</span> <span class="fu">arrange</span>(Age)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="do">## Kernel smooth of sea surface temperature, evaluated at the diatom ages</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>sst_smooth <span class="ot">&lt;-</span> <span class="fu">ksmooth</span>(seatemps<span class="sc">$</span>Age, seatemps<span class="sc">$</span>SST,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">kernel =</span> <span class="st">"normal"</span>, <span class="at">bandwidth =</span> <span class="fl">0.5</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                      <span class="at">x.points =</span> diatoms3<span class="sc">$</span>Age)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="do">## Add the predicted sea surface temperature to the diatom data</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>diatoms3<span class="sc">$</span>sst_pred <span class="ot">&lt;-</span> sst_smooth<span class="sc">$</span>y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Make a scatterplot of each taxon’s relative abundance against the predicted sea surface temperature, faceting by taxon. With <code>facet_wrap</code>, use <code>scales="free"</code> to give every plot its own y-limits. <em>Hint:</em> you may need to <code>pivot_longer</code> on <code>diatoms3</code> first.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sst_v_diatoms_plot <span class="ot">&lt;-</span> diatoms3 <span class="sc">|&gt;</span>  <span class="do">## SOLUTION</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>sst_v_diatoms_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Which taxon appears to have the strongest relationship with sea surface temperature?</p>
+<hr>
+</section>
+</section>
+<section id="visualizing-community-composition-with-pca" class="level2">
+<h2 class="anchored" data-anchor-id="visualizing-community-composition-with-pca">Visualizing community composition with PCA</h2>
+<section id="question-10-pairwise-correlations-in-relative-abundances" class="level3">
+<h3 class="anchored" data-anchor-id="question-10-pairwise-correlations-in-relative-abundances">Question 10: Pairwise correlations in relative abundances</h3>
+<p><strong>(i) Compute the pairwise correlations between relative abundances and make a plot visualizing the correlation matrix.</strong></p>
+<p>Use <code>diatoms3</code> to select all diatoms and compute a correlation matrix between them. Use <code>corrplot</code> to plot the resulting correlation matrix, setting the argument <code>diag=FALSE</code>. You will probably need to install the <code>corrplot</code> package first and load it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create correlation matrix and plot it</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) How does <em>A. nodulifer</em> seem to vary with the other taxa, if at all?</strong></p>
+<p>Answer in a few sentences based on the correlation plot.</p>
+</section>
+<section id="question-11-computing-and-selecting-principal-components" class="level3">
+<h3 class="anchored" data-anchor-id="question-11-computing-and-selecting-principal-components">Question 11: Computing and selecting principal components</h3>
+<p>Here you’ll run PCA and check the variance ratios to select an appropriate number of principal components.</p>
+<p><strong>(i) Run <code>prcomp</code> and look at the variance ratios of the individual principal components.</strong></p>
+<p>Run PCA on the diatom data (keep only the eight taxon columns) using <code>prcomp</code> with <code>scale=TRUE</code>. Compute all 8 principal components. Then create a dataframe called <code>pc_vars</code> with the variance information (variables: <code>pc</code>, <code>var</code>, <code>var_explained</code>, <code>cum_var_explained</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>diatom_pca <span class="ot">&lt;-</span> diatoms3 <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">select</span>(A_curv<span class="sc">:</span>StephanSpp) <span class="sc">|&gt;</span>  <span class="co"># Remove non-species variables</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a> <span class="fu">prcomp</span>(<span class="at">scale=</span><span class="cn">TRUE</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>pc_vars <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">pc =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">var =</span> diatom_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">var_explained =</span> var<span class="sc">/</span><span class="fu">sum</span>(var),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">cum_var_explained =</span> <span class="fu">cumsum</span>(var_explained))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) Plot the variance explained by each PC.</strong></p>
+<p>Create two side-by-side plots using patchwork: (1) <code>var_explained</code> as a barplot using <code>geom_col</code>, and (2) <code>cum_var_explained</code> as a lineplot with y-limits set to [0, 1].</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>var_exp_plot <span class="ot">&lt;-</span> <span class="do">## plot</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>cum_var_exp_plot <span class="ot">&lt;-</span> <span class="do">## plot</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>var_exp_plot <span class="sc">+</span> cum_var_exp_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>How many PCs are needed to explain at least 75% of the total variation?</p>
+<p><strong>(iii) How many PCs should be used?</strong></p>
+<p>Propose an answer based on the variance explained plots and indicate how much total variation your proposed number of components capture jointly.</p>
+</section>
+<section id="question-12-interpreting-component-loadings" class="level3">
+<h3 class="anchored" data-anchor-id="question-12-interpreting-component-loadings">Question 12: Interpreting component loadings</h3>
+<p><strong>(i) Make barplots showing the component loadings for the first two principal components.</strong></p>
+<p>Create a data frame called <code>loadings</code> with the first two columns of the <code>rotation</code> variable returned by <code>prcomp</code>, plus a <code>Taxon</code> variable. Make two barplots using <code>geom_col</code> stacked on top of one another using patchwork.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get loadings</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>loadings <span class="ot">&lt;-</span> <span class="do">## SOLUTION</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>pc1_loadings <span class="ot">&lt;-</span>  <span class="co"># SOLUTION</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>pc2_loadings <span class="ot">&lt;-</span>  <span class="co"># SOLUTION</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>pc1_loadings <span class="sc">/</span> pc2_loadings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) Interpret the first principal component.</strong></p>
+<p>In a few sentences: which taxa are up-weighted and which are down-weighted? How would you describe the principal component in context? How would you interpret a larger value of the PC versus a smaller value in terms of diatom community composition?</p>
+<p><strong>(iii) Interpret the second principal component.</strong></p>
+<p>Answer the same questions for component 2.</p>
+<p>Recall that there was a shift in climate around 11,000 years ago, and <em>A. nodulifer</em> abundances seemed to differ before and after the shift. You can now use PCA to investigate whether not just individual abundances but <em>community composition</em> may have shifted around that time.</p>
+</section>
+<section id="question-13-visualizing-community-composition-shift" class="level3">
+<h3 class="anchored" data-anchor-id="question-13-visualizing-community-composition-shift">Question 13: Visualizing community composition shift</h3>
+<p><strong>(i) Construct a scatterplot of PC1 and PC2 scores by epoch.</strong></p>
+<p>Create a dataframe called <code>projected_data</code> containing just the first two principal component scores (columns named <code>PC1</code> and <code>PC2</code>) plus the Age variable. Construct a scatterplot of the principal components with observations colored according to whether they occurred in the Pleistocene or Holocene epoch. Use 11KyrBP as the cutoff between epochs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize results</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>projected_data <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>pc_scores_plot <span class="ot">&lt;-</span> <span class="co"># SOLUTION</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>pc_scores_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(ii) Comment on the plot: does there appear to be any change in community structure?</strong></p>
+<p>Answer in a few sentences.</p>
+</section>
+<section id="question-14-multi-panel-visualization" class="level3">
+<h3 class="anchored" data-anchor-id="question-14-multi-panel-visualization">Question 14: Multi-panel visualization</h3>
+<p>Create a figure with marginal density estimates added to the projected scatter from the previous question. Use the <code>ggMarginal</code> function from the <code>ggExtra</code> package (install it first if necessary). Call <code>ggMarginal</code> on <code>pc_scores_plot</code>, setting <code>groupFill=TRUE</code> in the arguments.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLUTION HERE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="communicating-results" class="level2">
+<h2 class="anchored" data-anchor-id="communicating-results">Communicating results</h2>
+<section id="question-15-summary" class="level3">
+<h3 class="anchored" data-anchor-id="question-15-summary">Question 15: Summary</h3>
+<p>Write a brief paragraph (3-5 sentences) that addresses the following questions by referring to your results above.</p>
+<ul>
+<li>How would you characterize the typical ecological community composition of diatom taxa before and after 11,000 years ago?</li>
+<li>Does the variation in ecological community composition over time seem to differ before and after 11,000 years ago?</li>
+</ul>
+</section>
+<section id="question-16-further-work" class="level3">
+<h3 class="anchored" data-anchor-id="question-16-further-work">Question 16: Further work</h3>
+<p>What more might you like to know, given what you’ve learned? Pose a question that your exploratory analysis raises for you.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -912,7 +1144,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026, PSTAT 126 — University of California, Santa Barbara</p>
+<p>© 2027, PSTAT 100 — University of California, Santa Barbara</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

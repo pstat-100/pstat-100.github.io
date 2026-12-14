@@ -1,0 +1,262 @@
+---
+title: "Lab 4: Data Visualization"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+Data visualizations are graphical representations of quantitative or qualitative data. Visualizations are essential for both exploration and presentation: they help identify patterns, guide model development, check assumptions, and communicate results effectively. Creating good visualizations is an iterative process—plot, evaluate, and revise—where exploratory graphics prioritize speed and insight, while presentation graphics focus on clarity and refinement.
+
+**Objectives**
+
+In this lab you'll become familiar with the basic functionality of ggplot — the basic kinds of graphics it generates and how to construct these graphics from a dataframe — and get a taste of the process of constructing good graphics.
+
+**Technical tutorial**. You'll get an introduction to each of these steps:
+
+- Creating a chart object from a dataframe
+- Encodings: mapping columns to graphical elements
+- Marks: geometric objects displayed on a plot (*e.g.*, points, lines, polygons)
+- Aesthetics: display attributes of geometric objects (*e.g.*, color, shape, transparency)
+- Customization: adjusting axes, labels, scales.
+
+**Visualization process**. In addition, our goal is to model for you the process of constructing a good visualization through iterative revisions.
+
+- Identifying and fixing display problems
+- Discerning informative from non-informative graphical elements
+- Designing efficient displays
+
+---
+
+## Background: elements of graphics
+
+To understand why ggplot works the way it does, it is helpful to have a framework for characterizing the elements of a graphic. Broadly speaking, graphics consist of sets of **axes**, **geometric objects** plotted on those axes, **aesthetic attributes** of geometric objects, and **text** used to label axes, objects, or aesthetics.
+
+#### Axes
+
+Axes provide a reference system for a graphic, defining the space and scale—such as Cartesian, polar, or geographic coordinates—within which the graphic is constructed.
+
+#### Geometric objects
+
+Geometric objects are shapes like points, lines, and bars placed on axes, and visualizations are often defined by the type of object used, such as points for scatterplots or bars for bar plots.
+
+#### Aesthetic attributes
+
+In graphics, 'aesthetic attributes' are features of geometric objects—such as color, opacity, shape, and size—that help convey information.
+
+#### Text
+
+Text in graphics labels axes, objects, and legends, providing essential information for interpreting a plot, and is especially important in presentation graphics.
+
+---
+
+## Data import: GDP and life expectancy
+
+We'll be illustrating ggplot functionality and visualization process using a dataset comprising observations of life expectancies at birth for men, women, and the general population, along with GDP per capita and total population for 158 countries at approximately five-year intervals from 2000 to 2019.
+
+- **Observational units:** countries
+- **Variables:** country, year, life expectancy at birth (men, women, overall), GDP per capita, total population, region (continent), and subregion
+
+The data come from merging several smaller datasets, mostly collected from [World Bank Open Data](https://data.worldbank.org/). The cell below imports and merges component datasets.
+
+```{r, eval=FALSE}
+library(dplyr)
+library(tidyr)
+library(readr)
+
+# Import and format country regional information
+countryinfo <- read_csv('Lab4/country-info.csv') |>
+  select(3, 6, 7) |>
+  rename('Country Code' = 'alpha-3')
+```
+
+```{r, eval=FALSE}
+# Import and format GDP per capita
+gdp <- read_csv('Lab4/gdp-per-capita.csv', locale = locale(encoding = 'latin1')) |>
+  select(-'Indicator Name', -'Indicator Code') |>
+  pivot_longer(cols = -c('Country Name', 'Country Code'),
+               names_to = 'Year',
+               values_to = 'GDP_per_capita') |>
+  mutate(Year = as.integer(Year))
+
+# Import and format life expectancies
+life <- read_csv('Lab4/life-expectancy.csv') |>
+  rename(Life_Expectancy = All,
+         Male_Life_Expectancy = Male,
+         Female_Life_Expectancy = Female)
+```
+
+```{r, eval=FALSE}
+# Import population data
+pop <- read_csv('Lab4/population.csv', locale = locale(encoding = 'latin1')) |>
+  pivot_longer(cols = -c('Country Name', 'Country Code'),
+               names_to = 'Year',
+               values_to = 'Population') |>
+  mutate(Year = as.integer(Year)) |>
+  select(-c('Country Name'))
+```
+
+```{r, eval=FALSE}
+# Merge data
+merge1 <- left_join(life, gdp, by = c('Country Name', 'Year'))
+merge2 <- left_join(merge1, countryinfo, by = 'Country Code')
+merge3 <- left_join(merge2, pop, by = c('Country Code', 'Year'))
+
+data <- merge3 |>
+  drop_na() |>
+  select(-'Country Code')
+
+head(data)
+```
+
+---
+
+## Life expectancy and GDP per capita
+
+Here you'll see how marks and encodings work in a basic sense, along with some examples of how to adjust encodings.
+
+### Basic scatterplots
+
+The following code constructs a scatterplot of life expectancy at birth against GDP per capita; each point corresponds to one country in one year. `ggplot(data, aes(...))` constructs a ggplot object from the dataframe and specifies the aesthetic mappings. The result is passed to `geom_point()`, which adds points to the plot. Additional layers—such as scales and themes—are added to refine the visualization.
+
+```{r, eval=FALSE}
+library(ggplot2)
+
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "GDP per capita", y = "Life Expectancy")
+```
+
+### Adjusting axis scales, labels, and limits
+
+In ggplot2, axis adjustments are made using `scale_x_*()` and `scale_y_*()` functions, which allow you to modify scale types, labels, limits, and tick formatting.
+
+```{r, eval=FALSE}
+# Custom axis label
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "GDP per capita", y = "Life Expectancy at Birth")
+```
+
+```{r, eval=FALSE}
+# Don't start y axis at zero
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "GDP per capita", y = "Life Expectancy at Birth") +
+  scale_y_continuous(expand = c(0, 0), limits = c(min(data$Life_Expectancy), NA))
+```
+
+```{r, eval=FALSE}
+# Log scale for x axis
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "GDP per capita", y = "Life Expectancy at Birth") +
+  scale_x_log10() +
+  scale_y_continuous(expand = c(0, 0), limits = c(min(data$Life_Expectancy), NA))
+```
+
+---
+
+## Using aesthetic attributes to display other variables
+
+You can adjust the transparency of points globally by setting the `alpha` argument inside `geom_point()`. This reduces overplotting and reveals underlying patterns.
+
+```{r, eval=FALSE}
+library(scales)
+
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05)))
+```
+
+You can also map a variable to an aesthetic using `aes()` so that the visual attribute represents data dynamically.
+
+```{r, eval=FALSE}
+# Use opacity as an encoding channel
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, alpha = Year)) +
+  geom_point() +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05))) +
+  theme_minimal()
+```
+
+Notice that the legend includes a value for 2005 even though there's no data for that year — because `Year` is treated as a continuous integer. To use a discrete scale, convert `Year` to a factor with `as.factor()`.
+
+### Question 1: Color encoding
+
+Map `Year` to color and treat it as a nominal variable. Try the following color scale options and compare them.
+
+```{r, eval=FALSE}
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = factor(Year), shape = factor(Year))) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05))) +
+  scale_color_discrete(name = "Year") +
+  theme_minimal()
+
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = factor(Year), shape = factor(Year))) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05))) +
+  scale_color_viridis_d(name = "Year") +
+  theme_minimal()
+
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = factor(Year), shape = factor(Year))) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05))) +
+  scale_color_brewer(name = "Year", palette = "Set1") +
+  theme_minimal()
+```
+
+Color by year doesn't add much — there's no clear pattern. Let's try mapping region to color instead.
+
+```{r, eval=FALSE}
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = region, shape = region)) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.05))) +
+  scale_color_viridis_d(name = "Region") +
+  theme_minimal()
+```
+
+---
+
+## Faceting
+
+The previous graphic doesn't display year information, so each country appears multiple times in the same plot. Faceting creates multiple subplots—one per subset of data—and addresses this.
+
+```{r, eval=FALSE}
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = region, size = Population)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.07))) +
+  scale_size_continuous(trans = "sqrt", guide = guide_legend(title = "Population")) +
+  guides(color = guide_legend(title = "Region")) +
+  theme_minimal() +
+  facet_wrap(~ Year, ncol = 1)
+```
+
+### Question 2: Panel resizing
+
+Adjust the facet panel size and spacing using `theme()`. Save the final plot with `ggsave()`.
+
+```{r, eval=FALSE}
+p <- ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy, color = region, size = Population)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth", expand = expansion(mult = c(0, 0.07))) +
+  scale_size_continuous(trans = "sqrt", guide = guide_legend(title = "Population")) +
+  guides(color = guide_legend(title = "Region")) +
+  theme_minimal() +
+  facet_wrap(~ Year) +
+  theme(
+    panel.spacing = unit(1, "lines"),
+    aspect.ratio = 0.8
+  )
+p
+
+ggsave("faceted_plot.png", plot = p, width = 12, height = 8)
+```

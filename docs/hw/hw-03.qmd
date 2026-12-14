@@ -1,0 +1,344 @@
+---
+title: "Homework 3"
+subtitle: "PSTAT 100 — Fall 2026"
+---
+
+::: callout-note
+Download the `.qmd` template below, complete your work, and submit a rendered PDF to Gradescope. **Data:** download the data folder [here](https://drive.google.com/drive/folders/1L-MP9NHnn6-ovbLxT-rL1C4bct1mYe4j?usp=drive_link) and place the contents in a `data/` subdirectory next to your `.qmd` file.
+:::
+
+<a href="../downloads/hw-03.txt" class="btn btn-primary" download="hw-03.qmd">Download hw-03.qmd</a>
+
+---
+
+**IMPORTANT:** We've set `eval=FALSE` in each of the R code chunks below so that we can render the homework without filling in valid R solutions. As you fill in answers and progress through the assignment, make sure to set `eval=TRUE` (or delete `eval = FALSE`) in the code chunks you complete.
+
+---
+
+## Background: diatoms and paleoclimatology
+
+Diatoms are one type of phytoplankton — they are photosynthetic algae that function as primary producers in aquatic ecosystems. Because they are made of glass, diatoms preserve extraordinarily well over time. When they die, their bodies sink and form part of the sediment.
+
+A branch of paleoclimatology is dedicated to studying changes in biological productivity on geologic time scales, and much research in this area has involved studying the relative abundances of diatoms. In this assignment, you'll analyze the relative abundances of diatom taxa over a time span of 15,000 years using data from sediment cores taken in the Gulf of California.
+
+Data source: Barron, J.A., *et al.* 2005. High Resolution Guaymas Basin Geochemical, Diatom, and Silicoflagellate Data. IGBP PAGES/World Data Center for Paleoclimatology Data Contribution Series # 2005-022. NOAA/NGDC Paleoclimatology Program, Boulder CO, USA.
+
+---
+
+## Diatom data
+
+The variables in the dataset are:
+
+| Variable    | Description                                     | Units                              |
+|-------------|------------------------------------------------|------------------------------------|
+| Depth       | Depth interval location of sampled material    | Centimeters (cm)                   |
+| Age         | Radiocarbon age                                 | Thousands of years before present (KyrBP) |
+| A_curv      | Abundance of *Actinocyclus curvatulus*          | Count (n)                          |
+| A_octon     | Abundance of *Actinocyclus octonarius*          | Count (n)                          |
+| ActinSpp    | Abundance of *Actinoptychus* species            | Count (n)                          |
+| A_nodul     | Abundance of *Azpeitia nodulifer*               | Count (n)                          |
+| CoscinSpp   | Abundance of *Coscinodiscus* species            | Count (n)                          |
+| CyclotSpp   | Abundance of *Cyclotella* species               | Count (n)                          |
+| Rop_tess    | Abundance of *Roperia tesselata*                | Count (n)                          |
+| StephanSpp  | Abundance of *Stephanopyxis* species            | Count (n)                          |
+| Num.counted | Number of phytoplankton counted in sample       | Count (n)                          |
+
+```{r import, eval=FALSE}
+# import diatom data
+diatoms_raw = read_csv('data/barron-diatoms.csv')
+diatoms_raw
+
+# check missingness by taxon
+diatoms_raw |> summarize(across(A_curv:StephanSpp, \(x) mean(is.na(x))))
+```
+
+The data are already in tidy format, because each row is an observation (a set of measurements on one sample of sediment) and each column is a variable (one of age, depth, or counts). However, there are two issues to address: NAs are present, and the number of individuals counted varies a lot from sample to sample.
+
+---
+
+## Data preprocessing
+
+### Question 1: Filling NAs
+
+The NAs are an artifact of the data recording — if *no* diatoms in a particular taxon are observed, the entry is recorded as NA. In these cases the value isn't missing, but rather zero. Use `replace_na` to replace all NAs by zeros, and store the result as `diatoms1`. Store rows 94 and 95 of the resulting dataframe as `diatoms_mod1_examplerows` and display these rows.
+
+```{r fill-nas, eval=FALSE}
+diatoms1 <- # SOLUTION HERE
+
+diatoms_mod1_examplerows <- diatoms1 |> slice(94:95)
+print(diatoms_mod1_examplerows)
+```
+
+### Question 2: Counts to proportions
+
+Since the total number of phytoplankton counted in each sample varies, the raw counts are not directly comparable. Convert the counts to proportions by dividing the diatom counts by the total number of phytoplankton recorded in the `Num.counted` column. You can do this succinctly using the `across` function.
+
+In addition, multiply the Age variable by -1. This will be useful since in the raw dataset, larger values correspond to older samples.
+
+Save the data frame with the proportions and negative ages to a new variable called `diatoms2`. Print the first few rows.
+
+```{r counts-to-proportions, eval=FALSE}
+diatoms2 <- # SOLUTION
+
+print(diatoms2)
+```
+
+### Question 3: Time span
+
+What is the geological time span covered by the data? Compute the age of the oldest and newest samples. Express the ages in years.
+
+```{r time-span, eval=FALSE}
+oldest_age <- # SOLUTION
+newest_age <- # SOLUTION
+print(c(oldest_age, newest_age))
+```
+
+### Question 4: Time resolution
+
+**(i) How are the observations spaced in time?**
+
+1. Use `diatoms2` and the `arrange` function to sort the `Age` column in ascending order. Then create a new column called `Gap` which is the gap in ages between consecutive samples using the `diff` function. Set the first value of `Gap` to NA and the rest to the result of `diff` called on the `Age` column. Save the updated data to `diatoms3`.
+2. Make a simple count histogram with bins of width 0.02 (20 years). Store this as `gap_histogram` and display the figure. Label the x axis 'Time step between consecutive samples'. Put the y axis on a square root scale using `after_stat(sqrt(count))`.
+
+```{r time-resolution, eval=FALSE}
+# store differences
+diatoms3 <-  # SOLUTION
+
+gap_histogram <- ## Plot Histogram
+gap_histogram
+```
+
+**(ii) What is the most common time gap, specified in years?**
+
+Write your answer based on the count histogram.
+
+---
+
+## Univariate explorations
+
+### Question 5: Summary statistics
+
+Use `summarize(across(A_curv:StephanSpp, ...))` to summarize the mean and standard deviation of the relative diatom abundances in `diatoms3`. The output should have column names of the form `(diatom_name)_(aggregation_type)`, e.g. `A_curv_mean` or `ActinSpp_sd`. Save the result in `diatom_summary`.
+
+```{r summary-stats, eval=FALSE}
+diatom_summary <- # SOLUTION
+
+# print the dataframe
+diatom_summary
+```
+
+### Question 6: Most and least abundant taxa
+
+It will be easier to determine which taxa are most/least abundant by reorganizing the dataframe.
+
+```{r most-least-abundant, eval=FALSE}
+diatom_summary2 <- diatom_summary |>
+    pivot_longer(
+        cols = everything(),
+        names_pattern = "(.+)_(mean|sd)$",
+        names_to = c("taxon", "statistic"),
+        values_to = "value"
+    ) |> pivot_wider(names_from=statistic, values_from=value)
+
+print(diatom_summary2)
+```
+
+Based on the data frame above, answer the following questions.
+
+1. Which taxon is most abundant on average over time?
+2. Which taxon is least abundant on average over time?
+3. Which taxon varies most in relative abundance over time?
+
+### Question 7: Distribution of diatom abundances over time
+
+**(i)** Use the `diatoms3` dataframe to make a line plot of Age vs relative abundance faceted by taxon. Set `scales="free"` in the call to `facet_wrap` to give each facet its own y-scale. You may need to `pivot_longer` on `diatoms3` to make plotting easier.
+
+```{r abundance-over-time, eval=FALSE}
+diatom_abundances_plot <- ## SOLUTION
+
+diatom_abundances_plot
+```
+
+**(ii) Answer the following questions in a few sentences.**
+
+- Which values are common?
+- Which values are rare?
+- How spread out are the values?
+- Are values spread evenly or irregularly?
+
+There was a transition between geological epochs during the time span covered by the diatom data. The oldest data points in the diatom data correspond to the end of the Pleistocene epoch (ice age), at which time there was a pronounced warming (Late Glacial Interstadial, 14.7 - 12.9 KyrBP) followed by a return to glacial conditions (Younger Dryas, 12.9 - 11.7 KyrBP).
+
+```{r sst-setup, eval=FALSE}
+# import sea surface temp reconstruction
+seatemps <- read_csv('data/barron-sst.csv') |>
+  mutate(Age = -1*Age)
+
+seatemps |> ggplot(aes(x=Age, y=SST)) +
+  geom_line() +
+  annotate("rect", xmin=-15, xmax=-11, ymin=-Inf, ymax=Inf,
+           fill="orange", alpha=0.25) +
+  xlab("Thousands of years before present") +
+  theme_bw(base_size=16)
+```
+
+### Question 8: Conditional distributions of relative abundance
+
+Does the distribution of relative abundance of *Azpeitia nodulifer* differ when variation in sea temperatures was higher (before 11KyrBP)?
+
+**(i) Plot separate kernel density estimates to show the distribution of relative abundances both before and after 11KyrBP.**
+
+```{r conditional-distributions, eval=FALSE}
+## YOUR ANSWER HERE
+```
+
+**(ii) Does the distribution seem to change between epochs? If so, how?**
+
+Answer based on the figure in a few sentences.
+
+### Question 9: Abundance and sea surface temperature
+
+Does the abundance of *A. nodulifer* change with sea surface temperature (SST)? The code below uses kernel smoothing to predict SST at the ages for which we have diatom measurements.
+
+```{r sst-smooth, eval=FALSE}
+## ksmooth returns its fit sorted by x, so sort the diatom data by Age first
+diatoms3 <- diatoms3 |> arrange(Age)
+
+## Kernel smooth of sea surface temperature, evaluated at the diatom ages
+sst_smooth <- ksmooth(seatemps$Age, seatemps$SST,
+                      kernel = "normal", bandwidth = 0.5,
+                      x.points = diatoms3$Age)
+
+## Add the predicted sea surface temperature to the diatom data
+diatoms3$sst_pred <- sst_smooth$y
+```
+
+Make a scatterplot of each taxon's relative abundance against the predicted sea surface temperature, faceting by taxon. With `facet_wrap`, use `scales="free"` to give every plot its own y-limits. *Hint:* you may need to `pivot_longer` on `diatoms3` first.
+
+```{r sst-vs-diatoms, eval=FALSE}
+sst_v_diatoms_plot <- diatoms3 |>  ## SOLUTION
+
+sst_v_diatoms_plot
+```
+
+Which taxon appears to have the strongest relationship with sea surface temperature?
+
+---
+
+## Visualizing community composition with PCA
+
+### Question 10: Pairwise correlations in relative abundances
+
+**(i) Compute the pairwise correlations between relative abundances and make a plot visualizing the correlation matrix.**
+
+Use `diatoms3` to select all diatoms and compute a correlation matrix between them. Use `corrplot` to plot the resulting correlation matrix, setting the argument `diag=FALSE`. You will probably need to install the `corrplot` package first and load it.
+
+```{r correlation-matrix, eval=FALSE}
+# Create correlation matrix and plot it
+```
+
+**(ii) How does *A. nodulifer* seem to vary with the other taxa, if at all?**
+
+Answer in a few sentences based on the correlation plot.
+
+### Question 11: Computing and selecting principal components
+
+Here you'll run PCA and check the variance ratios to select an appropriate number of principal components.
+
+**(i) Run `prcomp` and look at the variance ratios of the individual principal components.**
+
+Run PCA on the diatom data (keep only the eight taxon columns) using `prcomp` with `scale=TRUE`. Compute all 8 principal components. Then create a dataframe called `pc_vars` with the variance information (variables: `pc`, `var`, `var_explained`, `cum_var_explained`).
+
+```{r pca, eval=FALSE}
+diatom_pca <- diatoms3 |>
+ select(A_curv:StephanSpp) |>  # Remove non-species variables
+ prcomp(scale=TRUE)
+
+pc_vars <- tibble(pc = 1:8,
+  var = diatom_pca$sdev^2) |>
+  mutate(var_explained = var/sum(var),
+         cum_var_explained = cumsum(var_explained))
+```
+
+**(ii) Plot the variance explained by each PC.**
+
+Create two side-by-side plots using patchwork: (1) `var_explained` as a barplot using `geom_col`, and (2) `cum_var_explained` as a lineplot with y-limits set to [0, 1].
+
+```{r variance-plots, eval=FALSE}
+var_exp_plot <- ## plot
+cum_var_exp_plot <- ## plot
+
+var_exp_plot + cum_var_exp_plot
+```
+
+How many PCs are needed to explain at least 75% of the total variation?
+
+**(iii) How many PCs should be used?**
+
+Propose an answer based on the variance explained plots and indicate how much total variation your proposed number of components capture jointly.
+
+### Question 12: Interpreting component loadings
+
+**(i) Make barplots showing the component loadings for the first two principal components.**
+
+Create a data frame called `loadings` with the first two columns of the `rotation` variable returned by `prcomp`, plus a `Taxon` variable. Make two barplots using `geom_col` stacked on top of one another using patchwork.
+
+```{r loadings, eval=FALSE}
+# Get loadings
+loadings <- ## SOLUTION
+
+pc1_loadings <-  # SOLUTION
+pc2_loadings <-  # SOLUTION
+pc1_loadings / pc2_loadings
+```
+
+**(ii) Interpret the first principal component.**
+
+In a few sentences: which taxa are up-weighted and which are down-weighted? How would you describe the principal component in context? How would you interpret a larger value of the PC versus a smaller value in terms of diatom community composition?
+
+**(iii) Interpret the second principal component.**
+
+Answer the same questions for component 2.
+
+Recall that there was a shift in climate around 11,000 years ago, and *A. nodulifer* abundances seemed to differ before and after the shift. You can now use PCA to investigate whether not just individual abundances but *community composition* may have shifted around that time.
+
+### Question 13: Visualizing community composition shift
+
+**(i) Construct a scatterplot of PC1 and PC2 scores by epoch.**
+
+Create a dataframe called `projected_data` containing just the first two principal component scores (columns named `PC1` and `PC2`) plus the Age variable. Construct a scatterplot of the principal components with observations colored according to whether they occurred in the Pleistocene or Holocene epoch. Use 11KyrBP as the cutoff between epochs.
+
+```{r pc-scores-plot, eval=FALSE}
+# Visualize results
+projected_data <- # SOLUTION
+
+pc_scores_plot <- # SOLUTION
+
+pc_scores_plot
+```
+
+**(ii) Comment on the plot: does there appear to be any change in community structure?**
+
+Answer in a few sentences.
+
+### Question 14: Multi-panel visualization
+
+Create a figure with marginal density estimates added to the projected scatter from the previous question. Use the `ggMarginal` function from the `ggExtra` package (install it first if necessary). Call `ggMarginal` on `pc_scores_plot`, setting `groupFill=TRUE` in the arguments.
+
+```{r marginal-plot, eval=FALSE}
+# SOLUTION HERE
+```
+
+---
+
+## Communicating results
+
+### Question 15: Summary
+
+Write a brief paragraph (3-5 sentences) that addresses the following questions by referring to your results above.
+
+- How would you characterize the typical ecological community composition of diatom taxa before and after 11,000 years ago?
+- Does the variation in ecological community composition over time seem to differ before and after 11,000 years ago?
+
+### Question 16: Further work
+
+What more might you like to know, given what you've learned? Pose a question that your exploratory analysis raises for you.

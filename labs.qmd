@@ -1,6 +1,6 @@
 ---
 title: "Labs"
-subtitle: "PSTAT 126 — Fall 2026"
+subtitle: "PSTAT 100 — Winter 2027"
 toc: false
 ---
 
@@ -18,49 +18,62 @@ toc: false
 
     <tr>
       <td><a href="labs/lab-01.html"><span class="badge-lab">Lab 1</span></a></td>
-      <td class="date-cell">Mon, Oct 5</td>
-      <td>Getting started with R Markdown</td>
+      <td class="date-cell">Wed, Jan 7</td>
+      <td>Dataframe Overview with R</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-02.html"><span class="badge-lab">Lab 2</span></a></td>
-      <td class="date-cell">Mon, Oct 12</td>
-      <td>Simple Linear Regression in R</td>
+      <td class="date-cell">Wed, Jan 14</td>
+      <td>Tidy Data and Data Transformations</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-03.html"><span class="badge-lab">Lab 3</span></a></td>
-      <td class="date-cell">Mon, Oct 19</td>
-      <td>Inference in Simple Linear Regression</td>
+      <td class="date-cell">Wed, Jan 21</td>
+      <td>Sampling Designs and Statistical Bias</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-04.html"><span class="badge-lab">Lab 4</span></a></td>
-      <td class="date-cell">Mon, Oct 26</td>
-      <td>Prediction, ANOVA, and Model Diagnostics</td>
+      <td class="date-cell">Wed, Jan 28</td>
+      <td>Data Visualization</td>
+    </tr>
+
+    <tr>
+      <td><em>Midterm Office Hours</em></td>
+      <td class="date-cell">Wed, Feb 3</td>
+      <td>No lab — office hours in section</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-05.html"><span class="badge-lab">Lab 5</span></a></td>
-      <td class="date-cell">Mon, Nov 9</td>
-      <td>Simple and Multiple Linear Regression with Categorical Predictors</td>
+      <td class="date-cell">Wed, Feb 10</td>
+      <td>Kernel Methods</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-06.html"><span class="badge-lab">Lab 6</span></a></td>
-      <td class="date-cell">Mon, Nov 16</td>
-      <td>Matrices and Multiple Linear Regression</td>
+      <td class="date-cell">Wed, Feb 17</td>
+      <td>Cross-Validation and PCA</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-07.html"><span class="badge-lab">Lab 7</span></a></td>
-      <td class="date-cell">Mon, Nov 23</td>
-      <td>Multiple Linear Regression Case Study</td>
+      <td class="date-cell">Wed, Feb 24</td>
+      <td>Bootstrapping</td>
     </tr>
+
     <tr>
       <td><a href="labs/lab-08.html"><span class="badge-lab">Lab 8</span></a></td>
-      <td class="date-cell">Mon, Nov 30</td>
-      <td>Variable Selection</td>
+      <td class="date-cell">Wed, Mar 3</td>
+      <td>Causality</td>
+    </tr>
+
+    <tr>
+      <td><em>Final Office Hours</em></td>
+      <td class="date-cell">Wed, Mar 10</td>
+      <td>No lab — office hours in section</td>
     </tr>
 
   </tbody>

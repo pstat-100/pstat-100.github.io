@@ -1,0 +1,26 @@
+---
+title: "Homework 1"
+subtitle: "PSTAT 100 — Fall 2026"
+author: "Your Name Here"
+date: today
+format: pdf
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+knitr::opts_chunk$set(fig.width = 7, fig.height = 5, warning = FALSE, message = FALSE)
+options(digits = 4)
+```
+
+**Instructions:** Complete all questions below and submit your rendered PDF to Gradescope. When uploading, assign pages to each question. Set `eval = TRUE` (or remove `eval = FALSE`) in each code chunk as you complete it.
+
+**Data:** Download the data folder [here](https://drive.google.com/drive/folders/1P9CYG-xvIGP6u84beaUXmMAi4FXpzKNq?usp=drive_link) and place the contents in a `data/` subdirectory next to this `.qmd` file.
+
+---
+
+## Background
+
+The [Behavioral Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS) is a long-term effort administered by the CDC to collect data on behaviors affecting physical and mental health, past and present health conditions, and access to healthcare among U.S. residents. The BRFSS comprises telephone surveys of U.S. residents conducted annually since 1984; in the last decade, more than half a million interviews are conducted each year.
+
+In this assignment you'll import and subsample the BRFSS 2019 data and perform a simple descriptive analysis exploring associations between adverse childhood experiences, health perceptions, tobacco use, and depressive disorders.
+

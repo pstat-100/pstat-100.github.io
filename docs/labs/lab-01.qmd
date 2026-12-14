@@ -1,0 +1,10 @@
+---
+title: "Lab 1: Dataframe Overview with R"
+subtitle: "PSTAT 100 — Winter 2027"
+---
+
+::: callout-note
+Download the PDF below and work through the exercises in RStudio.
+:::
+
+<a href="Lab1/PSTAT100_Lab1.pdf" class="btn btn-primary" target="_blank">Download Lab 1 PDF</a>

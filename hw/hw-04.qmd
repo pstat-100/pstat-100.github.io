@@ -1,266 +1,324 @@
 ---
-title: "Homework Assignment 4"
-author: "Your Name"
-date: today
-format: html
+title: "Homework 4"
+subtitle: "PSTAT 100 — Fall 2026"
 ---
 
-```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
-library(knitr)
-knitr::opts_chunk$set(fig.width = 7, fig.height = 5, warning = FALSE, message = FALSE)
-options(digits = 4)
-```
+::: callout-note
+Download the `.qmd` template below, complete your work, and submit a rendered PDF to Gradescope. **Data:** download the data folder [here](https://drive.google.com/drive/folders/1m2K7Mi4-zI-Xs6kBZo6tcueEuSeEnQHH?usp=drive_link) and place the contents in a `data/` subdirectory next to your `.qmd` file.
+:::
 
-<a href="../downloads/hw-04.Rmd" class="btn btn-primary" download="hw-04.Rmd">Download hw-04.Rmd</a>
-
-**Instructions:** Download the `.Rmd` template using the button above. Complete all answers in the `.Rmd` file and knit it to a PDF to submit on Gradescope by 11/27/2026 at 11:59 PM. When uploading to Gradescope, you must assign pages to each question. **Not assigning pages to the rubric items will deduct 5 points from your overall score.** For problems that involve a lot of math (e.g., derivations or proofs), you may handwrite your solution, take a photo, and insert the image instead. To insert an image, add a code chunk with the following line and replace `"filename.jpg"` with your image's filename, updating the file path if your image is not saved in the same folder as your `.Rmd`:
-
-```{r image-example, eval=FALSE, echo=TRUE}
-knitr::include_graphics("filename.jpg")
-```
-
-
-**Data note:** Question 2 uses `patient_satisfaction.txt`. Download the file [here](https://drive.google.com/file/d/18LcQUgxMERLbe8uJYG6uZIvoXf17maXR/view?usp=drive_link) and save it in the same folder as this `.Rmd` before knitting. Question 3 provides all required R output directly in the problem.
+<a href="../downloads/hw-04.txt" class="btn btn-primary" download="hw-04.qmd">Download hw-04.qmd</a>
 
 ---
 
-**1.** (3 pt each) Set up the design matrix $\mathbf{X}$ and $\boldsymbol{\beta}$ vector for each of the following regression models (assume $i = 1, 2, 3, 4$):
+This assignment uses the `broom` package, which is installed along with the tidyverse. If it is missing, run `install.packages("broom")` in the console before rendering.
 
-**(a)**
-$$Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i1} X_{i2} + \epsilon_i$$
-
-*Answer:*
-
-**(b)**
-$$\log Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \epsilon_i$$
-
-*Answer:*
-
-**(c)**
-$$Y_i = \beta_1 X_{i1} + \beta_2 X_{i2} + \beta_3 X_{i1}^2 + \epsilon_i$$
-
-*Answer:*
-
-**(d)**
-$$\sqrt{Y_i} = \beta_0 + \beta_1 X_{i1} + \beta_2 \log_{10} X_{i2} + \epsilon_i$$
-
-*Answer:*
+**IMPORTANT:** We've set `eval=FALSE` in each of the R code chunks below so that we can render the homework without filling in valid R solutions. As you fill in answers and progress through the assignment, make sure to set `eval=TRUE` (or delete `eval = FALSE`) in the code chunks you complete.
 
 ---
 
-**2.** (3 pt each) A hospital administrator wished to study the relation between patient satisfaction and patient's age (in years), severity of illness (an index), and anxiety level (an index). The administrator randomly selected 46 patients and collected the data (`patient_satisfaction.txt`). Larger values of patient satisfaction, illness, and anxiety are, respectively, associated with more satisfaction, increased severity of illness, and more anxiety.
+## Background: California Department of Developmental Services
 
-```{r load-patient}
-patient <- read.table("data/patient_satisfaction.txt", header = TRUE)
-```
+From Taylor, S. A., & Mickel, A. E. (2014). Simpson's Paradox: A Data Set and Discrimination Case Study Exercise. *Journal of Statistics Education*, 22(1):
 
-**(a)** Prepare a pairs plot for all variables. Do these plots reveal any noteworthy features?
+> Most states in the USA provide services and support to individuals with developmental disabilities (e.g., intellectual disability, cerebral palsy, autism, etc.) and their families. The agency through which the State of California serves the developmentally-disabled population is the California Department of Developmental Services (DDS) ... One of the responsibilities of DDS is to allocate funds that support over 250,000 developmentally-disabled residents. A number of years ago, an allegation of discrimination was made and supported by a univariate analysis that examined average annual expenditures on consumers by ethnicity. The analysis revealed that the average annual expenditures on Hispanic consumers was approximately one-third of the average expenditures on White non-Hispanic consumers.
 
-```{r}
-# Your code here
-```
+In this assignment, you'll analyze the deidentified DDS data to answer the question: *is there evidence of ethnic or gender discrimination in allocation of DDS funds?* This will involve practicing:
 
-*Answer:*
-
-**(b)** Fit a regression model with all three predictor variables to the data and state the estimated regression function. Interpret each estimated parameter.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(c)** Construct diagnostic plots and comment on your findings.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(d)** Report $R^2$ and comment.
-
-*Answer:*
-
-**(e)** Assuming the fitted model is appropriate, state estimates of all $\beta$ parameters with 95% confidence intervals.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(f)** Obtain an estimate of the mean satisfaction with 90% confidence interval when age = 35, severity of illness = 45, and anxiety level = 2.2.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(g)** Obtain a 90% prediction interval for a new patient's satisfaction when age = 35, severity of illness = 45, and anxiety level = 2.2.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(h)** The hospital administrator wishes to determine the best subset of predictor variables for predicting patient satisfaction. Indicate which subset of predictor variables you would recommend as best for predicting patient satisfaction according to the stepwise procedure using AIC.
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
-**(i)** Does the stepwise procedure in (h) identify the same best subset by exhaustive search? Does this always happen?
-
-```{r}
-# Your code here
-```
-
-*Answer:*
-
+- exploratory data visualization
+- bootstrap confidence intervals and inverse probability weighting
+- regression analysis, with uncertainty from the paired bootstrap
 
 ---
 
-**3.** (3 pt each) A simple analysis using R of the commercial properties data is shown below. The dataset contains information on rental rates and building characteristics for 81 commercial properties, with variables: `rental` (rental rate per sq ft per year), `age` (age in years), `expenses` (operating expenses and taxes), `vacancy` (vacancy rate), and `footage` (total square footage). The pairs plot is shown in Figure 1 and the diagnostic plots for `fit1` are shown in Figure 2.
+## DDS data
 
+```{r import, eval=FALSE}
+dds <- read_csv('data/california-dds.csv')
+print(dds)
 ```
-> a <- read.table("property.txt")
-> pairs(a, labels = c("rental", "age", "expenses", "vacancy", "footage"))
 
-> rental   <- a[, 1]
-> age      <- a[, 2]
-> expenses <- a[, 3]
-> vacancy  <- a[, 4]
-> footage  <- a[, 5]
+Take a moment to open and read the data documentation (`data > california-dds-documentation.md`).
 
-> fit <- lm(rental ~ age + expenses + vacancy + footage)
-> summary(fit)
-Call:
-lm(formula = rental ~ age + expenses + vacancy + footage)
-
-Residuals:
-    Min      1Q  Median      3Q     Max
--3.1872 -0.5911 -0.0910  0.5579  2.9441
-
-Coefficients:
-              Estimate Std. Error t value Pr(>|t|)
-(Intercept) 1.220e+01  5.780e-01  21.110  < 2e-16 ***
-age        -1.420e-01  2.134e-02  -6.655 3.89e-09 ***
-expenses    2.820e-01  6.317e-02   4.464 2.75e-05 ***
-vacancy     6.193e-01  1.087e+00   0.570    0.570
-footage     7.924e-06  1.385e-06   5.722 1.98e-07 ***
 ---
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.137 on 76 degrees of freedom
-Multiple R-squared:  0.5847,    Adjusted R-squared:  0.5629
-F-statistic: 26.76 on 4 and 76 DF,  p-value: 7.272e-14
+## Question 1: Data description
 
-> (fit1 <- step(lm(rental ~ 1), scope = formula(fit), direction = "forward"))
-Start:  AIC=88.81
-rental ~ 1
+Write a short paragraph answering the following questions based on the data documentation.
 
-          Df Sum of Sq    RSS    AIC
-+ footage  1    67.775 168.78 63.467
-+ expenses 1    40.503 196.05 75.599
-+ age      1    14.819 221.74 85.571
-<none>                 236.56 88.811
-+ vacancy  1     1.047 235.51 90.452
+- (i) Why were the data collected? What is the purpose of this dataset?
+- (ii) What are the observational units?
+- (iii) What is the population of interest?
+- (iv) How was the sample obtained (*e.g.* random sampling, administrative data, convenience sampling, etc.)?
+- (v) Can inferences about the population be drawn from the sample?
 
-Step:  AIC=63.47
-rental ~ footage
+In addition, make a table summarizing the variables measured. Use the format below.
 
-          Df Sum of Sq    RSS    AIC
-+ age      1    42.275 126.51 42.114
-+ expenses 1     9.291 159.49 60.881
-<none>                 168.78 63.467
-+ vacancy  1     0.130 168.65 65.405
+| Name | Variable description | Type | Units of measurement |
+|------|---------------------|------|---------------------|
+| ID   | Unique consumer identifier | Numeric | None |
 
-Step:  AIC=42.11
-rental ~ footage + age
-
-          Df Sum of Sq    RSS    AIC
-+ expenses 1   27.8575  98.65 23.968
-<none>                 126.51 42.114
-+ vacancy  1    2.5183 123.99 42.486
-
-Step:  AIC=23.97
-rental ~ footage + age + expenses
-
-          Df Sum of Sq    RSS    AIC
-<none>                  98.650 23.968
-+ vacancy  1    0.41975  98.231 25.622
-
-Call:
-lm(formula = rental ~ footage + age + expenses)
-
-Coefficients:
-(Intercept)     footage         age    expenses
-  1.237e+01   8.178e-06  -1.442e-01   2.672e-01
-
-> summary(fit1)
-Call:
-lm(formula = rental ~ footage + age + expenses)
-
-Residuals:
-    Min      1Q  Median      3Q     Max
--3.0620 -0.6437 -0.1013  0.5672  2.9583
-
-Coefficients:
-              Estimate Std. Error t value Pr(>|t|)
-(Intercept) 1.237e+01  4.928e-01  25.100  < 2e-16 ***
-footage     8.178e-06  1.305e-06   6.265 1.97e-08 ***
-age        -1.442e-01  2.092e-02  -6.891 1.33e-09 ***
-expenses    2.672e-01  5.729e-02   4.663 1.29e-05 ***
 ---
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.132 on 77 degrees of freedom
-Multiple R-squared:  0.583,     Adjusted R-squared:  0.5667
-F-statistic: 35.88 on 3 and 77 DF,  p-value: 1.295e-14
+## Exploratory analysis
 
-> plot(fitted(fit1), residuals(fit1), xlab = "Fitted Response", ylab = "Residuals")
-> abline(h = 0)
-> title("Residuals vs fitted")
-> qqnorm(residuals(fit1), ylab = "Residuals", main = "")
-> qqline(residuals(fit1))
-> title("QQ-plot of residuals")
+Here you'll use graphical and descriptive techniques to explore the allegation of discriminatory allocation of benefits.
+
+### Question 2: Alleged discrimination
+
+Construct a data frame showing the median expenditure for each ethnicity, along with the sample size for each ethnic group, sorted from the largest group to the smallest. Store it as `median_expend_by_eth`.
+
+In one or two sentences: how do the median expenditures for Hispanic and White non-Hispanic consumers compare, and which ethnic groups have very few consumers in the sample?
+
+```{r alleged-discrimination, eval=FALSE}
+median_expend_by_eth <- ...
+
+print(median_expend_by_eth, n = 15)
 ```
 
-```{r fig1, echo=FALSE, out.width="90%", fig.cap="**Figure 1:** Pairs plot of commercial properties data."}
-knitr::include_graphics("data/figure1.png")
+### Question 3: Plot median expenditures
+
+Construct a point-and-line plot of median expenditure (y) against ethnicity (x), with:
+
+- ethnicities sorted by descending median expenditure
+- the median expenditure axis shown on the log scale
+- the y-axis labeled 'Median expenditure'
+- no x-axis label
+
+A point-and-line plot uses both `geom_point` and `geom_line` with the same x and y aesthetics. (Hint: when x is categorical, `geom_line()` needs `aes(group = 1)` to connect the points.) Store the result as `fig_1` and display the plot.
+
+```{r plot-median-expenditures, eval=FALSE}
+fig_1 <- ...
+
+print(fig_1)
 ```
 
-```{r fig2, echo=FALSE, out.width="90%", fig.cap="**Figure 2:** Residuals vs. fitted and QQ-plot for `fit1`."}
-knitr::include_graphics("data/figure2.png")
+### Question 4: Age and expenditure
+
+How does expenditure differ by age? Construct a scatterplot of expenditure (y) against age (x). Store the plot as `fig_2`. In one or two sentences, comment on the plot: what is the main pattern it reveals? *Hint:* consider transforming the y-axis to better visualize the results.
+
+```{r age-expenditure, eval=FALSE}
+fig_2 <- ...
+
+print(fig_2)
 ```
 
-**(a)** Provide comment on the preliminary plots.
+Precisely because recipients have different needs at different ages that translate to jumps in expenditure, age has been discretized into age cohorts defined based on need level. Going forward, we'll work with these age cohorts.
 
-*Answer:*
+```{r dds-cat, eval=FALSE}
+dds_cat <- dds |>
+  mutate(across(c(`Age Cohort`, Ethnicity, Gender), as.factor),
+         `Age Cohort` = fct_relevel(`Age Cohort`, "0 to 5", "6 to 12"))
 
-**(b)** For the saved R object `fit`, write down the model that is being fitted, including assumptions.
-
-*Answer:*
-
-**(c)** Explain the purpose of the statement:
-
-```r
-(fit1 <- step(lm(rental ~ 1), scope = formula(fit), direction = "forward"))
+levels(dds_cat$`Age Cohort`)
 ```
 
-Provide details about the criterion and the option `direction`. Discuss the outcome of each step and the final model.
+### Question 5: Age structure of the sample
 
-*Answer:*
+Here you'll explore the age composition of each ethnic group in the sample.
 
-**(d)** Suppose the final model `fit1` is adequate. State your conclusions.
+- (i) Count the number of consumers in each combination of ethnicity and age cohort. Use `dds_cat` so that the order of age cohorts is preserved. Store the result as `samp_sizes`.
+- (ii) Construct a point-and-line plot of the sample size (y) against age cohort (x), with one line per ethnic group (mapped to color). Make sure the age cohorts appear in order on the x-axis. Store the plot as `fig_3` and display it.
+- (iii) Are there differences in age composition between ethnic groups? Then look at the Multi Race group: given what you saw in Question 4, why might the median expenditure for this group be lower than for the others? Answer in 2-3 sentences.
 
-*Answer:*
+```{r age-structure, eval=FALSE}
+samp_sizes <- ...
 
-**(e)** Comment on the residual plots. Are you satisfied with the model `fit1`, and explain why.
+fig_3 <- ...
 
-*Answer:*
+print(fig_3)
+```
+
+Age structure might explain the observed differences in median expenditure between ethnic groups, because: (i) among the individuals in the sample, age distributions differ by ethnic group; and (ii) age is strongly related to expenditure. In other words, age may be a **confounding variable**.
+
+### Question 6: Correcting for age
+
+The last few questions suggest that the apparent discrimination *could* simply be an artifact of the differing age structure. We can check this by plotting median expenditure against ethnicity, as in Question 3, but now separately for each age cohort.
+
+Construct a point-and-line chart based on `dds_cat` with:
+
+- ethnicity on the x axis, no x axis label
+- median expenditure on the y axis, displayed on the log scale
+- age cohort mapped to color and sorted in order of age
+- lines connecting points that display the median expenditure for each ethnicity and cohort, with one line per age cohort
+
+Store the result as `fig_4` and display the graphic. Then, in one sentence: comparing consumers *in the same age cohort*, how do median expenditures for Hispanic and White non-Hispanic consumers compare?
+
+```{r correcting-for-age, eval=FALSE}
+fig_4 <- ...
+
+print(fig_4)
+```
+
+---
+
+## Statistical inference: adjusting for age
+
+Our exploratory analysis revealed two key insights:
+
+1. There appear to be substantial differences in expenditures between ethnic groups.
+2. These differences might be explained by different age distributions across groups.
+
+However, these are patterns in one sample of 1,000 consumers. To draw conclusions about the *population* of DDS consumers, we need to (a) summarize the age-adjusted difference with a single number and (b) quantify its sampling variability. We'll do this two ways:
+
+1. **Inverse probability weighting (IPW)**, to compare average expenditures for minority and non-minority consumers after adjusting for age.
+2. **Regression**, to adjust for age and gender at the same time and to compare each ethnic group with White non-Hispanic consumers.
+
+In both cases, we'll use the bootstrap to quantify uncertainty.
+
+### Question 7: The unadjusted difference
+
+We'll start by comparing minorities and non-minorities without any adjustment. Define "non-minority" as "White not Hispanic" and "minority" as all other ethnicities.
+
+- (i) Add a logical variable named `Minority` to `dds_cat` (`TRUE` for minority consumers).
+- (ii) Write a function, `compute_mean_diff`, that takes a data frame and returns the mean expenditure of minority consumers minus the mean expenditure of non-minority consumers (in dollars). Apply it to `dds_cat`.
+- (iii) Bootstrap this difference: resample whole rows (consumers) of `dds_cat` with replacement 1000 times, as in lecture, and apply `compute_mean_diff` to each bootstrap sample. Plot a histogram of the bootstrap distribution, and compute a 95% bootstrap percentile confidence interval.
+- (iv) Based on your interval, what range of values for the mean difference **in the population** is consistent with the data? Based on the previous questions, why can we **not** take this as evidence of discrimination? Answer in 2-3 sentences.
+
+```{r unadjusted-difference, eval=FALSE}
+## (i) add Minority to dds_cat
+dds_cat <- ...
+
+## (ii) difference in mean expenditure
+compute_mean_diff <- function(data) {
+  ...
+}
+compute_mean_diff(dds_cat)
+
+## (iii) bootstrap
+set.seed(100)
+n_bootstrap <- 1000
+boot_mean_diff <- numeric(n_bootstrap)
+for (rep_id in 1:n_bootstrap) {
+  ...
+}
+
+## 95% confidence interval and histogram
+...
+```
+
+### Question 8: Using IPW to adjust for age
+
+The **propensity score** $e(X_i)$ is the probability that a consumer in age cohort $X_i$ is a minority. We estimate it by the fraction of consumers in that cohort who are minorities.
+
+The age-adjusted mean for each group is a weighted mean:
+
+$$\hat{\mu}_{\text{minority}} = \frac{\sum_{i: Z_i=1} w_i Y_i}{\sum_{i: Z_i=1} w_i} \quad \text{with } w_i = \frac{1}{e(X_i)}$$
+
+$$\hat{\mu}_{\text{non-minority}} = \frac{\sum_{i: Z_i=0} w_i Y_i}{\sum_{i: Z_i=0} w_i} \quad \text{with } w_i = \frac{1}{1 - e(X_i)}$$
+
+The **age-adjusted difference** is $\hat{\mu}_{\text{minority}} - \hat{\mu}_{\text{non-minority}}$. After weighting, both groups have the same age distribution as the full sample, so age no longer confounds the comparison.
+
+- (i) Write a function, `compute_adjusted_diff`, that takes a data frame and returns the age-adjusted difference. First add the propensity score as a column `e_x` (hint: `group_by(`Age Cohort`) |> mutate(e_x = mean(Minority)) |> ungroup()`), then compute the weights and the two weighted means. Apply it to `dds_cat`.
+- (ii) Bootstrap `compute_adjusted_diff` 1000 times, as in Question 7. Plot a histogram of the bootstrap distribution with a dashed vertical line at 0, and compute a 95% bootstrap percentile confidence interval.
+
+```{r ipw, eval=FALSE}
+## (i) IPW age-adjusted difference
+compute_adjusted_diff <- function(data) {
+  ...
+}
+compute_adjusted_diff(dds_cat)
+
+## (ii) bootstrap
+set.seed(101)
+boot_adjusted_diff <- numeric(n_bootstrap)
+for (rep_id in 1:n_bootstrap) {
+  ...
+}
+
+## 95% confidence interval and histogram
+...
+```
+
+### Question 9: Interpreting the IPW results
+
+Based on your 95% confidence interval, what range of values for the age-adjusted difference in the population is consistent with the data? How does this compare to the unadjusted interval from Question 7? Does there still seem to be a difference in expenditures after adjusting for age? Answer in 2-3 sentences.
+
+---
+
+## Regression analysis
+
+As an alternative to IPW, we can adjust for age with a linear model. Regression lets us adjust for age and gender at the same time, and compare each ethnic group with White non-Hispanic consumers separately.
+
+We'll model the log of expenditures as a function of age cohort, gender, and ethnicity. Each term in parentheses is an **indicator**: it is 1 if consumer $i$ is in that group and 0 otherwise. The reference levels are: "0 to 5" for age cohort, female for gender, and "White not Hispanic" for ethnicity (the largest group), which we set with `fct_relevel`:
+
+```{r dds-lm, eval=FALSE}
+dds_lm <- dds_cat |>
+  mutate(Ethnicity = fct_relevel(Ethnicity, "White not Hispanic"))
+```
+
+**Interpreting the log scale.** Expenditures are very skewed and grow roughly multiplicatively with age, so we model the log of expenditures. A difference of $b$ in log expenditure means that expenditures are $e^b$ *times* as large. For example, $e^{0.1} \approx 1.105$, so a coefficient of 0.1 means expenditures are typically about 10.5% higher. Exponentiated coefficients compare *typical* expenditures.
+
+### Question 10: Model fitting
+
+Fit the linear regression of `log(Expenditures)` on `Age Cohort`, `Gender`, and `Ethnicity` (in that order), using `dds_lm`. Store the result as `expenditures_fit`.
+
+The rest of the code stores the estimates and standard errors as a tidy data frame, `coef_tbl`, with an extra column `ratio = exp(estimate)`.
+
+```{r model-fitting, eval=FALSE}
+expenditures_fit <- ...
+
+coef_tbl <- tidy(expenditures_fit) |>
+  mutate(ratio = exp(estimate)) |>
+  select(term, estimate, std.error, ratio)
+print(coef_tbl, n = 15)
+```
+
+### Question 11: Interpretation
+
+Answer in 3-5 sentences total.
+
+- (i) Are the differences between age cohorts large compared with their standard errors? How many *times* larger are expenditures typically for a consumer aged 51+ than for a consumer aged 0 to 5 of the same gender and ethnicity? (Hint: use the `ratio` column.)
+- (ii) Are any of the ethnicity coefficients large compared with their standard errors? Interpret the `EthnicityHispanic` coefficient on the ratio scale.
+- (iii) Which ethnicity coefficients have the largest standard errors, and why? (Look back at Question 2.)
+
+### Question 12: Bootstrap confidence intervals
+
+The `std.error` column comes from a formula that assumes the spread of log expenditures around the model is the same for every consumer. As in lecture, we'll use the **paired bootstrap** instead, which doesn't need that assumption.
+
+- (i) Resample whole rows of `dds_lm` with replacement 1000 times. For each bootstrap sample, refit the model from Question 10 and save three coefficients: `EthnicityHispanic`, `GenderMale`, and `` `Age Cohort`22 to 50 ``. The code below pulls these out by name with `coef(boot_fit)[terms]`. We don't save the whole coefficient vector because the small groups from Question 2 are missing from some bootstrap samples, and `lm()` then returns fewer coefficients.
+- (ii) Complete the table `boot_summary`. For each of the three coefficients, it should show the estimate, the formula standard error (`std.error` from Question 10), the bootstrap standard error, and a 95% bootstrap percentile confidence interval. Exponentiate the interval for `EthnicityHispanic` and interpret it in one sentence, comparing consumers of the same age cohort and gender. Is there evidence of a gender difference?
+- (iii) The two standard errors are about the same for `EthnicityHispanic` and `GenderMale`, but not for `` `Age Cohort`22 to 50 ``. Compute the standard deviation of log expenditures within each age cohort, and use it to explain why. (Hint: the 22 to 50 coefficient compares the 22-50 cohort with the 0-5 cohort. What does the formula assume about the spread?)
+
+```{r bootstrap-ci, eval=FALSE}
+terms <- c("EthnicityHispanic", "GenderMale", "`Age Cohort`22 to 50")
+
+## (i) paired bootstrap
+set.seed(200)
+boot_coefs <- matrix(NA, nrow = n_bootstrap, ncol = length(terms),
+                     dimnames = list(NULL, terms))
+for (rep_id in 1:n_bootstrap) {
+  boot_dds <- ...  # resample whole rows of dds_lm
+  boot_fit <- ...  # refit the Question 10 model
+  boot_coefs[rep_id, ] <- coef(boot_fit)[terms]
+}
+
+## (ii) summary table: one row per coefficient
+boot_summary <- tibble(
+  term = terms,
+  estimate = ...,
+  formula_se = ...,
+  boot_se = ...,
+  lower = ...,
+  upper = ...
+)
+boot_summary
+
+## Hispanic interval on the ratio scale
+...
+
+## (iii) standard deviation of log expenditures in each age cohort
+...
+```
+
+### Question 13: Summary
+
+Write a one-paragraph summary of your analysis. Focus on answering the question, 'do the data provide evidence of ethnic or gender discrimination in allocation of DDS funds?'
+
+Your summary should include the following:
+
+- a description of the data indicating observations, variables, and sampling mechanism;
+- a description of any important exploratory findings;
+- a description of the methods you used to analyze the data (don't worry about capturing every detail);
+- a description of the findings of the analysis, including confidence intervals;
+- an answer to the question.
