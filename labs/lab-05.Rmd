@@ -1,0 +1,159 @@
+---
+title: "Lab 5: Density Estimation and Smoothing"
+author: "Your Name"
+date: "February 11, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 7, fig.height = 4)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Create histograms and understand the effect of bin width
+- Explain and apply kernel density estimation
+- Overlay density curves on histograms
+- Compare distributions across groups
+
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+library(patchwork)
+
+glimpse(penguins)
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Histograms with Different Bin Counts
+
+Create three histograms of `body_mass_g` using 8, 25, and 60 bins. Arrange them side by side.
+
+```{r}
+p1 <- penguins |> drop_na(body_mass_g) |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(bins = ___, fill = "steelblue", color = "white") +
+  labs(title = "bins = 8", x = "Body Mass (g)") +
+  theme_minimal()
+
+p2 <- penguins |> drop_na(body_mass_g) |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(bins = ___, fill = "steelblue", color = "white") +
+  labs(title = "bins = 25", x = "Body Mass (g)") +
+  theme_minimal()
+
+p3 <- penguins |> drop_na(body_mass_g) |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(bins = ___, fill = "steelblue", color = "white") +
+  labs(title = "bins = 60", x = "Body Mass (g)") +
+  theme_minimal()
+
+p1 + p2 + p3
+```
+
+**Which bin count best reveals the shape of the distribution? Justify in 2-3 sentences.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Histogram + KDE Overlay with Bandwidth Comparison
+
+Overlay a KDE on a histogram of `bill_length_mm`. Try two different bandwidth values.
+
+```{r}
+# Histogram with default KDE
+penguins |> drop_na(bill_length_mm) |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = ___, fill = "steelblue", color = "white", alpha = 0.6) +
+  geom_density(color = "red", linewidth = 1) +
+  labs(x = "Bill Length (mm)", y = "Density",
+       title = "Default bandwidth") +
+  theme_minimal()
+```
+
+```{r}
+# Small bandwidth
+pa <- penguins |> drop_na(bill_length_mm) |>
+  ggplot(aes(x = bill_length_mm)) +
+  geom_density(bw = ___, fill = "tomato", alpha = 0.4) +
+  labs(title = paste("bw =", ___), x = "Bill Length (mm)") +
+  theme_minimal()
+
+# Large bandwidth
+pb <- penguins |> drop_na(bill_length_mm) |>
+  ggplot(aes(x = bill_length_mm)) +
+  geom_density(bw = ___, fill = "seagreen", alpha = 0.4) +
+  labs(title = paste("bw =", ___), x = "Bill Length (mm)") +
+  theme_minimal()
+
+pa + pb
+```
+
+**Which bandwidth reveals the most useful features? Explain the bias-variance tradeoff in this context.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Grouped Density Plot
+
+Create a grouped density plot of `body_mass_g` with `fill = species`.
+
+```{r}
+penguins |>
+  drop_na(body_mass_g, species) |>
+  ggplot(aes(x = ___, fill = ___)) +
+  geom_density(alpha = ___) +
+  scale_fill_viridis_d(name = "Species") +
+  labs(x = "Body Mass (g)", y = "Density",
+       title = "Body Mass Distribution by Species") +
+  theme_minimal()
+```
+
+**Describe differences in body mass across species: which is heaviest on average? Which has the most spread?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Comparing Two Variables Across Species
+
+Pick any two numeric variables from `penguins` and compare their distributions across species using faceted density plots.
+
+```{r}
+# Replace VAR1 and VAR2 with your chosen variable names
+penguins |>
+  drop_na() |>
+  select(species, ___, ___) |>
+  pivot_longer(cols = -species,
+               names_to  = "variable",
+               values_to = "value") |>
+  ggplot(aes(x = value, fill = ___)) +
+  geom_density(alpha = 0.5) +
+  facet_wrap(~ ___, scales = "free") +
+  scale_fill_viridis_d(name = "Species") +
+  labs(x = NULL, y = "Density",
+       title = "Comparison of Two Variables by Species") +
+  theme_minimal()
+```
+
+**Which variable shows the clearest separation between species? Could you use that variable alone to distinguish species? Explain.**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 11, 2027.

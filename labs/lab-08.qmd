@@ -1,10 +1,269 @@
 ---
-title: "Lab 8: Causality"
+title: "Lab 8: Linear Models"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Open the interactive lab below in your browser.
-:::
+```{=html}
+<a href="lab-08.Rmd" download="lab-08.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 8 Rmd</a>
+```
 
-<a href="Lab8/causality.html" class="btn btn-primary" target="_blank">Open Lab 8</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Fit simple and multiple linear regression models using `lm()` in R
+- Interpret the intercept, slope(s), and R-squared from `summary()`
+- Extract fitted values and residuals from a model object
+- Produce and interpret standard diagnostic plots (residuals vs. fitted, QQ plot)
+- Compare models using R-squared and assess whether adding a predictor improves fit
+
+---
+
+## Background: Simple Linear Regression
+
+Simple linear regression models the relationship between a numeric response $Y$ and a single predictor $X$:
+
+$$Y = \beta_0 + \beta_1 X + \varepsilon, \quad \varepsilon \sim N(0, \sigma^2)$$
+
+- $\beta_0$ is the **intercept**: the expected value of $Y$ when $X = 0$.
+- $\beta_1$ is the **slope**: the expected change in $Y$ for a one-unit increase in $X$.
+- $\varepsilon$ is the **error term**: the irreducible random variation not explained by $X$.
+
+The **ordinary least squares (OLS)** estimates $\hat{\beta}_0$ and $\hat{\beta}_1$ minimize the sum of squared residuals:
+
+$$\text{RSS} = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2 = \sum_{i=1}^{n}(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2$$
+
+The closed-form solutions are:
+
+$$\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}$$
+
+---
+
+## Setup
+
+We will use the `mtcars` dataset built into R, which contains fuel efficiency and design variables for 32 car models from 1974.
+
+```{r, eval=FALSE}
+library(tidyverse)
+
+head(mtcars)
+dim(mtcars)
+```
+
+Key variables:
+
+| Variable | Description |
+|----------|-------------|
+| `mpg` | Miles per gallon (fuel efficiency) |
+| `wt` | Weight (1000 lbs) |
+| `hp` | Gross horsepower |
+| `disp` | Displacement (cubic inches) |
+| `cyl` | Number of cylinders |
+| `am` | Transmission: 0 = automatic, 1 = manual |
+
+---
+
+## Fitting a Simple Linear Regression
+
+We will model fuel efficiency (`mpg`) as a function of weight (`wt`).
+
+```{r, eval=FALSE}
+# Fit the model
+model1 <- lm(mpg ~ wt, data = mtcars)
+```
+
+The formula `mpg ~ wt` reads: "model mpg as a linear function of wt."
+
+### Examining the output
+
+```{r, eval=FALSE}
+summary(model1)
+```
+
+The `summary()` output contains:
+
+- **Coefficients table:** estimates ($\hat{\beta}_0$, $\hat{\beta}_1$), standard errors, $t$-statistics, and $p$-values.
+- **Residual standard error:** $\hat{\sigma}$, the estimated SD of the errors.
+- **R-squared:** proportion of variance in $Y$ explained by the model.
+- **F-statistic:** tests whether the model explains a significant amount of variance overall.
+
+```{r, eval=FALSE}
+coef(model1)   # just the coefficient estimates
+```
+
+### Interpreting coefficients
+
+```{r, eval=FALSE}
+b0 <- coef(model1)[1]   # intercept
+b1 <- coef(model1)[2]   # slope
+
+cat("Intercept:", round(b0, 3), "\n")
+cat("Slope for wt:", round(b1, 3), "\n")
+```
+
+Interpretation:
+
+- **Intercept ($\hat{\beta}_0 \approx 37.3$):** A car weighing 0 lbs would have an estimated fuel efficiency of 37.3 mpg. The intercept is not meaningful here (cars don't weigh 0 lbs), but it is needed to properly fit the line.
+- **Slope ($\hat{\beta}_1 \approx -5.3$):** For every additional 1000 lbs of weight, fuel efficiency is expected to **decrease** by about 5.3 mpg, on average.
+
+---
+
+## Visualizing the Fit
+
+```{r, eval=FALSE}
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point(size = 2.5, color = "steelblue") +
+  geom_smooth(method = "lm", se = TRUE, color = "tomato") +
+  labs(x = "Weight (1000 lbs)", y = "Miles per Gallon",
+       title = "Fuel Efficiency vs. Weight",
+       subtitle = paste0("y = ", round(b0, 2), " + ", round(b1, 2), "x")) +
+  theme_minimal()
+```
+
+The shaded band is a 95% confidence band for the **mean** response at each $x$ value (not for individual predictions).
+
+---
+
+## Fitted Values and Residuals
+
+```{r, eval=FALSE}
+# Fitted values: y-hat = b0 + b1 * x
+y_hat <- fitted(model1)
+
+# Residuals: e = y - y-hat
+e <- residuals(model1)
+
+# Or equivalently:
+y_hat <- predict(model1)
+e     <- mtcars$mpg - y_hat
+
+head(data.frame(mpg = mtcars$mpg, fitted = y_hat, residual = e))
+```
+
+A residual $e_i = y_i - \hat{y}_i$ tells you how far observation $i$ is from the regression line. **Positive** residuals mean the actual value is above the line; **negative** residuals mean it is below.
+
+---
+
+## R-squared
+
+**R-squared** ($R^2$) measures the proportion of variance in $Y$ explained by the model:
+
+$$R^2 = 1 - \frac{\text{RSS}}{\text{TSS}} = 1 - \frac{\sum_i(y_i - \hat{y}_i)^2}{\sum_i(y_i - \bar{y})^2}$$
+
+$R^2$ ranges from 0 (the model explains nothing) to 1 (the model explains everything).
+
+```{r, eval=FALSE}
+summary(model1)$r.squared
+```
+
+An $R^2$ of 0.75 means that 75% of the variability in `mpg` is explained by `wt`. The remaining 25% is unexplained — it is due to other variables and random variation.
+
+---
+
+## Diagnostic Plots
+
+Before trusting the model, we check whether the assumptions of linear regression are met:
+
+1. **Linearity:** The relationship between $X$ and $Y$ is actually linear.
+2. **Homoscedasticity:** Residual variance is constant across fitted values.
+3. **Normality:** Residuals are approximately normally distributed.
+4. **Independence:** Observations are independent of each other.
+
+The two most important diagnostic plots are:
+
+### Residuals vs. Fitted
+
+```{r, eval=FALSE}
+tibble(fitted = fitted(model1), residual = residuals(model1)) |>
+  ggplot(aes(x = fitted, y = residual)) +
+  geom_point(size = 2, color = "steelblue") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
+  labs(x = "Fitted Values", y = "Residuals",
+       title = "Residuals vs. Fitted") +
+  theme_minimal()
+```
+
+**What to look for:** No pattern. If you see a U-shape or a fan pattern, linearity or homoscedasticity is violated.
+
+### Normal QQ Plot
+
+```{r, eval=FALSE}
+tibble(residual = residuals(model1)) |>
+  ggplot(aes(sample = residual)) +
+  stat_qq(color = "steelblue") +
+  stat_qq_line(color = "red") +
+  labs(x = "Theoretical Quantiles", y = "Sample Quantiles",
+       title = "Normal QQ Plot of Residuals") +
+  theme_minimal()
+```
+
+**What to look for:** Points should fall close to the diagonal line. Systematic curvature or heavy tails indicate non-normality.
+
+You can also use R's built-in diagnostic plots:
+
+```{r, eval=FALSE}
+par(mfrow = c(2, 2))
+plot(model1)
+```
+
+---
+
+## Multiple Linear Regression
+
+**Multiple linear regression** includes more than one predictor:
+
+$$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p + \varepsilon$$
+
+Each slope $\beta_j$ represents the expected change in $Y$ for a one-unit increase in $X_j$, **holding all other predictors constant**.
+
+### Adding a second predictor
+
+```{r, eval=FALSE}
+# Add horsepower as a second predictor
+model2 <- lm(mpg ~ wt + hp, data = mtcars)
+summary(model2)
+```
+
+```{r, eval=FALSE}
+# Compare R-squared of the two models
+cat("R-squared (wt only):     ", round(summary(model1)$r.squared, 4), "\n")
+cat("R-squared (wt + hp):     ", round(summary(model2)$r.squared, 4), "\n")
+cat("Adj. R-squared (wt only):", round(summary(model1)$adj.r.squared, 4), "\n")
+cat("Adj. R-squared (wt + hp):", round(summary(model2)$adj.r.squared, 4), "\n")
+```
+
+Adding `hp` increases $R^2$. However, $R^2$ always increases (or stays the same) when you add variables — even useless ones. The **adjusted R-squared** penalizes for the number of predictors and is a better comparison metric:
+
+$$R^2_{\text{adj}} = 1 - \frac{(1 - R^2)(n - 1)}{n - p - 1}$$
+
+where $p$ is the number of predictors.
+
+### Interpretation of coefficients in multiple regression
+
+```{r, eval=FALSE}
+coef(model2)
+```
+
+- `(Intercept)`: expected `mpg` when both `wt = 0` and `hp = 0` (not interpretable on its own)
+- `wt`: holding `hp` constant, each additional 1000 lbs is associated with a decrease of ~3.9 mpg
+- `hp`: holding `wt` constant, each additional horsepower is associated with a decrease of ~0.03 mpg
+
+Both effects are negative: heavier and more powerful cars tend to be less fuel efficient, even after accounting for the other variable.
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Fit a simple linear regression of `mpg` on `hp` (horsepower). Report the estimated intercept and slope from `summary()`, and interpret each coefficient in a sentence using units. What is the R-squared? How does it compare to the model using `wt` as the predictor?
+
+**Exercise 2.** From the model in Exercise 1, extract the fitted values and residuals. Create a residuals-vs-fitted plot. Comment on what you observe: do the residuals appear randomly scattered around zero, or is there a pattern? What does any pattern suggest about the model assumptions?
+
+**Exercise 3.** Create a Normal QQ plot of the residuals from your model in Exercise 1. Do the residuals appear approximately normally distributed? Note any departures from normality (e.g., heavy tails, skewness).
+
+**Exercise 4.** Fit a multiple regression of `mpg` on **both** `hp` and `wt`. Compare the adjusted R-squared of this model to the single-predictor models from Exercise 1 and the tutorial. Does adding both predictors improve the fit over either single-predictor model? Interpret the coefficient for `hp` from the multiple regression model and explain how (if at all) it differs from the coefficient in the simple regression from Exercise 1. What does this difference tell you about the relationship between `hp`, `wt`, and `mpg`?
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, March 4, 2027.

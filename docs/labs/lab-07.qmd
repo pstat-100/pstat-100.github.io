@@ -3,8 +3,246 @@ title: "Lab 7: Bootstrapping"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Open the interactive lab below in your browser.
-:::
+```{=html}
+<a href="lab-07.Rmd" download="lab-07.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 7 Rmd</a>
+```
 
-<a href="lab_7.html" class="btn btn-primary" target="_blank">Open Lab 7</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Explain the bootstrap idea and when to use it
+- Implement a bootstrap loop in R using `replicate()`
+- Construct a bootstrap confidence interval using the percentile method
+- Compare bootstrap CIs to classical normal-theory CIs
+- Apply bootstrapping to statistics other than the mean (e.g., median)
+
+---
+
+## Review: Sampling Distributions
+
+Recall from Lab 3 that a **sampling distribution** is the distribution of a statistic (like $\bar{x}$) over all possible samples of a given size. In an ideal world we could draw thousands of samples from the population to estimate this distribution. In practice, we have only **one** sample.
+
+The **Central Limit Theorem (CLT)** tells us that for large $n$, the sampling distribution of $\bar{x}$ is approximately:
+
+$$\bar{x} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)$$
+
+This lets us build a confidence interval:
+
+$$\bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}}$$
+
+But the CLT approach has limitations:
+
+- It requires a large enough sample.
+- It is designed for the mean. Other statistics (median, correlation, ratio) don't have such clean formulas.
+- If the population is heavily skewed or has heavy tails, the CLT approximation may be poor at small $n$.
+
+The **bootstrap** solves these problems.
+
+---
+
+## The Bootstrap Idea
+
+The key insight: *treat your sample as a stand-in for the population* and repeatedly resample from it.
+
+**Algorithm:**
+
+1. Start with your observed sample $x_1, \ldots, x_n$.
+2. Draw a **bootstrap sample**: $n$ observations sampled **with replacement** from your data.
+3. Compute the statistic of interest on the bootstrap sample. Call it $\hat{\theta}^*$.
+4. Repeat steps 2–3 a large number of times $B$ (typically 1000–10000).
+5. The distribution of the $B$ bootstrap statistics approximates the sampling distribution of $\hat{\theta}$.
+
+The crucial phrase is **with replacement**: because we sample with replacement, the bootstrap sample may contain repeats of some observations and omit others entirely, mimicking the variability of a new sample from the population.
+
+---
+
+## Setup
+
+We will use the `penguins` dataset from `palmerpenguins`. Let's focus on Gentoo penguin flipper lengths.
+
+```{r, eval=FALSE}
+library(tidyverse)
+library(palmerpenguins)
+
+# Extract Gentoo flipper lengths (drop NAs)
+gentoo <- penguins |>
+  filter(species == "Gentoo") |>
+  drop_na(flipper_length_mm) |>
+  pull(flipper_length_mm)
+
+n    <- length(gentoo)
+x_bar <- mean(gentoo)
+x_med <- median(gentoo)
+
+cat("n =", n, "\n")
+cat("Sample mean:  ", x_bar, "mm\n")
+cat("Sample median:", x_med, "mm\n")
+```
+
+---
+
+## Bootstrap the Mean
+
+```{r, eval=FALSE}
+set.seed(100)
+B <- 5000
+
+# Bootstrap distribution of the mean
+boot_means <- replicate(B, {
+  boot_sample <- sample(gentoo, size = n, replace = TRUE)
+  mean(boot_sample)
+})
+
+# Summary of bootstrap distribution
+summary(boot_means)
+sd(boot_means)   # bootstrap estimate of the standard error
+```
+
+```{r, eval=FALSE}
+# Plot the bootstrap distribution
+tibble(boot_mean = boot_means) |>
+  ggplot(aes(x = boot_mean)) +
+  geom_histogram(bins = 50, fill = "steelblue", color = "white", alpha = 0.8) +
+  geom_vline(xintercept = x_bar, color = "red", linewidth = 1) +
+  labs(x = "Bootstrap Sample Mean (mm)",
+       y = "Count",
+       title = "Bootstrap Distribution of the Mean — Gentoo Flipper Length",
+       subtitle = "Red line = observed sample mean") +
+  theme_minimal()
+```
+
+The bootstrap distribution is approximately bell-shaped and centered near the sample mean — consistent with what the CLT predicts.
+
+---
+
+## Bootstrap Confidence Interval: Percentile Method
+
+The simplest bootstrap CI uses the percentiles of the bootstrap distribution. A 95% CI is the interval from the 2.5th to the 97.5th percentile of the bootstrap statistics:
+
+```{r, eval=FALSE}
+boot_ci_mean <- quantile(boot_means, probs = c(0.025, 0.975))
+boot_ci_mean
+```
+
+This interval contains the middle 95% of bootstrap means — values of the mean that are "plausible" given the data.
+
+---
+
+## Comparison to Normal CI
+
+The classical 95% CI using the $t$-distribution:
+
+```{r, eval=FALSE}
+t_ci <- t.test(gentoo)$conf.int
+cat("Bootstrap 95% CI: [", round(boot_ci_mean[1], 2), ",",
+    round(boot_ci_mean[2], 2), "]\n")
+cat("t-interval 95% CI: [", round(t_ci[1], 2), ",",
+    round(t_ci[2], 2), "]\n")
+```
+
+For large samples with roughly normal data, the two methods give nearly identical intervals. The bootstrap becomes more valuable when:
+
+- The sample is small and the distribution is skewed.
+- You want a CI for a statistic other than the mean.
+
+---
+
+## Bootstrap the Median
+
+The CLT doesn't directly give us a simple CI for the median. The bootstrap handles it effortlessly:
+
+```{r, eval=FALSE}
+boot_medians <- replicate(B, {
+  boot_sample <- sample(gentoo, size = n, replace = TRUE)
+  median(boot_sample)
+})
+
+boot_ci_median <- quantile(boot_medians, probs = c(0.025, 0.975))
+
+cat("Sample median:", x_med, "mm\n")
+cat("Bootstrap 95% CI for median: [",
+    round(boot_ci_median[1], 2), ",",
+    round(boot_ci_median[2], 2), "]\n")
+```
+
+```{r, eval=FALSE}
+# Compare bootstrap distributions of mean and median
+bind_rows(
+  tibble(stat = "Mean",   value = boot_means),
+  tibble(stat = "Median", value = boot_medians)
+) |>
+  ggplot(aes(x = value, fill = stat)) +
+  geom_density(alpha = 0.5) +
+  scale_fill_viridis_d() +
+  labs(x = "Value (mm)", y = "Density",
+       title = "Bootstrap Distributions: Mean vs. Median") +
+  theme_minimal()
+```
+
+Notice that the bootstrap distribution of the median may be slightly more discrete/jagged than the mean, especially in smaller samples. This is because the median can only take values actually present in the data.
+
+---
+
+## Effect of Number of Bootstrap Replicates
+
+How many bootstrap replicates do you need? In general, $B = 1000$ is a minimum and $B = 5000$–$10000$ gives stable intervals.
+
+```{r, eval=FALSE}
+# Compare CI width for different B
+ci_width <- sapply(c(100, 500, 1000, 5000, 10000), function(b) {
+  bm <- replicate(b, mean(sample(gentoo, size = n, replace = TRUE)))
+  q  <- quantile(bm, probs = c(0.025, 0.975))
+  q[2] - q[1]
+})
+
+tibble(B = c(100, 500, 1000, 5000, 10000), ci_width = ci_width) |>
+  ggplot(aes(x = B, y = ci_width)) +
+  geom_line(color = "steelblue") +
+  geom_point(size = 3, color = "steelblue") +
+  scale_x_log10() +
+  labs(x = "Number of bootstrap replicates (log scale)",
+       y = "CI width (mm)",
+       title = "Bootstrap CI Width vs. B") +
+  theme_minimal()
+```
+
+The CI width stabilizes once $B$ is large enough. The remaining variation with $B = 10000$ reflects genuine sampling variability, not Monte Carlo error.
+
+---
+
+## Bootstrap Standard Error
+
+The **standard deviation of the bootstrap distribution** is an estimate of the **standard error** of the statistic. For the mean:
+
+```{r, eval=FALSE}
+se_boot    <- sd(boot_means)
+se_formula <- sd(gentoo) / sqrt(n)   # classical formula
+
+cat("Bootstrap SE:  ", round(se_boot, 4), "\n")
+cat("Formula SE:    ", round(se_formula, 4), "\n")
+```
+
+For the median there is no equally simple formula, so the bootstrap SE is especially useful:
+
+```{r, eval=FALSE}
+cat("Bootstrap SE of median:", round(sd(boot_medians), 4), "\n")
+```
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Using the Adelie penguin `bill_length_mm` values (filter and `pull()` as above), draw $B = 4000$ bootstrap samples of size $n$. Plot the bootstrap distribution of the sample mean and report the bootstrap estimate of the standard error. How does it compare to $s / \sqrt{n}$?
+
+**Exercise 2.** Construct a 95% bootstrap confidence interval for the **median** bill length of Adelie penguins using the percentile method. Interpret the interval in context: what does it tell you about the median bill length in the population of Adelie penguins?
+
+**Exercise 3.** Compute both the 95% bootstrap percentile CI and the 95% $t$-interval (use `t.test()`) for the **mean** bill length of Adelie penguins. Display both intervals and comment on how similar or different they are. Under what conditions would you expect larger differences between the two approaches?
+
+**Exercise 4.** Bootstrap the **standard deviation** of bill length for Adelie penguins (use `sd()` in your `replicate()` call). Report the bootstrap distribution's mean and standard deviation, and construct a 90% confidence interval for the population standard deviation. There is no simple closed-form CI for the SD, so this is a case where bootstrapping is especially valuable — comment on why.
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 25, 2027.

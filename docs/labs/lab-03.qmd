@@ -3,8 +3,274 @@ title: "Lab 3: Sampling Designs and Statistical Bias"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Download the PDF below and work through the exercises in RStudio.
-:::
+```{=html}
+<a href="lab-03.Rmd" download="lab-03.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 3 Rmd</a>
+```
 
-<a href="Lab3/PSTAT100_Lab3.pdf" class="btn btn-primary" target="_blank">Download Lab 3 PDF</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Distinguish between a population and a sample
+- Implement simple random, systematic, and stratified sampling in R
+- Explain selection bias, non-response bias, and measurement bias
+- Simulate a sampling distribution using `replicate()`
+- Compare sample statistics to the population parameter
+
+---
+
+## Setup
+
+We will simulate a population dataset and use it to explore sampling methods.
+
+```{r, eval=FALSE}
+library(tidyverse)
+set.seed(100)   # for reproducibility
+
+# Simulate a population of 5000 students
+N <- 5000
+population <- data.frame(
+  id      = 1:N,
+  gpa     = round(rnorm(N, mean = 3.2, sd = 0.5), 2),
+  year    = sample(c("Freshman", "Sophomore", "Junior", "Senior"),
+                   N, replace = TRUE, prob = c(0.3, 0.25, 0.25, 0.2)),
+  major   = sample(c("STEM", "Humanities", "Social Science", "Business"),
+                   N, replace = TRUE, prob = c(0.4, 0.2, 0.25, 0.15)),
+  hours_study = round(rgamma(N, shape = 4, rate = 0.8), 1)
+)
+
+# Clip GPA to [0, 4]
+population$gpa <- pmin(pmax(population$gpa, 0), 4)
+
+glimpse(population)
+```
+
+The **population parameter** we will try to estimate is the true mean GPA:
+
+```{r, eval=FALSE}
+(mu <- mean(population$gpa))
+```
+
+---
+
+## Population vs. Sample
+
+In statistics, the **population** is the complete set of all individuals we care about. A **sample** is a subset of the population that we actually observe. We collect a sample because measuring every individual in the population is usually too costly or impractical.
+
+We use **statistics** (numbers computed from the sample) to estimate **parameters** (numbers describing the population). For example:
+
+- Population mean: $\mu = \frac{1}{N}\sum_{i=1}^{N} x_i$ (parameter, usually unknown)
+- Sample mean: $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$ (statistic, computed from data)
+
+The quality of that estimation depends critically on **how** we draw the sample.
+
+---
+
+## Simple Random Sampling (SRS)
+
+In **simple random sampling**, every possible sample of size $n$ from the population has an equal probability of being selected. This is the gold standard for unbiased estimation.
+
+In R, `sample(x, size, replace = FALSE)` draws `size` elements from vector `x` without replacement.
+
+```{r, eval=FALSE}
+# Draw an SRS of size 100 from the population
+n <- 100
+srs_indices <- sample(1:N, size = n, replace = FALSE)
+srs_sample  <- population[srs_indices, ]
+
+# Estimate the mean GPA
+x_bar_srs <- mean(srs_sample$gpa)
+x_bar_srs
+
+# Compare to population mean
+cat("Population mean:", mu, "\n")
+cat("SRS sample mean:", x_bar_srs, "\n")
+cat("Difference:     ", abs(mu - x_bar_srs), "\n")
+```
+
+Each time you run this code (with a different seed or no seed) you will get a slightly different sample mean. That variability is called **sampling variability** and is a fundamental feature of statistical inference.
+
+---
+
+## Systematic Sampling
+
+In **systematic sampling**, you select every $k$-th element from a list of the population, starting from a random starting point. If the population has $N$ units and you want a sample of size $n$, then $k = \lfloor N/n \rfloor$.
+
+```{r, eval=FALSE}
+# Systematic sample of size 100
+n_sys <- 100
+k     <- floor(N / n_sys)   # interval: 50
+start <- sample(1:k, size = 1)   # random start between 1 and k
+
+sys_indices <- seq(from = start, to = N, by = k)
+sys_sample  <- population[sys_indices, ]
+
+cat("Systematic sample size:", nrow(sys_sample), "\n")
+cat("Systematic sample mean GPA:", mean(sys_sample$gpa), "\n")
+```
+
+Systematic sampling is easy to implement and efficient in the field (e.g., survey every 50th customer who walks in), but it can produce biased results if there is a periodic pattern in the list at the same interval $k$.
+
+---
+
+## Stratified Sampling
+
+In **stratified sampling**, the population is divided into non-overlapping subgroups called **strata**. An SRS is then drawn from each stratum. This guarantees representation from every subgroup and can improve precision.
+
+```{r, eval=FALSE}
+# Stratified sample: proportional allocation by year
+# Total sample size 200; allocate proportionally to stratum size
+strat_sample <- population |>
+  group_by(year) |>
+  slice_sample(prop = 0.04) |>   # ~4% of each stratum
+  ungroup()
+
+# Check stratum representation
+strat_sample |> count(year)
+
+# Estimate mean GPA
+mean(strat_sample$gpa)
+```
+
+The key advantage over SRS is that every stratum is represented in proportion to its size, so estimates for subgroups are also reliable.
+
+---
+
+## Sources of Bias
+
+Even with a well-designed sampling plan, bias can creep in. Here are three common sources:
+
+### Selection bias
+
+**Selection bias** occurs when the probability of being included in the sample differs systematically across the population. The resulting sample is not representative.
+
+*Example:* Surveying students in the library about study habits — students who study more are more likely to be in the library, so the sample overrepresents heavy studiers.
+
+### Non-response bias
+
+**Non-response bias** occurs when individuals who choose not to respond differ systematically from those who do respond.
+
+*Example:* An email survey about satisfaction with university services — dissatisfied students may be more motivated to respond, skewing results negative.
+
+### Measurement bias
+
+**Measurement bias** occurs when the measurement instrument or process systematically over- or under-measures the true value.
+
+*Example:* Asking students to self-report their GPA — some may round up or recall incorrectly, inflating the average.
+
+---
+
+## Sampling Distribution via Simulation
+
+A **sampling distribution** is the distribution of a sample statistic (like $\bar{x}$) over all possible samples of a given size. We rarely observe it in practice, but we can approximate it via simulation.
+
+```{r, eval=FALSE}
+# Simulate 1000 SRS samples of size 50 and compute mean GPA each time
+B    <- 1000
+n_sim <- 50
+
+sample_means <- replicate(B, {
+  idx <- sample(1:N, size = n_sim, replace = FALSE)
+  mean(population$gpa[idx])
+})
+
+# Summary of the sampling distribution
+summary(sample_means)
+sd(sample_means)   # this is the standard error of the mean
+```
+
+```{r, eval=FALSE}
+# Plot the sampling distribution
+tibble(xbar = sample_means) |>
+  ggplot(aes(x = xbar)) +
+  geom_histogram(bins = 40, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = mu, color = "red", linewidth = 1) +
+  labs(
+    title = "Sampling Distribution of the Sample Mean (n = 50)",
+    subtitle = "Red line = population mean",
+    x = expression(bar(x)),
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+Notice:
+
+1. The distribution of sample means is approximately **normal** (by the Central Limit Theorem), even though the population distribution may not be.
+2. The distribution is centered near $\mu$ — the estimator is **unbiased**.
+3. The spread of the sampling distribution decreases as $n$ increases.
+
+### Standard error
+
+The theoretical standard error of the sample mean is:
+
+$$\text{SE}(\bar{x}) = \frac{\sigma}{\sqrt{n}}$$
+
+where $\sigma$ is the population standard deviation. We can compare this formula to our simulation:
+
+```{r, eval=FALSE}
+sigma  <- sd(population$gpa)       # population SD
+se_theoretical <- sigma / sqrt(n_sim)
+se_simulated   <- sd(sample_means)
+
+cat("Theoretical SE:", round(se_theoretical, 4), "\n")
+cat("Simulated SE:  ", round(se_simulated, 4), "\n")
+```
+
+They should be very close. Any discrepancy is due to Monte Carlo variability (we used only 1000 simulations).
+
+---
+
+## Effect of Sample Size
+
+Larger samples give sampling distributions with less spread — estimates are more precise.
+
+```{r, eval=FALSE}
+# Compare sampling distributions for three sample sizes
+sim_means <- bind_rows(
+  tibble(n = 10,  xbar = replicate(B, mean(sample(population$gpa, 10)))),
+  tibble(n = 50,  xbar = replicate(B, mean(sample(population$gpa, 50)))),
+  tibble(n = 200, xbar = replicate(B, mean(sample(population$gpa, 200))))
+)
+
+sim_means |>
+  mutate(n_label = paste0("n = ", n)) |>
+  ggplot(aes(x = xbar, fill = n_label)) +
+  geom_density(alpha = 0.5) +
+  geom_vline(xintercept = mu, color = "red", linewidth = 1) +
+  scale_fill_viridis_d() +
+  labs(
+    title = "Sampling Distributions for Different Sample Sizes",
+    x     = expression(bar(x)),
+    fill  = "Sample size"
+  ) +
+  theme_minimal()
+```
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Draw a simple random sample of size 50 from the `population` data frame. Compute the sample mean GPA and the absolute difference from the population mean $\mu$. Repeat with a sample of size 200. How does the difference change? Report your findings in one or two sentences.
+
+**Exercise 2.** Compute the **sample mean** and **population mean** of `hours_study` (weekly study hours), using the same SRS of size 50 you drew in Exercise 1. Then compute the percent error:
+
+$$\text{percent error} = \frac{|\bar{x} - \mu|}{\mu} \times 100\%$$
+
+Is the sample mean a good estimate of the population mean for this variable?
+
+**Exercise 3.** Simulate the sampling distribution of the sample mean GPA using 2000 replicates at sample size $n = 30$. Create a histogram of the sampling distribution, adding a vertical line at $\mu$. Report the mean and standard deviation of the simulated sampling distribution. How does the simulated standard deviation compare to the theoretical standard error $\sigma / \sqrt{n}$?
+
+**Exercise 4.** Read each of the following scenarios and identify the **primary source of bias** (selection bias, non-response bias, or measurement bias). Briefly explain your reasoning in 1-2 sentences.
+
+(a) A researcher estimates average household income by calling landline phone numbers randomly selected from the phonebook.
+
+(b) An online poll asks website visitors whether they support a proposed policy. The results are reported as representative of public opinion.
+
+(c) Participants in a sleep study are asked to estimate how many hours they slept last night.
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 21, 2027.

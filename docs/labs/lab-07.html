@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -45,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d12c3aa4ed0d638c083aeed13b0ede62.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +109,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -285,8 +349,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#review-sampling-distributions" id="toc-review-sampling-distributions" class="nav-link" data-scroll-target="#review-sampling-distributions">Review: Sampling Distributions</a></li>
+  <li><a href="#the-bootstrap-idea" id="toc-the-bootstrap-idea" class="nav-link" data-scroll-target="#the-bootstrap-idea">The Bootstrap Idea</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#bootstrap-the-mean" id="toc-bootstrap-the-mean" class="nav-link" data-scroll-target="#bootstrap-the-mean">Bootstrap the Mean</a></li>
+  <li><a href="#bootstrap-confidence-interval-percentile-method" id="toc-bootstrap-confidence-interval-percentile-method" class="nav-link" data-scroll-target="#bootstrap-confidence-interval-percentile-method">Bootstrap Confidence Interval: Percentile Method</a></li>
+  <li><a href="#comparison-to-normal-ci" id="toc-comparison-to-normal-ci" class="nav-link" data-scroll-target="#comparison-to-normal-ci">Comparison to Normal CI</a></li>
+  <li><a href="#bootstrap-the-median" id="toc-bootstrap-the-median" class="nav-link" data-scroll-target="#bootstrap-the-median">Bootstrap the Median</a></li>
+  <li><a href="#effect-of-number-of-bootstrap-replicates" id="toc-effect-of-number-of-bootstrap-replicates" class="nav-link" data-scroll-target="#effect-of-number-of-bootstrap-replicates">Effect of Number of Bootstrap Replicates</a></li>
+  <li><a href="#bootstrap-standard-error" id="toc-bootstrap-standard-error" class="nav-link" data-scroll-target="#bootstrap-standard-error">Bootstrap Standard Error</a></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your Turn</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -311,22 +391,214 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<a href="lab-07.Rmd" download="lab-07.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 7 Rmd</a>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Explain the bootstrap idea and when to use it</li>
+<li>Implement a bootstrap loop in R using <code>replicate()</code></li>
+<li>Construct a bootstrap confidence interval using the percentile method</li>
+<li>Compare bootstrap CIs to classical normal-theory CIs</li>
+<li>Apply bootstrapping to statistics other than the mean (e.g., median)</li>
+</ul>
+<hr>
+</section>
+<section id="review-sampling-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="review-sampling-distributions">Review: Sampling Distributions</h2>
+<p>Recall from Lab 3 that a <strong>sampling distribution</strong> is the distribution of a statistic (like <span class="math inline">\(\bar{x}\)</span>) over all possible samples of a given size. In an ideal world we could draw thousands of samples from the population to estimate this distribution. In practice, we have only <strong>one</strong> sample.</p>
+<p>The <strong>Central Limit Theorem (CLT)</strong> tells us that for large <span class="math inline">\(n\)</span>, the sampling distribution of <span class="math inline">\(\bar{x}\)</span> is approximately:</p>
+<p><span class="math display">\[\bar{x} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)\]</span></p>
+<p>This lets us build a confidence interval:</p>
+<p><span class="math display">\[\bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}}\]</span></p>
+<p>But the CLT approach has limitations:</p>
+<ul>
+<li>It requires a large enough sample.</li>
+<li>It is designed for the mean. Other statistics (median, correlation, ratio) don’t have such clean formulas.</li>
+<li>If the population is heavily skewed or has heavy tails, the CLT approximation may be poor at small <span class="math inline">\(n\)</span>.</li>
+</ul>
+<p>The <strong>bootstrap</strong> solves these problems.</p>
+<hr>
+</section>
+<section id="the-bootstrap-idea" class="level2">
+<h2 class="anchored" data-anchor-id="the-bootstrap-idea">The Bootstrap Idea</h2>
+<p>The key insight: <em>treat your sample as a stand-in for the population</em> and repeatedly resample from it.</p>
+<p><strong>Algorithm:</strong></p>
+<ol type="1">
+<li>Start with your observed sample <span class="math inline">\(x_1, \ldots, x_n\)</span>.</li>
+<li>Draw a <strong>bootstrap sample</strong>: <span class="math inline">\(n\)</span> observations sampled <strong>with replacement</strong> from your data.</li>
+<li>Compute the statistic of interest on the bootstrap sample. Call it <span class="math inline">\(\hat{\theta}^*\)</span>.</li>
+<li>Repeat steps 2–3 a large number of times <span class="math inline">\(B\)</span> (typically 1000–10000).</li>
+<li>The distribution of the <span class="math inline">\(B\)</span> bootstrap statistics approximates the sampling distribution of <span class="math inline">\(\hat{\theta}\)</span>.</li>
+</ol>
+<p>The crucial phrase is <strong>with replacement</strong>: because we sample with replacement, the bootstrap sample may contain repeats of some observations and omit others entirely, mimicking the variability of a new sample from the population.</p>
+<hr>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<p>We will use the <code>penguins</code> dataset from <code>palmerpenguins</code>. Let’s focus on Gentoo penguin flipper lengths.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract Gentoo flipper lengths (drop NAs)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>gentoo <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Gentoo"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(flipper_length_mm) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(flipper_length_mm)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>n    <span class="ot">&lt;-</span> <span class="fu">length</span>(gentoo)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x_bar <span class="ot">&lt;-</span> <span class="fu">mean</span>(gentoo)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>x_med <span class="ot">&lt;-</span> <span class="fu">median</span>(gentoo)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"n ="</span>, n, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Sample mean:  "</span>, x_bar, <span class="st">"mm</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Sample median:"</span>, x_med, <span class="st">"mm</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<hr>
+</section>
+<section id="bootstrap-the-mean" class="level2">
+<h2 class="anchored" data-anchor-id="bootstrap-the-mean">Bootstrap the Mean</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Bootstrap distribution of the mean</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>boot_means <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  boot_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(gentoo, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(boot_sample)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary of bootstrap distribution</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(boot_means)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(boot_means)   <span class="co"># bootstrap estimate of the standard error</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the bootstrap distribution</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">boot_mean =</span> boot_means) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> boot_mean)) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> x_bar, <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bootstrap Sample Mean (mm)"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Bootstrap Distribution of the Mean — Gentoo Flipper Length"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Red line = observed sample mean"</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Open the interactive lab below in your browser.</p>
+<p>The bootstrap distribution is approximately bell-shaped and centered near the sample mean — consistent with what the CLT predicts.</p>
+<hr>
+</section>
+<section id="bootstrap-confidence-interval-percentile-method" class="level2">
+<h2 class="anchored" data-anchor-id="bootstrap-confidence-interval-percentile-method">Bootstrap Confidence Interval: Percentile Method</h2>
+<p>The simplest bootstrap CI uses the percentiles of the bootstrap distribution. A 95% CI is the interval from the 2.5th to the 97.5th percentile of the bootstrap statistics:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>boot_ci_mean <span class="ot">&lt;-</span> <span class="fu">quantile</span>(boot_means, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>boot_ci_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>This interval contains the middle 95% of bootstrap means — values of the mean that are “plausible” given the data.</p>
+<hr>
+</section>
+<section id="comparison-to-normal-ci" class="level2">
+<h2 class="anchored" data-anchor-id="comparison-to-normal-ci">Comparison to Normal CI</h2>
+<p>The classical 95% CI using the <span class="math inline">\(t\)</span>-distribution:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>t_ci <span class="ot">&lt;-</span> <span class="fu">t.test</span>(gentoo)<span class="sc">$</span>conf.int</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bootstrap 95% CI: ["</span>, <span class="fu">round</span>(boot_ci_mean[<span class="dv">1</span>], <span class="dv">2</span>), <span class="st">","</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(boot_ci_mean[<span class="dv">2</span>], <span class="dv">2</span>), <span class="st">"]</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"t-interval 95% CI: ["</span>, <span class="fu">round</span>(t_ci[<span class="dv">1</span>], <span class="dv">2</span>), <span class="st">","</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(t_ci[<span class="dv">2</span>], <span class="dv">2</span>), <span class="st">"]</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="lab_7.html" class="btn btn-primary" target="_blank">Open Lab 7</a></p>
+<p>For large samples with roughly normal data, the two methods give nearly identical intervals. The bootstrap becomes more valuable when:</p>
+<ul>
+<li>The sample is small and the distribution is skewed.</li>
+<li>You want a CI for a statistic other than the mean.</li>
+</ul>
+<hr>
+</section>
+<section id="bootstrap-the-median" class="level2">
+<h2 class="anchored" data-anchor-id="bootstrap-the-median">Bootstrap the Median</h2>
+<p>The CLT doesn’t directly give us a simple CI for the median. The bootstrap handles it effortlessly:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>boot_medians <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  boot_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(gentoo, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">median</span>(boot_sample)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>boot_ci_median <span class="ot">&lt;-</span> <span class="fu">quantile</span>(boot_medians, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Sample median:"</span>, x_med, <span class="st">"mm</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bootstrap 95% CI for median: ["</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(boot_ci_median[<span class="dv">1</span>], <span class="dv">2</span>), <span class="st">","</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(boot_ci_median[<span class="dv">2</span>], <span class="dv">2</span>), <span class="st">"]</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare bootstrap distributions of mean and median</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">stat =</span> <span class="st">"Mean"</span>,   <span class="at">value =</span> boot_means),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">stat =</span> <span class="st">"Median"</span>, <span class="at">value =</span> boot_medians)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> stat)) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Value (mm)"</span>, <span class="at">y =</span> <span class="st">"Density"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Bootstrap Distributions: Mean vs. Median"</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Notice that the bootstrap distribution of the median may be slightly more discrete/jagged than the mean, especially in smaller samples. This is because the median can only take values actually present in the data.</p>
+<hr>
+</section>
+<section id="effect-of-number-of-bootstrap-replicates" class="level2">
+<h2 class="anchored" data-anchor-id="effect-of-number-of-bootstrap-replicates">Effect of Number of Bootstrap Replicates</h2>
+<p>How many bootstrap replicates do you need? In general, <span class="math inline">\(B = 1000\)</span> is a minimum and <span class="math inline">\(B = 5000\)</span>–<span class="math inline">\(10000\)</span> gives stable intervals.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare CI width for different B</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ci_width <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">5000</span>, <span class="dv">10000</span>), <span class="cf">function</span>(b) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  bm <span class="ot">&lt;-</span> <span class="fu">replicate</span>(b, <span class="fu">mean</span>(<span class="fu">sample</span>(gentoo, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  q  <span class="ot">&lt;-</span> <span class="fu">quantile</span>(bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  q[<span class="dv">2</span>] <span class="sc">-</span> q[<span class="dv">1</span>]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">B =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">5000</span>, <span class="dv">10000</span>), <span class="at">ci_width =</span> ci_width) <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> B, <span class="at">y =</span> ci_width)) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of bootstrap replicates (log scale)"</span>,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"CI width (mm)"</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Bootstrap CI Width vs. B"</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The CI width stabilizes once <span class="math inline">\(B\)</span> is large enough. The remaining variation with <span class="math inline">\(B = 10000\)</span> reflects genuine sampling variability, not Monte Carlo error.</p>
+<hr>
+</section>
+<section id="bootstrap-standard-error" class="level2">
+<h2 class="anchored" data-anchor-id="bootstrap-standard-error">Bootstrap Standard Error</h2>
+<p>The <strong>standard deviation of the bootstrap distribution</strong> is an estimate of the <strong>standard error</strong> of the statistic. For the mean:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>se_boot    <span class="ot">&lt;-</span> <span class="fu">sd</span>(boot_means)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>se_formula <span class="ot">&lt;-</span> <span class="fu">sd</span>(gentoo) <span class="sc">/</span> <span class="fu">sqrt</span>(n)   <span class="co"># classical formula</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bootstrap SE:  "</span>, <span class="fu">round</span>(se_boot, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Formula SE:    "</span>, <span class="fu">round</span>(se_formula, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For the median there is no equally simple formula, so the bootstrap SE is especially useful:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bootstrap SE of median:"</span>, <span class="fu">round</span>(<span class="fu">sd</span>(boot_medians), <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your Turn</h2>
+<p>Work through the following exercises in your downloaded Rmd file.</p>
+<p><strong>Exercise 1.</strong> Using the Adelie penguin <code>bill_length_mm</code> values (filter and <code>pull()</code> as above), draw <span class="math inline">\(B = 4000\)</span> bootstrap samples of size <span class="math inline">\(n\)</span>. Plot the bootstrap distribution of the sample mean and report the bootstrap estimate of the standard error. How does it compare to <span class="math inline">\(s / \sqrt{n}\)</span>?</p>
+<p><strong>Exercise 2.</strong> Construct a 95% bootstrap confidence interval for the <strong>median</strong> bill length of Adelie penguins using the percentile method. Interpret the interval in context: what does it tell you about the median bill length in the population of Adelie penguins?</p>
+<p><strong>Exercise 3.</strong> Compute both the 95% bootstrap percentile CI and the 95% <span class="math inline">\(t\)</span>-interval (use <code>t.test()</code>) for the <strong>mean</strong> bill length of Adelie penguins. Display both intervals and comment on how similar or different they are. Under what conditions would you expect larger differences between the two approaches?</p>
+<p><strong>Exercise 4.</strong> Bootstrap the <strong>standard deviation</strong> of bill length for Adelie penguins (use <code>sd()</code> in your <code>replicate()</code> call). Report the bootstrap distribution’s mean and standard deviation, and construct a 90% confidence interval for the population standard deviation. There is no simple closed-form CI for the SD, so this is a case where bootstrapping is especially valuable — comment on why.</p>
+<hr>
+<p><strong>Submission:</strong> Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 25, 2027.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

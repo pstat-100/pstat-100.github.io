@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 8: Causality – PSTAT 100</title>
+<title>Lab 8: Linear Models – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -45,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d12c3aa4ed0d638c083aeed13b0ede62.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +109,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -285,15 +349,42 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#background-simple-linear-regression" id="toc-background-simple-linear-regression" class="nav-link" data-scroll-target="#background-simple-linear-regression">Background: Simple Linear Regression</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#fitting-a-simple-linear-regression" id="toc-fitting-a-simple-linear-regression" class="nav-link" data-scroll-target="#fitting-a-simple-linear-regression">Fitting a Simple Linear Regression</a>
+  <ul class="collapse">
+  <li><a href="#examining-the-output" id="toc-examining-the-output" class="nav-link" data-scroll-target="#examining-the-output">Examining the output</a></li>
+  <li><a href="#interpreting-coefficients" id="toc-interpreting-coefficients" class="nav-link" data-scroll-target="#interpreting-coefficients">Interpreting coefficients</a></li>
+  </ul></li>
+  <li><a href="#visualizing-the-fit" id="toc-visualizing-the-fit" class="nav-link" data-scroll-target="#visualizing-the-fit">Visualizing the Fit</a></li>
+  <li><a href="#fitted-values-and-residuals" id="toc-fitted-values-and-residuals" class="nav-link" data-scroll-target="#fitted-values-and-residuals">Fitted Values and Residuals</a></li>
+  <li><a href="#r-squared" id="toc-r-squared" class="nav-link" data-scroll-target="#r-squared">R-squared</a></li>
+  <li><a href="#diagnostic-plots" id="toc-diagnostic-plots" class="nav-link" data-scroll-target="#diagnostic-plots">Diagnostic Plots</a>
+  <ul class="collapse">
+  <li><a href="#residuals-vs.-fitted" id="toc-residuals-vs.-fitted" class="nav-link" data-scroll-target="#residuals-vs.-fitted">Residuals vs.&nbsp;Fitted</a></li>
+  <li><a href="#normal-qq-plot" id="toc-normal-qq-plot" class="nav-link" data-scroll-target="#normal-qq-plot">Normal QQ Plot</a></li>
+  </ul></li>
+  <li><a href="#multiple-linear-regression" id="toc-multiple-linear-regression" class="nav-link" data-scroll-target="#multiple-linear-regression">Multiple Linear Regression</a>
+  <ul class="collapse">
+  <li><a href="#adding-a-second-predictor" id="toc-adding-a-second-predictor" class="nav-link" data-scroll-target="#adding-a-second-predictor">Adding a second predictor</a></li>
+  <li><a href="#interpretation-of-coefficients-in-multiple-regression" id="toc-interpretation-of-coefficients-in-multiple-regression" class="nav-link" data-scroll-target="#interpretation-of-coefficients-in-multiple-regression">Interpretation of coefficients in multiple regression</a></li>
+  </ul></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your Turn</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-08.html">Lab 8</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 8: Causality</h1>
+<h1 class="title">Lab 8: Linear Models</h1>
 <p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
@@ -311,22 +402,256 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<a href="lab-08.Rmd" download="lab-08.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 8 Rmd</a>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Fit simple and multiple linear regression models using <code>lm()</code> in R</li>
+<li>Interpret the intercept, slope(s), and R-squared from <code>summary()</code></li>
+<li>Extract fitted values and residuals from a model object</li>
+<li>Produce and interpret standard diagnostic plots (residuals vs.&nbsp;fitted, QQ plot)</li>
+<li>Compare models using R-squared and assess whether adding a predictor improves fit</li>
+</ul>
+<hr>
+</section>
+<section id="background-simple-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="background-simple-linear-regression">Background: Simple Linear Regression</h2>
+<p>Simple linear regression models the relationship between a numeric response <span class="math inline">\(Y\)</span> and a single predictor <span class="math inline">\(X\)</span>:</p>
+<p><span class="math display">\[Y = \beta_0 + \beta_1 X + \varepsilon, \quad \varepsilon \sim N(0, \sigma^2)\]</span></p>
+<ul>
+<li><span class="math inline">\(\beta_0\)</span> is the <strong>intercept</strong>: the expected value of <span class="math inline">\(Y\)</span> when <span class="math inline">\(X = 0\)</span>.</li>
+<li><span class="math inline">\(\beta_1\)</span> is the <strong>slope</strong>: the expected change in <span class="math inline">\(Y\)</span> for a one-unit increase in <span class="math inline">\(X\)</span>.</li>
+<li><span class="math inline">\(\varepsilon\)</span> is the <strong>error term</strong>: the irreducible random variation not explained by <span class="math inline">\(X\)</span>.</li>
+</ul>
+<p>The <strong>ordinary least squares (OLS)</strong> estimates <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span> minimize the sum of squared residuals:</p>
+<p><span class="math display">\[\text{RSS} = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2 = \sum_{i=1}^{n}(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2\]</span></p>
+<p>The closed-form solutions are:</p>
+<p><span class="math display">\[\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}\]</span></p>
+<hr>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<p>We will use the <code>mtcars</code> dataset built into R, which contains fuel efficiency and design variables for 32 car models from 1974.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mtcars)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<p>Key variables:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mpg</code></td>
+<td>Miles per gallon (fuel efficiency)</td>
+</tr>
+<tr class="even">
+<td><code>wt</code></td>
+<td>Weight (1000 lbs)</td>
+</tr>
+<tr class="odd">
+<td><code>hp</code></td>
+<td>Gross horsepower</td>
+</tr>
+<tr class="even">
+<td><code>disp</code></td>
+<td>Displacement (cubic inches)</td>
+</tr>
+<tr class="odd">
+<td><code>cyl</code></td>
+<td>Number of cylinders</td>
+</tr>
+<tr class="even">
+<td><code>am</code></td>
+<td>Transmission: 0 = automatic, 1 = manual</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="fitting-a-simple-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="fitting-a-simple-linear-regression">Fitting a Simple Linear Regression</h2>
+<p>We will model fuel efficiency (<code>mpg</code>) as a function of weight (<code>wt</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit the model</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt, <span class="at">data =</span> mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The formula <code>mpg ~ wt</code> reads: “model mpg as a linear function of wt.”</p>
+<section id="examining-the-output" class="level3">
+<h3 class="anchored" data-anchor-id="examining-the-output">Examining the output</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Open the interactive lab below in your browser.</p>
+<p>The <code>summary()</code> output contains:</p>
+<ul>
+<li><strong>Coefficients table:</strong> estimates (<span class="math inline">\(\hat{\beta}_0\)</span>, <span class="math inline">\(\hat{\beta}_1\)</span>), standard errors, <span class="math inline">\(t\)</span>-statistics, and <span class="math inline">\(p\)</span>-values.</li>
+<li><strong>Residual standard error:</strong> <span class="math inline">\(\hat{\sigma}\)</span>, the estimated SD of the errors.</li>
+<li><strong>R-squared:</strong> proportion of variance in <span class="math inline">\(Y\)</span> explained by the model.</li>
+<li><strong>F-statistic:</strong> tests whether the model explains a significant amount of variance overall.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(model1)   <span class="co"># just the coefficient estimates</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="interpreting-coefficients" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-coefficients">Interpreting coefficients</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>b0 <span class="ot">&lt;-</span> <span class="fu">coef</span>(model1)[<span class="dv">1</span>]   <span class="co"># intercept</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(model1)[<span class="dv">2</span>]   <span class="co"># slope</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Intercept:"</span>, <span class="fu">round</span>(b0, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Slope for wt:"</span>, <span class="fu">round</span>(b1, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="Lab8/causality.html" class="btn btn-primary" target="_blank">Open Lab 8</a></p>
+<p>Interpretation:</p>
+<ul>
+<li><strong>Intercept (<span class="math inline">\(\hat{\beta}_0 \approx 37.3\)</span>):</strong> A car weighing 0 lbs would have an estimated fuel efficiency of 37.3 mpg. The intercept is not meaningful here (cars don’t weigh 0 lbs), but it is needed to properly fit the line.</li>
+<li><strong>Slope (<span class="math inline">\(\hat{\beta}_1 \approx -5.3\)</span>):</strong> For every additional 1000 lbs of weight, fuel efficiency is expected to <strong>decrease</strong> by about 5.3 mpg, on average.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="visualizing-the-fit" class="level2">
+<h2 class="anchored" data-anchor-id="visualizing-the-fit">Visualizing the Fit</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weight (1000 lbs)"</span>, <span class="at">y =</span> <span class="st">"Miles per Gallon"</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Fuel Efficiency vs. Weight"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"y = "</span>, <span class="fu">round</span>(b0, <span class="dv">2</span>), <span class="st">" + "</span>, <span class="fu">round</span>(b1, <span class="dv">2</span>), <span class="st">"x"</span>)) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The shaded band is a 95% confidence band for the <strong>mean</strong> response at each <span class="math inline">\(x\)</span> value (not for individual predictions).</p>
+<hr>
+</section>
+<section id="fitted-values-and-residuals" class="level2">
+<h2 class="anchored" data-anchor-id="fitted-values-and-residuals">Fitted Values and Residuals</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fitted values: y-hat = b0 + b1 * x</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y_hat <span class="ot">&lt;-</span> <span class="fu">fitted</span>(model1)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Residuals: e = y - y-hat</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">residuals</span>(model1)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Or equivalently:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>y_hat <span class="ot">&lt;-</span> <span class="fu">predict</span>(model1)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>e     <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>mpg <span class="sc">-</span> y_hat</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">data.frame</span>(<span class="at">mpg =</span> mtcars<span class="sc">$</span>mpg, <span class="at">fitted =</span> y_hat, <span class="at">residual =</span> e))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A residual <span class="math inline">\(e_i = y_i - \hat{y}_i\)</span> tells you how far observation <span class="math inline">\(i\)</span> is from the regression line. <strong>Positive</strong> residuals mean the actual value is above the line; <strong>negative</strong> residuals mean it is below.</p>
+<hr>
+</section>
+<section id="r-squared" class="level2">
+<h2 class="anchored" data-anchor-id="r-squared">R-squared</h2>
+<p><strong>R-squared</strong> (<span class="math inline">\(R^2\)</span>) measures the proportion of variance in <span class="math inline">\(Y\)</span> explained by the model:</p>
+<p><span class="math display">\[R^2 = 1 - \frac{\text{RSS}}{\text{TSS}} = 1 - \frac{\sum_i(y_i - \hat{y}_i)^2}{\sum_i(y_i - \bar{y})^2}\]</span></p>
+<p><span class="math inline">\(R^2\)</span> ranges from 0 (the model explains nothing) to 1 (the model explains everything).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model1)<span class="sc">$</span>r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>An <span class="math inline">\(R^2\)</span> of 0.75 means that 75% of the variability in <code>mpg</code> is explained by <code>wt</code>. The remaining 25% is unexplained — it is due to other variables and random variation.</p>
+<hr>
+</section>
+<section id="diagnostic-plots" class="level2">
+<h2 class="anchored" data-anchor-id="diagnostic-plots">Diagnostic Plots</h2>
+<p>Before trusting the model, we check whether the assumptions of linear regression are met:</p>
+<ol type="1">
+<li><strong>Linearity:</strong> The relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is actually linear.</li>
+<li><strong>Homoscedasticity:</strong> Residual variance is constant across fitted values.</li>
+<li><strong>Normality:</strong> Residuals are approximately normally distributed.</li>
+<li><strong>Independence:</strong> Observations are independent of each other.</li>
+</ol>
+<p>The two most important diagnostic plots are:</p>
+<section id="residuals-vs.-fitted" class="level3">
+<h3 class="anchored" data-anchor-id="residuals-vs.-fitted">Residuals vs.&nbsp;Fitted</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">fitted =</span> <span class="fu">fitted</span>(model1), <span class="at">residual =</span> <span class="fu">residuals</span>(model1)) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> fitted, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted Values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Residuals vs. Fitted"</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>What to look for:</strong> No pattern. If you see a U-shape or a fan pattern, linearity or homoscedasticity is violated.</p>
+</section>
+<section id="normal-qq-plot" class="level3">
+<h3 class="anchored" data-anchor-id="normal-qq-plot">Normal QQ Plot</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">residual =</span> <span class="fu">residuals</span>(model1)) <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">sample =</span> residual)) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical Quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample Quantiles"</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal QQ Plot of Residuals"</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>What to look for:</strong> Points should fall close to the diagonal line. Systematic curvature or heavy tails indicate non-normality.</p>
+<p>You can also use R’s built-in diagnostic plots:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(model1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="multiple-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="multiple-linear-regression">Multiple Linear Regression</h2>
+<p><strong>Multiple linear regression</strong> includes more than one predictor:</p>
+<p><span class="math display">\[Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p + \varepsilon\]</span></p>
+<p>Each slope <span class="math inline">\(\beta_j\)</span> represents the expected change in <span class="math inline">\(Y\)</span> for a one-unit increase in <span class="math inline">\(X_j\)</span>, <strong>holding all other predictors constant</strong>.</p>
+<section id="adding-a-second-predictor" class="level3">
+<h3 class="anchored" data-anchor-id="adding-a-second-predictor">Adding a second predictor</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add horsepower as a second predictor</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp, <span class="at">data =</span> mtcars)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare R-squared of the two models</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"R-squared (wt only):     "</span>, <span class="fu">round</span>(<span class="fu">summary</span>(model1)<span class="sc">$</span>r.squared, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"R-squared (wt + hp):     "</span>, <span class="fu">round</span>(<span class="fu">summary</span>(model2)<span class="sc">$</span>r.squared, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Adj. R-squared (wt only):"</span>, <span class="fu">round</span>(<span class="fu">summary</span>(model1)<span class="sc">$</span>adj.r.squared, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Adj. R-squared (wt + hp):"</span>, <span class="fu">round</span>(<span class="fu">summary</span>(model2)<span class="sc">$</span>adj.r.squared, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Adding <code>hp</code> increases <span class="math inline">\(R^2\)</span>. However, <span class="math inline">\(R^2\)</span> always increases (or stays the same) when you add variables — even useless ones. The <strong>adjusted R-squared</strong> penalizes for the number of predictors and is a better comparison metric:</p>
+<p><span class="math display">\[R^2_{\text{adj}} = 1 - \frac{(1 - R^2)(n - 1)}{n - p - 1}\]</span></p>
+<p>where <span class="math inline">\(p\)</span> is the number of predictors.</p>
+</section>
+<section id="interpretation-of-coefficients-in-multiple-regression" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-coefficients-in-multiple-regression">Interpretation of coefficients in multiple regression</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(model2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>(Intercept)</code>: expected <code>mpg</code> when both <code>wt = 0</code> and <code>hp = 0</code> (not interpretable on its own)</li>
+<li><code>wt</code>: holding <code>hp</code> constant, each additional 1000 lbs is associated with a decrease of ~3.9 mpg</li>
+<li><code>hp</code>: holding <code>wt</code> constant, each additional horsepower is associated with a decrease of ~0.03 mpg</li>
+</ul>
+<p>Both effects are negative: heavier and more powerful cars tend to be less fuel efficient, even after accounting for the other variable.</p>
+<hr>
+</section>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your Turn</h2>
+<p>Work through the following exercises in your downloaded Rmd file.</p>
+<p><strong>Exercise 1.</strong> Fit a simple linear regression of <code>mpg</code> on <code>hp</code> (horsepower). Report the estimated intercept and slope from <code>summary()</code>, and interpret each coefficient in a sentence using units. What is the R-squared? How does it compare to the model using <code>wt</code> as the predictor?</p>
+<p><strong>Exercise 2.</strong> From the model in Exercise 1, extract the fitted values and residuals. Create a residuals-vs-fitted plot. Comment on what you observe: do the residuals appear randomly scattered around zero, or is there a pattern? What does any pattern suggest about the model assumptions?</p>
+<p><strong>Exercise 3.</strong> Create a Normal QQ plot of the residuals from your model in Exercise 1. Do the residuals appear approximately normally distributed? Note any departures from normality (e.g., heavy tails, skewness).</p>
+<p><strong>Exercise 4.</strong> Fit a multiple regression of <code>mpg</code> on <strong>both</strong> <code>hp</code> and <code>wt</code>. Compare the adjusted R-squared of this model to the single-predictor models from Exercise 1 and the tutorial. Does adding both predictors improve the fit over either single-predictor model? Interpret the coefficient for <code>hp</code> from the multiple regression model and explain how (if at all) it differs from the coefficient in the simple regression from Exercise 1. What does this difference tell you about the relationship between <code>hp</code>, <code>wt</code>, and <code>mpg</code>?</p>
+<hr>
+<p><strong>Submission:</strong> Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, March 4, 2027.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1,0 +1,175 @@
+---
+title: "Lab 3: Sampling Designs and Statistical Bias"
+author: "Your Name"
+date: "January 21, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Implement simple random, systematic, and stratified sampling in R
+- Compare sample statistics to population parameters
+- Simulate a sampling distribution using `replicate()`
+- Identify common sources of bias in sampling designs
+
+---
+
+## Setup
+
+Run the chunk below to build the simulated population we will sample from.
+
+```{r}
+library(tidyverse)
+set.seed(100)
+
+N <- 5000
+population <- data.frame(
+  id          = 1:N,
+  gpa         = round(pmin(pmax(rnorm(N, mean = 3.2, sd = 0.5), 0), 4), 2),
+  year        = sample(c("Freshman", "Sophomore", "Junior", "Senior"),
+                       N, replace = TRUE, prob = c(0.3, 0.25, 0.25, 0.2)),
+  major       = sample(c("STEM", "Humanities", "Social Science", "Business"),
+                       N, replace = TRUE, prob = c(0.4, 0.2, 0.25, 0.15)),
+  hours_study = round(rgamma(N, shape = 4, rate = 0.8), 1)
+)
+
+# Population parameter: mean GPA
+mu <- mean(population$gpa)
+cat("Population mean GPA:", mu, "\n")
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Simple Random Sampling
+
+Draw an SRS of size 50 from the population and compute the sample mean GPA. Then draw an SRS of size 200. Compare both to the population mean.
+
+```{r}
+# SRS of size 50
+set.seed(42)
+srs_50 <- population[sample(1:N, size = ___, replace = FALSE), ]
+
+mean_50 <- mean(srs_50$___)
+cat("Sample mean (n=50):", mean_50, "\n")
+cat("Absolute difference:", abs(mean_50 - mu), "\n")
+```
+
+```{r}
+# SRS of size 200
+srs_200 <- population[sample(1:N, size = ___, replace = FALSE), ]
+
+mean_200 <- mean(srs_200$___)
+cat("Sample mean (n=200):", mean_200, "\n")
+cat("Absolute difference:", abs(mean_200 - mu), "\n")
+```
+
+**How does the difference between the sample mean and population mean change as sample size increases? Write 1-2 sentences.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Sample Mean vs. Population Mean for Study Hours
+
+Using the SRS of size 50 from Exercise 1, compare sample and population means for `hours_study`. Compute the percent error.
+
+```{r}
+# Population mean hours_study
+mu_hours <- mean(population$hours_study)
+cat("Population mean hours_study:", mu_hours, "\n")
+```
+
+```{r}
+# Sample mean hours_study (from your srs_50)
+xbar_hours <- mean(srs_50$___)
+cat("Sample mean hours_study:", xbar_hours, "\n")
+```
+
+```{r}
+# Percent error
+pct_error <- (abs(xbar_hours - mu_hours) / mu_hours) * 100
+cat("Percent error:", round(pct_error, 2), "%\n")
+```
+
+**Is the sample mean a good estimate of the population mean for this variable? Explain.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Sampling Distribution
+
+Simulate the sampling distribution of the sample mean GPA using 2000 replicates at $n = 30$.
+
+```{r}
+set.seed(123)
+B    <- 2000
+n_sim <- 30
+
+sample_means <- replicate(___, {
+  idx <- sample(1:N, size = ___, replace = FALSE)
+  mean(population$___[idx])
+})
+
+# Summarize
+cat("Mean of sampling distribution:", mean(sample_means), "\n")
+cat("SD of sampling distribution:  ", sd(sample_means), "\n")
+```
+
+```{r}
+# Theoretical standard error
+sigma_pop <- sd(population$gpa)
+se_theory <- sigma_pop / sqrt(n_sim)
+cat("Theoretical SE:", round(se_theory, 4), "\n")
+cat("Simulated SE:  ", round(sd(sample_means), 4), "\n")
+```
+
+```{r}
+# Plot the sampling distribution
+tibble(xbar = sample_means) |>
+  ggplot(aes(x = xbar)) +
+  geom_histogram(bins = ___, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = ___, color = "red", linewidth = 1) +
+  labs(
+    title = "Sampling Distribution of the Sample Mean (n = 30)",
+    subtitle = "Red line = population mean",
+    x = "Sample mean GPA",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+**How does the simulated standard deviation compare to the theoretical standard error?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Identifying Bias
+
+For each scenario below, identify the **primary source of bias** (selection bias, non-response bias, or measurement bias) and explain your reasoning in 1-2 sentences.
+
+**(a)** A researcher estimates average household income by calling landline phone numbers randomly selected from the phonebook.
+
+*[Your answer here.]*
+
+**(b)** An online poll asks website visitors whether they support a proposed policy. The results are reported as representative of public opinion.
+
+*[Your answer here.]*
+
+**(c)** Participants in a sleep study are asked to estimate how many hours they slept last night.
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 21, 2027.

@@ -3,6 +3,10 @@ title: "Lab 4: Data Visualization"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
+```{=html}
+<a href="lab-04.Rmd" download="lab-04.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 4 Rmd</a>
+```
+
 Data visualizations are graphical representations of quantitative or qualitative data. Visualizations are essential for both exploration and presentation: they help identify patterns, guide model development, check assumptions, and communicate results effectively. Creating good visualizations is an iterative process—plot, evaluate, and revise—where exploratory graphics prioritize speed and insight, while presentation graphics focus on clarity and refinement.
 
 **Objectives**

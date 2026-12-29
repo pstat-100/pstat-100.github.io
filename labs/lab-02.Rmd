@@ -1,0 +1,142 @@
+---
+title: "Lab 2: Tidy Data and Transformations"
+author: "Your Name"
+date: "January 14, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- State the three principles of tidy data
+- Reshape data using `pivot_longer()` and `pivot_wider()`
+- Use core `dplyr` verbs: `filter()`, `select()`, `mutate()`, `arrange()`, `summarize()`
+- Chain operations with the pipe `|>`
+- Compute grouped summaries with `group_by()` + `summarize()`
+
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+
+# Preview the data
+glimpse(flights)
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Filtering
+
+Filter the `flights` dataset to keep only flights that departed from JFK airport. How many such flights are there? Then further filter to JFK flights with a departure delay greater than 60 minutes.
+
+```{r}
+# Filter to JFK flights
+jfk_flights <- flights |>
+  filter(___ == ___)
+
+nrow(jfk_flights)
+```
+
+```{r}
+# Further filter: JFK AND dep_delay > 60
+jfk_long_delay <- jfk_flights |>
+  filter(___)
+
+nrow(jfk_long_delay)
+```
+
+**Write a sentence reporting both counts:**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Grouped Summary
+
+Compute the average departure delay by carrier. Arrange the result from highest to lowest average delay.
+
+```{r}
+carrier_delays <- flights |>
+  group_by(___) |>
+  summarize(
+    n_flights  = n(),
+    avg_delay  = mean(___, na.rm = TRUE)
+  ) |>
+  arrange(___)
+
+carrier_delays
+```
+
+**Which carrier had the highest average departure delay? The lowest?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Creating a New Column with `mutate()`
+
+Add a column called `speed_mph` (distance divided by air time in hours). Find the five fastest flights.
+
+```{r}
+# Add speed column (air_time is in minutes, convert to hours)
+flights_speed <- flights |>
+  mutate(speed_mph = ___ / (___ / 60))
+```
+
+```{r}
+# Five fastest flights
+flights_speed |>
+  arrange(___) |>
+  select(carrier, origin, dest, distance, air_time, speed_mph) |>
+  slice_head(n = 5)
+```
+
+**What carrier and destination correspond to the fastest flight?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Pivoting a Summary Table
+
+Create a wide summary table of average departure delay by month (rows) and origin airport (columns).
+
+```{r}
+# Step 1: compute average dep_delay grouped by origin and month
+monthly_delays <- flights |>
+  group_by(___, ___) |>
+  summarize(avg_dep_delay = mean(___, na.rm = TRUE), .groups = "drop")
+
+monthly_delays
+```
+
+```{r}
+# Step 2: pivot wider so each origin airport is its own column
+monthly_wide <- monthly_delays |>
+  pivot_wider(
+    names_from  = ___,
+    values_from = ___
+  ) |>
+  mutate(across(where(is.numeric), round, 1))
+
+monthly_wide
+```
+
+**Looking at the table, which airport tends to have the highest average delays? Does this vary by month?**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 14, 2027.

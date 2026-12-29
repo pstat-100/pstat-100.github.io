@@ -19,13 +19,13 @@ toc: false
     <tr>
       <td><a href="labs/lab-01.html"><span class="badge-lab">Lab 1</span></a></td>
       <td class="date-cell">Wed, Jan 7</td>
-      <td>Dataframe Overview with R</td>
+      <td>Getting Started with R Markdown</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-02.html"><span class="badge-lab">Lab 2</span></a></td>
       <td class="date-cell">Wed, Jan 14</td>
-      <td>Tidy Data and Data Transformations</td>
+      <td>Tidy Data and Transformations</td>
     </tr>
 
     <tr>
@@ -35,44 +35,44 @@ toc: false
     </tr>
 
     <tr>
-      <td><a href="labs/lab-04.html"><span class="badge-lab">Lab 4</span></a></td>
+      <td><em>No Lab</em></td>
       <td class="date-cell">Wed, Jan 28</td>
+      <td>No lab — section used for review</td>
+    </tr>
+
+    <tr>
+      <td><a href="labs/lab-04.html"><span class="badge-lab">Lab 4</span></a></td>
+      <td class="date-cell">Wed, Feb 4</td>
       <td>Data Visualization</td>
     </tr>
 
     <tr>
-      <td><em>Midterm Office Hours</em></td>
-      <td class="date-cell">Wed, Feb 3</td>
-      <td>No lab — office hours in section</td>
-    </tr>
-
-    <tr>
       <td><a href="labs/lab-05.html"><span class="badge-lab">Lab 5</span></a></td>
-      <td class="date-cell">Wed, Feb 10</td>
-      <td>Kernel Methods</td>
+      <td class="date-cell">Wed, Feb 11</td>
+      <td>Density Estimation and Smoothing</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-06.html"><span class="badge-lab">Lab 6</span></a></td>
-      <td class="date-cell">Wed, Feb 17</td>
-      <td>Cross-Validation and PCA</td>
+      <td class="date-cell">Wed, Feb 18</td>
+      <td>Principal Component Analysis</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-07.html"><span class="badge-lab">Lab 7</span></a></td>
-      <td class="date-cell">Wed, Feb 24</td>
+      <td class="date-cell">Wed, Feb 25</td>
       <td>Bootstrapping</td>
     </tr>
 
     <tr>
       <td><a href="labs/lab-08.html"><span class="badge-lab">Lab 8</span></a></td>
-      <td class="date-cell">Wed, Mar 3</td>
-      <td>Causality</td>
+      <td class="date-cell">Wed, Mar 4</td>
+      <td>Linear Models</td>
     </tr>
 
     <tr>
       <td><em>Final Office Hours</em></td>
-      <td class="date-cell">Wed, Mar 10</td>
+      <td class="date-cell">Wed, Mar 11</td>
       <td>No lab — office hours in section</td>
     </tr>
 

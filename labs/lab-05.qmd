@@ -1,10 +1,250 @@
 ---
-title: "Lab 5: Kernel Methods"
+title: "Lab 5: Density Estimation and Smoothing"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Open the interactive lab below in your browser.
-:::
+```{=html}
+<a href="lab-05.Rmd" download="lab-05.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 5 Rmd</a>
+```
 
-<a href="Lab5/kernel_exercises.html" class="btn btn-primary" target="_blank">Open Lab 5</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Create and interpret histograms and understand the effect of bin width
+- Explain kernel density estimation conceptually
+- Use `geom_density()` and control the bandwidth parameter
+- Overlay density curves on histograms
+- Compare distributions across groups using filled density plots
+
+---
+
+## Setup
+
+```{r, eval=FALSE}
+library(tidyverse)
+library(palmerpenguins)
+
+# Preview the data
+glimpse(penguins)
+```
+
+The `palmerpenguins` package contains body measurements for 344 penguins from three species (Adelie, Chinstrap, Gentoo) collected at Palmer Station, Antarctica. Key numeric variables include `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, and `body_mass_g`. We will focus on `flipper_length_mm` (flipper length in millimeters).
+
+---
+
+## Histograms
+
+A **histogram** divides the range of a variable into bins and displays the count (or proportion) of observations falling in each bin. It is the simplest way to visualize the distribution of a numeric variable.
+
+### Basic histogram
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  labs(x = "Flipper Length (mm)", y = "Count",
+       title = "Distribution of Flipper Length") +
+  theme_minimal()
+```
+
+### Effect of bin width
+
+The `bins` argument (number of bins) or `binwidth` argument dramatically affects what you see. Too few bins hide detail; too many bins create spurious spikes.
+
+```{r, eval=FALSE}
+# Very few bins — over-smoothed
+p1 <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_histogram(bins = 5, fill = "steelblue", color = "white") +
+  labs(title = "bins = 5", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+# Moderate bins
+p2 <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_histogram(bins = 20, fill = "steelblue", color = "white") +
+  labs(title = "bins = 20", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+# Many bins — under-smoothed
+p3 <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_histogram(bins = 60, fill = "steelblue", color = "white") +
+  labs(title = "bins = 60", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+library(patchwork)
+p1 + p2 + p3
+```
+
+Notice that with `bins = 5` the bimodal structure of the distribution is hidden, while `bins = 60` creates a jagged appearance. The middle choice reveals the underlying shape most clearly.
+
+**Rule of thumb:** Start with Sturges' rule ($k \approx 1 + \log_2 n$) or Scott's rule, then adjust visually.
+
+---
+
+## Kernel Density Estimation
+
+A **kernel density estimate (KDE)** is a smooth, continuous approximation to the underlying probability density of a variable. Instead of placing data into bins, it places a small "bump" (kernel) centered at each data point and sums them up.
+
+The KDE at point $x$ is:
+
+$$\hat{f}(x) = \frac{1}{nh} \sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right)$$
+
+where:
+
+- $n$ is the sample size
+- $h$ is the **bandwidth** (the smoothing parameter)
+- $K(\cdot)$ is the kernel function (usually a Gaussian: $K(u) = \frac{1}{\sqrt{2\pi}} e^{-u^2/2}$)
+
+### Basic KDE with `geom_density()`
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_density(fill = "steelblue", alpha = 0.4) +
+  labs(x = "Flipper Length (mm)", y = "Density",
+       title = "KDE of Flipper Length") +
+  theme_minimal()
+```
+
+---
+
+## Bandwidth Selection
+
+The bandwidth $h$ controls how smooth the estimate is:
+
+- **Small $h$:** Each kernel is narrow; the estimate is spiky and over-fits the data (high variance, low bias).
+- **Large $h$:** Each kernel is wide; the estimate is too smooth and misses real features (low variance, high bias).
+
+This is a classic **bias-variance tradeoff**.
+
+```{r, eval=FALSE}
+# Small bandwidth — spiky (undersmoothed)
+p_small <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_density(bw = 1, fill = "tomato", alpha = 0.4) +
+  labs(title = "bw = 1 (undersmoothed)", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+# Default bandwidth (Silverman's rule-of-thumb)
+p_default <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_density(fill = "steelblue", alpha = 0.4) +
+  labs(title = "Default bandwidth", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+# Large bandwidth — oversmoothed
+p_large <- penguins |> drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_density(bw = 20, fill = "seagreen", alpha = 0.4) +
+  labs(title = "bw = 20 (oversmoothed)", x = "Flipper Length (mm)") +
+  theme_minimal()
+
+p_small + p_default + p_large
+```
+
+ggplot2 defaults to **Silverman's rule-of-thumb**:
+
+$$h = 0.9 \cdot \min(s, \text{IQR}/1.34) \cdot n^{-1/5}$$
+
+This provides a reasonable balance for unimodal, roughly normal distributions, but may over-smooth multimodal data.
+
+---
+
+## Overlaying a Density Curve on a Histogram
+
+To overlay a KDE on a histogram, the histogram must use `aes(y = after_stat(density))` so both are on the same (density) scale:
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na(flipper_length_mm) |>
+  ggplot(aes(x = flipper_length_mm)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 25, fill = "steelblue", color = "white", alpha = 0.6) +
+  geom_density(color = "red", linewidth = 1) +
+  labs(x = "Flipper Length (mm)", y = "Density",
+       title = "Flipper Length: Histogram + KDE Overlay") +
+  theme_minimal()
+```
+
+---
+
+## Comparing Distributions Across Groups
+
+One of the most powerful uses of density plots is **comparing multiple distributions** on the same axes. Use `fill = Species` (or `color = Species`) in `aes()` to separate groups.
+
+### Filled (overlapping) density plots
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na(flipper_length_mm, species) |>
+  ggplot(aes(x = flipper_length_mm, fill = species)) +
+  geom_density(alpha = 0.5) +
+  scale_fill_viridis_d(name = "Species") +
+  labs(x = "Flipper Length (mm)", y = "Density",
+       title = "Flipper Length Distribution by Species") +
+  theme_minimal()
+```
+
+### Stacked density plots (facets)
+
+Faceting by species separates the panels so they don't overlap:
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na(flipper_length_mm, species) |>
+  ggplot(aes(x = flipper_length_mm, fill = species)) +
+  geom_density(alpha = 0.6) +
+  facet_wrap(~ species, ncol = 1) +
+  scale_fill_viridis_d(guide = "none") +
+  labs(x = "Flipper Length (mm)", y = "Density") +
+  theme_minimal()
+```
+
+The overlapping plot makes it easy to compare centers and spreads directly; the faceted plot makes individual shapes easier to read. Use whichever serves the story you are telling.
+
+---
+
+## Comparing Multiple Variables
+
+You can also compare the distributions of multiple numeric variables. First reshape to long format:
+
+```{r, eval=FALSE}
+penguins |>
+  drop_na() |>
+  select(species, bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g) |>
+  pivot_longer(cols = -species,
+               names_to  = "variable",
+               values_to = "value") |>
+  ggplot(aes(x = value, fill = species)) +
+  geom_density(alpha = 0.4) +
+  facet_wrap(~ variable, scales = "free") +
+  scale_fill_viridis_d(name = "Species") +
+  labs(x = NULL, y = "Density",
+       title = "Distribution of Penguin Measurements by Species") +
+  theme_minimal()
+```
+
+The `scales = "free"` argument lets each panel have its own x-axis range, which is important when variables have very different units or magnitudes.
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Using the `penguins` dataset, create three histograms of `body_mass_g` using `bins = 8`, `bins = 25`, and `bins = 60`. Arrange them side by side (use `patchwork` or `facet_wrap` after pivoting). Which bin count best reveals the shape of the distribution? Justify your answer in 2-3 sentences.
+
+**Exercise 2.** For `bill_length_mm`, overlay a KDE curve on a histogram (remember to use `after_stat(density)` for the y-axis). Try at least two different bandwidth values (`bw` argument in `geom_density()`). Which bandwidth reveals the most useful features of the distribution? Briefly explain the bias-variance tradeoff in this context.
+
+**Exercise 3.** Create a grouped density plot of `body_mass_g` with `fill = species` and `alpha = 0.5`. Describe the differences in body mass distributions across the three species: which species is heaviest on average? Which has the most spread?
+
+**Exercise 4.** Pick any two numeric variables from the `penguins` dataset and compare their distributions across the three species using faceted density plots (one panel per species, both variables shown as separate colored densities within each panel). Which variable shows the clearest separation between species? Based on your plot, could you use that variable alone to distinguish species? Explain.
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 11, 2027.

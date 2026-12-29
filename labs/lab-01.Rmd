@@ -1,0 +1,160 @@
+---
+title: "Lab 1: Getting Started with R Markdown"
+author: "Your Name"
+date: "January 7, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Describe the structure of an R Markdown file
+- Use code chunk options to control output behavior
+- Create and work with vectors and data frames in R
+- Write formatted text using Markdown syntax
+- Typeset mathematical expressions using LaTeX notation
+
+---
+
+## Review: Vectors
+
+Here are some examples of vectors and operations on them. Run these chunks to verify they work, then complete the exercises below.
+
+```{r}
+# Example numeric vector
+heights <- c(63, 67, 70, 65, 72)
+
+# Summary statistics
+mean(heights)
+sd(heights)
+```
+
+```{r}
+# Indexing examples
+heights[1]              # first element
+heights[heights > 66]   # logical indexing
+```
+
+```{r}
+# Named vector
+scores <- c(midterm = 88, final = 91, hw = 95)
+scores["final"]
+```
+
+---
+
+## Review: Data Frames
+
+```{r}
+# Example data frame
+students <- data.frame(
+  name  = c("Alice", "Bob", "Carol", "David"),
+  year  = c(2, 3, 2, 4),
+  gpa   = c(3.8, 3.2, 3.9, 3.5),
+  major = c("PSTAT", "CS", "PSTAT", "Math")
+)
+
+str(students)
+mean(students$gpa)
+```
+
+---
+
+## Exercises
+
+### Exercise 1
+
+Add a code chunk below that performs **three arithmetic operations** of your choice. Add a comment to each line explaining what it computes.
+
+```{r}
+# YOUR CODE HERE
+
+```
+
+---
+
+### Exercise 2
+
+Create a named numeric vector called `quiz_scores` with at least five values. Then:
+
+(a) Compute the mean and standard deviation.
+(b) Extract the highest score using indexing.
+(c) Use a logical index to extract all scores above 80.
+
+```{r}
+# (a) Create the vector and compute mean and sd
+quiz_scores <- c(___)
+
+mean(___)
+sd(___)
+```
+
+```{r}
+# (b) Extract the highest score
+quiz_scores[___]
+```
+
+```{r}
+# (c) Logical indexing: scores above 80
+quiz_scores[___]
+```
+
+---
+
+### Exercise 3
+
+Create a data frame called `course_data` with at least four rows and three columns of your choice. Then use `str()` and either `mean()` or `table()` on one column.
+
+```{r}
+# Create the data frame
+course_data <- data.frame(
+  ___ = c(___),
+  ___ = c(___),
+  ___ = c(___)
+)
+```
+
+```{r}
+# Explore the structure
+str(___)
+```
+
+```{r}
+# Summarize one column
+# YOUR CODE HERE
+
+```
+
+**Write one sentence here describing a finding from your data frame:**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4
+
+Below (outside any code chunk), write a bulleted Markdown list of **at least three** steps in a data analysis workflow. Use `**bold**` for each step name and `*italics*` for a one-sentence description.
+
+[Your Markdown list here — replace this line]
+
+---
+
+### Exercise 5
+
+Using display math (`$$...$$`), typeset the formula for the sample variance below. Write the LaTeX yourself.
+
+[Your LaTeX formula here — replace this line]
+
+**In one sentence, explain what each symbol in the formula represents:**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 7, 2027.

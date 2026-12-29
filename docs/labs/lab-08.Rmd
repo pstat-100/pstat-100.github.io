@@ -1,0 +1,171 @@
+---
+title: "Lab 8: Linear Models"
+author: "Your Name"
+date: "March 4, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 6, fig.height = 4)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Fit simple and multiple linear regression models with `lm()`
+- Interpret coefficients, R-squared, and adjusted R-squared
+- Extract fitted values and residuals and use them to check model assumptions
+- Produce residuals-vs-fitted and Normal QQ diagnostic plots
+
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+
+head(mtcars)
+```
+
+The `mtcars` dataset contains fuel efficiency and performance variables for 32 car models. We will model `mpg` (miles per gallon) as a function of `hp` (horsepower) and `wt` (weight in 1000 lbs).
+
+For reference, here is the model that regresses `mpg` on `wt` from the tutorial:
+
+```{r}
+model_wt <- lm(mpg ~ wt, data = mtcars)
+cat("R-squared (wt only):", round(summary(model_wt)$r.squared, 4), "\n")
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Simple Regression — mpg on hp
+
+Fit a simple linear regression of `mpg` on `hp`. Report and interpret the coefficients and R-squared.
+
+```{r}
+# Fit the model
+model_hp <- lm(___ ~ ___, data = mtcars)
+
+# Display the summary
+summary(model_hp)
+```
+
+```{r}
+# Extract and print coefficients
+b0_hp <- coef(model_hp)[1]
+b1_hp <- coef(model_hp)[2]
+
+cat("Intercept:", round(b0_hp, 3), "\n")
+cat("Slope for hp:", round(b1_hp, 3), "\n")
+cat("R-squared:", round(summary(model_hp)$r.squared, 4), "\n")
+```
+
+**Interpret the intercept in context:**
+
+*[Your answer here.]*
+
+**Interpret the slope in context (use units):**
+
+*[Your answer here.]*
+
+**How does the R-squared compare to the model using `wt`?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Residuals vs. Fitted Plot
+
+Extract fitted values and residuals from your `model_hp` and create a residuals-vs-fitted plot.
+
+```{r}
+# Extract fitted values and residuals
+diag_df <- tibble(
+  fitted   = fitted(___),
+  residual = residuals(___)
+)
+
+head(diag_df)
+```
+
+```{r}
+# Residuals vs. Fitted plot
+diag_df |>
+  ggplot(aes(x = ___, y = ___)) +
+  geom_point(size = 2, color = "steelblue") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
+  labs(x = "Fitted Values", y = "Residuals",
+       title = "Residuals vs. Fitted — mpg ~ hp") +
+  theme_minimal()
+```
+
+**Comment on what you observe: are the residuals randomly scattered around zero, or is there a pattern? What does any pattern suggest about the model assumptions?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Normal QQ Plot
+
+Create a Normal QQ plot of the residuals from `model_hp`.
+
+```{r}
+tibble(residual = residuals(___)) |>
+  ggplot(aes(sample = ___)) +
+  stat_qq(color = "steelblue") +
+  stat_qq_line(color = "red") +
+  labs(x = "Theoretical Quantiles",
+       y = "Sample Quantiles",
+       title = "Normal QQ Plot of Residuals — mpg ~ hp") +
+  theme_minimal()
+```
+
+**Do the residuals appear approximately normally distributed? Note any departures from normality (heavy tails, skewness, etc.).**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Multiple Regression
+
+Fit a multiple regression of `mpg` on both `hp` and `wt`. Compare adjusted R-squared values across all three models.
+
+```{r}
+# Fit multiple regression
+model_both <- lm(___ ~ ___ + ___, data = mtcars)
+summary(model_both)
+```
+
+```{r}
+# Compare adjusted R-squared
+cat("Adj. R-sq (wt only):  ", round(summary(model_wt)$adj.r.squared, 4), "\n")
+cat("Adj. R-sq (hp only):  ", round(summary(model_hp)$adj.r.squared, 4), "\n")
+cat("Adj. R-sq (wt + hp):  ", round(summary(model_both)$adj.r.squared, 4), "\n")
+```
+
+```{r}
+# Coefficient for hp in each model
+cat("hp coefficient (simple regression):", round(coef(model_hp)["hp"], 4), "\n")
+cat("hp coefficient (multiple regression):", round(coef(model_both)["hp"], 4), "\n")
+```
+
+**Does adding both predictors improve the fit over either single-predictor model?**
+
+*[Your answer here.]*
+
+**Interpret the coefficient for `hp` in the multiple regression model:**
+
+*[Your answer here.]*
+
+**How does the coefficient for `hp` differ between the simple and multiple regression? What does this tell you about the relationship between `hp`, `wt`, and `mpg`?**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, March 4, 2027.

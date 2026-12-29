@@ -1,0 +1,175 @@
+---
+title: "Lab 7: Bootstrapping"
+author: "Your Name"
+date: "February 25, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 6, fig.height = 4)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Implement a bootstrap procedure in R using `replicate()`
+- Construct bootstrap percentile confidence intervals
+- Compare bootstrap CIs to classical $t$-intervals
+- Apply bootstrapping to statistics without closed-form sampling distributions
+
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+set.seed(100)
+
+# Extract Adelie bill lengths for exercises
+adelie_bill <- penguins |>
+  filter(species == "Adelie") |>
+  drop_na(bill_length_mm) |>
+  pull(bill_length_mm)
+
+n_adelie <- length(adelie_bill)
+cat("n =", n_adelie, "\n")
+cat("Sample mean:  ", round(mean(adelie_bill), 2), "mm\n")
+cat("Sample median:", round(median(adelie_bill), 2), "mm\n")
+cat("Sample SD:    ", round(sd(adelie_bill), 2), "mm\n")
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Bootstrap the Mean
+
+Draw $B = 4000$ bootstrap samples from `adelie_bill`. Plot the bootstrap distribution and report the bootstrap standard error.
+
+```{r}
+B <- 4000
+
+boot_means <- replicate(___, {
+  boot_sample <- sample(___, size = ___, replace = ___)
+  mean(boot_sample)
+})
+
+# Bootstrap SE
+se_boot    <- sd(boot_means)
+se_formula <- sd(adelie_bill) / sqrt(n_adelie)
+
+cat("Bootstrap SE:", round(se_boot, 4), "\n")
+cat("Formula SE:  ", round(se_formula, 4), "\n")
+```
+
+```{r}
+# Plot bootstrap distribution
+tibble(boot_mean = boot_means) |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(bins = ___, fill = "steelblue", color = "white", alpha = 0.8) +
+  geom_vline(xintercept = mean(adelie_bill), color = "red", linewidth = 1) +
+  labs(x = "Bootstrap Sample Mean (mm)", y = "Count",
+       title = "Bootstrap Distribution of the Mean — Adelie Bill Length") +
+  theme_minimal()
+```
+
+**How does the bootstrap SE compare to the formula-based SE?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Bootstrap CI for the Median
+
+Construct a 95% bootstrap confidence interval for the median bill length.
+
+```{r}
+boot_medians <- replicate(B, {
+  boot_sample <- sample(adelie_bill, size = n_adelie, replace = TRUE)
+  ___(boot_sample)   # replace ___ with the right function
+})
+
+# 95% CI using percentile method
+boot_ci_median <- quantile(___, probs = c(___, ___))
+boot_ci_median
+```
+
+**Interpret this interval in context: what does it tell you about the median bill length of Adelie penguins in the population?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Bootstrap CI vs. t-interval for the Mean
+
+Compute both a 95% bootstrap CI and a 95% $t$-interval for the mean.
+
+```{r}
+# Bootstrap CI for mean (percentile method)
+boot_ci_mean <- quantile(boot_means, probs = c(___, ___))
+boot_ci_mean
+```
+
+```{r}
+# Classical t-interval
+t_result <- t.test(adelie_bill)
+t_ci     <- t_result$conf.int
+t_ci
+```
+
+```{r}
+# Display both side by side
+cat("Bootstrap 95% CI: [", round(boot_ci_mean[1], 2), ",",
+    round(boot_ci_mean[2], 2), "]\n")
+cat("t-interval 95% CI: [", round(t_ci[1], 2), ",",
+    round(t_ci[2], 2), "]\n")
+```
+
+**Are the two intervals similar? Under what conditions would you expect larger differences between the bootstrap and t-based approaches?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Bootstrap CI for the Standard Deviation
+
+Bootstrap the standard deviation of `adelie_bill` and construct a 90% CI.
+
+```{r}
+boot_sds <- replicate(B, {
+  boot_sample <- sample(adelie_bill, size = n_adelie, replace = TRUE)
+  ___(boot_sample)
+})
+
+cat("Mean of bootstrap SDs:", round(mean(boot_sds), 4), "\n")
+cat("SD of bootstrap SDs:  ", round(sd(boot_sds), 4), "\n")
+```
+
+```{r}
+# 90% CI for the SD (percentile method)
+boot_ci_sd <- quantile(___, probs = c(___, ___))
+boot_ci_sd
+```
+
+```{r}
+# Plot bootstrap distribution of SD
+tibble(boot_sd = boot_sds) |>
+  ggplot(aes(x = boot_sd)) +
+  geom_histogram(bins = 40, fill = "seagreen", color = "white", alpha = 0.8) +
+  geom_vline(xintercept = sd(adelie_bill), color = "red", linewidth = 1) +
+  labs(x = "Bootstrap Sample SD (mm)", y = "Count",
+       title = "Bootstrap Distribution of the Standard Deviation") +
+  theme_minimal()
+```
+
+**Why is the bootstrap especially valuable for constructing a CI for the standard deviation? What challenge does the classical approach face?**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 25, 2027.

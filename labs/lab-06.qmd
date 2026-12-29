@@ -1,10 +1,252 @@
 ---
-title: "Lab 6: Cross-Validation and PCA"
+title: "Lab 6: Principal Component Analysis"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Download the PDF below and work through the exercises in RStudio.
-:::
+```{=html}
+<a href="lab-06.Rmd" download="lab-06.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 6 Rmd</a>
+```
 
-<a href="Lab6/PSTAT100_Lab6.pdf" class="btn btn-primary" target="_blank">Download Lab 6 PDF</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Explain the goal of dimensionality reduction
+- Standardize variables with `scale()` and explain why standardization matters for PCA
+- Run PCA in R using `prcomp()`
+- Compute and interpret proportion of variance explained (PVE)
+- Produce and read a scree plot
+- Interpret loadings to understand what each principal component represents
+- Visualize a biplot
+
+---
+
+## Motivation: Why Reduce Dimensions?
+
+Many real datasets have dozens or hundreds of numeric variables. Analyzing all of them simultaneously is difficult because:
+
+1. **Visualization** becomes impossible beyond 3 dimensions.
+2. **Noise** accumulates: not every variable carries useful signal.
+3. **Multicollinearity** makes regression and other models unstable.
+
+**Principal Component Analysis (PCA)** finds a small number of new variables — **principal components (PCs)** — that capture most of the variation in the original data. Each PC is a linear combination of the original variables.
+
+Mathematically, if we have $p$ variables $X_1, \ldots, X_p$, the first PC is:
+
+$$Z_1 = \phi_{11} X_1 + \phi_{21} X_2 + \cdots + \phi_{p1} X_p$$
+
+where the loadings $\phi_{j1}$ are chosen to maximize the variance of $Z_1$, subject to the constraint $\sum_j \phi_{j1}^2 = 1$. Each subsequent PC is orthogonal to all previous ones and maximizes remaining variance.
+
+---
+
+## Setup
+
+```{r, eval=FALSE}
+library(tidyverse)
+
+# We will use the USArrests dataset (built into R)
+# Variables: Murder, Assault, UrbanPop, Rape (all per 100,000 residents)
+head(USArrests)
+dim(USArrests)
+summary(USArrests)
+```
+
+The dataset contains crime statistics for all 50 US states. The four variables are on different scales and have very different variances — which makes standardization essential before PCA.
+
+---
+
+## Step 1: Standardize the Data
+
+PCA is sensitive to the scale of variables. If one variable has a much larger variance than others, it will dominate the first principal component regardless of its actual importance.
+
+```{r, eval=FALSE}
+# Check variances
+apply(USArrests, 2, var)
+```
+
+Notice that `Assault` has variance ~6945, while `UrbanPop` has variance ~209. If we ran PCA without scaling, `Assault` would dominate simply because it has large numbers.
+
+**Standardize** each variable to have mean 0 and standard deviation 1:
+
+```{r, eval=FALSE}
+arrests_scaled <- scale(USArrests)
+
+# Confirm mean ≈ 0 and sd ≈ 1 for all variables
+apply(arrests_scaled, 2, mean)
+apply(arrests_scaled, 2, sd)
+```
+
+---
+
+## Step 2: Run PCA with `prcomp()`
+
+```{r, eval=FALSE}
+pca_result <- prcomp(USArrests, scale. = TRUE)
+```
+
+The `scale. = TRUE` argument tells `prcomp()` to standardize for us (equivalent to running PCA on the scaled matrix). The output is an object with several components:
+
+```{r, eval=FALSE}
+names(pca_result)
+```
+
+| Component | Contents |
+|-----------|----------|
+| `center` | Mean of each original variable |
+| `scale` | SD of each original variable |
+| `rotation` | Loading matrix ($p \times p$): how much each variable contributes to each PC |
+| `x` | Scores matrix ($n \times p$): each observation's coordinates in PC space |
+| `sdev` | Standard deviation of each PC |
+
+### Loadings
+
+The **loading matrix** (`$rotation`) tells you which variables drive each PC:
+
+```{r, eval=FALSE}
+pca_result$rotation
+```
+
+Each column is a PC. Larger absolute values mean that variable has more influence on that PC. The sign indicates direction: a negative loading means that variable decreases when the PC score increases.
+
+### Scores
+
+The **score matrix** (`$x`) gives each observation's location in PC space:
+
+```{r, eval=FALSE}
+head(pca_result$x)
+```
+
+---
+
+## Step 3: Proportion of Variance Explained (PVE)
+
+The variance of each PC equals the square of its standard deviation. Dividing by the total variance gives the **proportion of variance explained**:
+
+```{r, eval=FALSE}
+# Variance of each PC
+pc_var <- pca_result$sdev^2
+pc_var
+
+# Proportion of variance explained
+pve <- pc_var / sum(pc_var)
+pve
+
+# Cumulative PVE
+cumsum(pve)
+```
+
+For the `USArrests` data, the first two PCs typically explain around 86% of total variance, meaning we can represent 4 variables reasonably well in just 2 dimensions.
+
+---
+
+## Step 4: Scree Plot
+
+A **scree plot** displays the PVE for each component and helps you decide how many components to retain (the "elbow" rule: look for the point where the curve bends and flattens).
+
+```{r, eval=FALSE}
+# Scree plot
+plot(pve,
+     type = "b",           # both points and lines
+     xlab = "Principal Component",
+     ylab = "Proportion of Variance Explained",
+     main = "Scree Plot — USArrests",
+     ylim = c(0, 1),
+     pch  = 19,
+     col  = "steelblue")
+abline(h = 1 / ncol(USArrests), lty = 2, col = "gray50")  # Kaiser criterion
+```
+
+The dashed line is the **Kaiser criterion** ($1/p$ for standardized data): retain PCs with PVE above this line. For `USArrests` with $p = 4$, the threshold is $1/4 = 0.25$.
+
+A nicer ggplot version:
+
+```{r, eval=FALSE}
+tibble(pc  = 1:length(pve),
+       pve = pve) |>
+  ggplot(aes(x = pc, y = pve)) +
+  geom_point(size = 3, color = "steelblue") +
+  geom_line(color = "steelblue") +
+  geom_hline(yintercept = 1 / ncol(USArrests), linetype = "dashed", color = "gray50") +
+  scale_x_continuous(breaks = 1:length(pve)) +
+  labs(x = "Principal Component", y = "Proportion of Variance Explained",
+       title = "Scree Plot — USArrests") +
+  theme_minimal()
+```
+
+---
+
+## Step 5: Biplot
+
+A **biplot** overlays the loading vectors on the score plot. It shows:
+
+- How observations (states) are distributed in PC space
+- Which original variables load most heavily on each PC (direction and length of arrows)
+
+```{r, eval=FALSE}
+biplot(pca_result, scale = 0, cex = 0.7,
+       col = c("steelblue", "tomato"))
+```
+
+Interpretation tips:
+
+- **Observations** (state names) far from the origin in a PC direction have extreme values on the variables that load on that PC.
+- **Variable arrows** that point in the same direction are positively correlated.
+- **Variable arrows** that point in opposite directions are negatively correlated.
+- The length of an arrow reflects how strongly that variable contributes to the displayed PCs.
+
+---
+
+## Step 6: Interpreting PC1 and PC2
+
+```{r, eval=FALSE}
+round(pca_result$rotation[, 1:2], 3)
+```
+
+**PC1:** All four crime-related variables (Murder, Assault, Rape) load heavily and in the same direction, while UrbanPop loads somewhat less. PC1 is a measure of **overall crime rate** — states with high PC1 scores are high-crime states.
+
+**PC2:** UrbanPop loads strongly positive, while the crime variables load negatively. PC2 distinguishes **urbanized low-crime** states (high PC2) from **rural high-crime** states (low PC2).
+
+---
+
+## Visualizing Scores
+
+We can plot the first two principal component scores colored by an external variable (not used in PCA). Let's add a region label manually:
+
+```{r, eval=FALSE}
+# Manually classify states into Census regions (abbreviated)
+state_region <- data.frame(
+  state  = rownames(USArrests),
+  region = state.region   # built-in R vector
+)
+
+scores_df <- as.data.frame(pca_result$x) |>
+  rownames_to_column("state") |>
+  left_join(state_region, by = "state")
+
+ggplot(scores_df, aes(x = PC1, y = PC2, color = region, label = state)) +
+  geom_point(size = 3) +
+  geom_text(size = 2.5, hjust = -0.1) +
+  scale_color_viridis_d(name = "Region") +
+  labs(title = "PCA Score Plot — USArrests",
+       x = "PC1 (62% of variance)",
+       y = "PC2 (25% of variance)") +
+  theme_minimal()
+```
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Run PCA on the `iris` dataset (use only the four numeric columns: `Sepal.Length`, `Sepal.Width`, `Petal.Length`, `Petal.Width`). Before running PCA, check whether standardization is needed by comparing the variances of the four variables. Run `prcomp()` with `scale. = TRUE`. Print the loading matrix.
+
+**Exercise 2.** Compute the proportion of variance explained (PVE) by each principal component for the `iris` PCA. How much of the total variance do the first two PCs explain together? Report the cumulative PVE through PC2.
+
+**Exercise 3.** Create a scree plot for the `iris` PCA. Based on the plot, how many principal components would you retain? Justify your answer using the elbow rule or the Kaiser criterion.
+
+**Exercise 4.** Interpret the loadings for PC1 from the `iris` PCA. Which variables load most heavily on PC1? What aspect of iris flower morphology does PC1 appear to capture? Then create a score plot of PC1 vs. PC2 with points colored by `Species`. Do the three species separate well in PC space? Describe what you see.
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 18, 2027.

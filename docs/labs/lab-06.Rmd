@@ -1,0 +1,148 @@
+---
+title: "Lab 6: Principal Component Analysis"
+author: "Your Name"
+date: "February 18, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 6, fig.height = 4)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Standardize variables and run PCA with `prcomp()`
+- Compute and interpret proportion of variance explained (PVE)
+- Create and read a scree plot
+- Interpret PC loadings and score plots
+
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Run PCA on the `iris` Dataset
+
+Use only the four numeric columns of `iris`. Check whether standardization is needed, then run PCA.
+
+```{r}
+# Keep only numeric columns
+iris_num <- iris |> select(-Species)
+
+# Check variances
+apply(___, 2, var)
+```
+
+```{r}
+# Run PCA
+pca_iris <- prcomp(___, scale. = ___)
+
+# Print the loading matrix
+pca_iris$___
+```
+
+**Is standardization needed here? Why or why not (based on the variances)?**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 2: Proportion of Variance Explained
+
+Compute the PVE for each PC and the cumulative PVE.
+
+```{r}
+# Variance of each PC
+pc_var <- pca_iris$___^2
+
+# Proportion of variance explained
+pve <- ___ / sum(___)
+pve
+```
+
+```{r}
+# Cumulative PVE
+cumsum(___)
+```
+
+**How much total variance do the first two PCs explain? Report the number.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 3: Scree Plot
+
+Create a scree plot for the `iris` PCA. Add a horizontal reference line at the Kaiser criterion ($1/p$, where $p = 4$).
+
+```{r}
+tibble(
+  pc  = 1:length(pve),
+  pve = ___
+) |>
+  ggplot(aes(x = pc, y = pve)) +
+  geom_point(size = 3, color = "steelblue") +
+  geom_line(color = "steelblue") +
+  geom_hline(yintercept = ___, linetype = "dashed", color = "gray50") +
+  scale_x_continuous(breaks = 1:4) +
+  labs(
+    x     = "Principal Component",
+    y     = "Proportion of Variance Explained",
+    title = "Scree Plot — iris"
+  ) +
+  theme_minimal()
+```
+
+**How many PCs would you retain based on this plot? Justify using the elbow rule or Kaiser criterion.**
+
+*[Your answer here.]*
+
+---
+
+### Exercise 4: Interpreting Loadings and Score Plot
+
+Print the PC1 and PC2 loadings. Then create a score plot colored by species.
+
+```{r}
+# Loading matrix for PC1 and PC2
+round(pca_iris$rotation[, ___], 3)
+```
+
+**Which variables load most heavily on PC1? What aspect of iris flower morphology does PC1 capture?**
+
+*[Your answer here.]*
+
+```{r}
+# Build score data frame with species labels
+scores_df <- as.data.frame(pca_iris$x) |>
+  mutate(Species = iris$___)
+
+ggplot(scores_df, aes(x = ___, y = ___, color = Species)) +
+  geom_point(size = 2.5) +
+  scale_color_viridis_d() +
+  labs(
+    title = "PCA Score Plot — iris",
+    x     = paste0("PC1 (", round(pve[1] * 100, 1), "% variance)"),
+    y     = paste0("PC2 (", round(pve[2] * 100, 1), "% variance)")
+  ) +
+  theme_minimal()
+```
+
+**Do the three species separate well in PC space? Describe what you see.**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 18, 2027.

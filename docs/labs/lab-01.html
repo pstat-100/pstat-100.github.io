@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 1: Dataframe Overview with R – PSTAT 100</title>
+<title>Lab 1: Getting Started with R Markdown – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -45,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d12c3aa4ed0d638c083aeed13b0ede62.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +109,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -285,15 +349,51 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#what-is-r-markdown" id="toc-what-is-r-markdown" class="nav-link" data-scroll-target="#what-is-r-markdown">What is R Markdown?</a>
+  <ul class="collapse">
+  <li><a href="#structure-of-an-rmd-file" id="toc-structure-of-an-rmd-file" class="nav-link" data-scroll-target="#structure-of-an-rmd-file">Structure of an Rmd file</a></li>
+  </ul></li>
+  <li><a href="#code-chunk-options" id="toc-code-chunk-options" class="nav-link" data-scroll-target="#code-chunk-options">Code Chunk Options</a></li>
+  <li><a href="#vectors-in-r" id="toc-vectors-in-r" class="nav-link" data-scroll-target="#vectors-in-r">Vectors in R</a>
+  <ul class="collapse">
+  <li><a href="#basic-vector-operations" id="toc-basic-vector-operations" class="nav-link" data-scroll-target="#basic-vector-operations">Basic vector operations</a></li>
+  <li><a href="#indexing" id="toc-indexing" class="nav-link" data-scroll-target="#indexing">Indexing</a></li>
+  <li><a href="#named-vectors" id="toc-named-vectors" class="nav-link" data-scroll-target="#named-vectors">Named vectors</a></li>
+  </ul></li>
+  <li><a href="#data-frames" id="toc-data-frames" class="nav-link" data-scroll-target="#data-frames">Data Frames</a>
+  <ul class="collapse">
+  <li><a href="#creating-a-data-frame" id="toc-creating-a-data-frame" class="nav-link" data-scroll-target="#creating-a-data-frame">Creating a data frame</a></li>
+  <li><a href="#exploring-a-data-frame" id="toc-exploring-a-data-frame" class="nav-link" data-scroll-target="#exploring-a-data-frame">Exploring a data frame</a></li>
+  <li><a href="#accessing-columns" id="toc-accessing-columns" class="nav-link" data-scroll-target="#accessing-columns">Accessing columns</a></li>
+  </ul></li>
+  <li><a href="#markdown-formatting" id="toc-markdown-formatting" class="nav-link" data-scroll-target="#markdown-formatting">Markdown Formatting</a>
+  <ul class="collapse">
+  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists">Lists</a></li>
+  <li><a href="#inline-code" id="toc-inline-code" class="nav-link" data-scroll-target="#inline-code">Inline code</a></li>
+  </ul></li>
+  <li><a href="#mathematical-typesetting" id="toc-mathematical-typesetting" class="nav-link" data-scroll-target="#mathematical-typesetting">Mathematical Typesetting</a>
+  <ul class="collapse">
+  <li><a href="#inline-math" id="toc-inline-math" class="nav-link" data-scroll-target="#inline-math">Inline math</a></li>
+  <li><a href="#display-math" id="toc-display-math" class="nav-link" data-scroll-target="#display-math">Display math</a></li>
+  <li><a href="#useful-latex-symbols" id="toc-useful-latex-symbols" class="nav-link" data-scroll-target="#useful-latex-symbols">Useful LaTeX symbols</a></li>
+  </ul></li>
+  <li><a href="#loading-packages" id="toc-loading-packages" class="nav-link" data-scroll-target="#loading-packages">Loading Packages</a></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your Turn</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-01.html">Lab 1</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 1: Dataframe Overview with R</h1>
+<h1 class="title">Lab 1: Getting Started with R Markdown</h1>
 <p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
@@ -311,22 +411,375 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<a href="lab-01.Rmd" download="lab-01.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 1 Rmd</a>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Describe the structure of an R Markdown (<code>.Rmd</code>) file</li>
+<li>Use code chunk options to control output behavior</li>
+<li>Create and work with vectors and data frames in R</li>
+<li>Write formatted text using Markdown syntax</li>
+<li>Typeset mathematical expressions using LaTeX notation</li>
+<li>Load and use packages with <code>library()</code></li>
+</ul>
+<hr>
+</section>
+<section id="what-is-r-markdown" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-r-markdown">What is R Markdown?</h2>
+<p>An R Markdown file (<code>.Rmd</code>) weaves together prose, code, and output into a single reproducible document. When you click <strong>Knit</strong>, R processes the file from top to bottom: it runs every code chunk and inserts the results directly beneath each chunk, then renders the whole document into your chosen output format (PDF, HTML, or Word).</p>
+<p>This makes R Markdown ideal for data analysis reports — your narrative, your code, and your results live in one place, so anyone can reproduce your work exactly.</p>
+<section id="structure-of-an-rmd-file" class="level3">
+<h3 class="anchored" data-anchor-id="structure-of-an-rmd-file">Structure of an Rmd file</h3>
+<p>An Rmd file has three parts:</p>
+<ol type="1">
+<li><strong>YAML front matter</strong> — the header between <code>---</code> fences. It sets the title, author, date, and output format.</li>
+<li><strong>Markdown text</strong> — plain prose with lightweight formatting syntax.</li>
+<li><strong>Code chunks</strong> — fenced blocks beginning with <code>```{r}</code> and ending with <code>```</code>.</li>
+</ol>
+<p>A minimal Rmd looks like this:</p>
+<pre><code>---
+title: "My First Report"
+author: "Your Name"
+date: "January 7, 2027"
+output: pdf_document
+---
+
+## Introduction
+
+This document demonstrates R Markdown.</code></pre>
+<p>Then a code chunk starts with three backticks and <code>{r}</code>, contains R code, and ends with three backticks. Inside the chunk you might write <code>x &lt;- c(1, 2, 3, 4, 5)</code> on one line and <code>mean(x)</code> on the next.</p>
+<hr>
+</section>
+</section>
+<section id="code-chunk-options" class="level2">
+<h2 class="anchored" data-anchor-id="code-chunk-options">Code Chunk Options</h2>
+<p>You can control how each chunk behaves by adding options inside the curly braces. The most useful options are listed below.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>echo</code></td>
+<td><code>TRUE</code> / <code>FALSE</code></td>
+<td>Show or hide the code</td>
+</tr>
+<tr class="even">
+<td><code>eval</code></td>
+<td><code>TRUE</code> / <code>FALSE</code></td>
+<td>Run or skip the code</td>
+</tr>
+<tr class="odd">
+<td><code>message</code></td>
+<td><code>TRUE</code> / <code>FALSE</code></td>
+<td>Show or suppress messages</td>
+</tr>
+<tr class="even">
+<td><code>warning</code></td>
+<td><code>TRUE</code> / <code>FALSE</code></td>
+<td>Show or suppress warnings</td>
+</tr>
+<tr class="odd">
+<td><code>fig.height</code></td>
+<td>number (inches)</td>
+<td>Height of figures</td>
+</tr>
+<tr class="even">
+<td><code>fig.width</code></td>
+<td>number (inches)</td>
+<td>Width of figures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example — hide code, show output:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># echo=FALSE hides the chunk; only the output appears below it</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<p><strong>Example — suppress a noisy package message:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># message=FALSE keeps the loading banner off the page</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>A common pattern in finished reports is <code>echo=FALSE, message=FALSE</code> for every chunk so the reader sees only the narrative and figures. During development you usually want <code>echo=TRUE</code> so you can inspect your code.</p>
+<p>You can also set global defaults at the top of your document using <code>knitr::opts_chunk$set()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">TRUE</span>, <span class="at">message =</span> <span class="cn">FALSE</span>, <span class="at">warning =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Download the PDF below and work through the exercises in RStudio.</p>
+<p>This saves you from repeating options on every single chunk.</p>
+<hr>
+</section>
+<section id="vectors-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="vectors-in-r">Vectors in R</h2>
+<p>A <strong>vector</strong> is the fundamental data structure in R — an ordered collection of values of the same type. Create one with <code>c()</code> (short for <em>combine</em>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Numeric vector</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">63</span>, <span class="dv">67</span>, <span class="dv">70</span>, <span class="dv">65</span>, <span class="dv">72</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Character vector</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>names_vec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Carol"</span>, <span class="st">"David"</span>, <span class="st">"Eva"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Logical vector</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>passed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<section id="basic-vector-operations" class="level3">
+<h3 class="anchored" data-anchor-id="basic-vector-operations">Basic vector operations</h3>
+<p>Arithmetic on vectors is <strong>element-wise</strong>: every operation is applied to each element in turn.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>heights_cm <span class="ot">&lt;-</span> heights <span class="sc">*</span> <span class="fl">2.54</span>   <span class="co"># convert inches to centimeters</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>heights_cm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="Lab1/PSTAT100_Lab1.pdf" class="btn btn-primary" target="_blank">Download Lab 1 PDF</a></p>
+<p>Summary statistics:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(heights)      <span class="co"># arithmetic mean</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(heights)    <span class="co"># median</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(heights)        <span class="co"># standard deviation</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(heights)       <span class="co"># sum</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(heights)    <span class="co"># number of elements</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(heights)     <span class="co"># min and max</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="indexing" class="level3">
+<h3 class="anchored" data-anchor-id="indexing">Indexing</h3>
+<p>Use square brackets <code>[ ]</code> to extract elements. R uses <strong>1-based</strong> indexing — the first element is at index 1, not 0.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>heights[<span class="dv">1</span>]            <span class="co"># first element: 63</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>heights[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)]      <span class="co"># first and third: 63, 70</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>heights[<span class="sc">-</span><span class="dv">2</span>]           <span class="co"># all except the second element</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>heights[heights <span class="sc">&gt;</span> <span class="dv">66</span>] <span class="co"># elements greater than 66</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Logical indexing is especially powerful: <code>heights &gt; 66</code> creates a logical vector (<code>TRUE</code>/<code>FALSE</code>) and only the <code>TRUE</code> positions are returned.</p>
+</section>
+<section id="named-vectors" class="level3">
+<h3 class="anchored" data-anchor-id="named-vectors">Named vectors</h3>
+<p>Attach labels to elements for more readable indexing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">midterm =</span> <span class="dv">88</span>, <span class="at">final =</span> <span class="dv">91</span>, <span class="at">hw =</span> <span class="dv">95</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>scores[<span class="st">"final"</span>]   <span class="co"># access by name: 91</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(scores)     <span class="co"># retrieve all names</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="data-frames" class="level2">
+<h2 class="anchored" data-anchor-id="data-frames">Data Frames</h2>
+<p>A <strong>data frame</strong> is a rectangular table where each column is a vector and each row is one observation. It is the standard structure for datasets in R.</p>
+<section id="creating-a-data-frame" class="level3">
+<h3 class="anchored" data-anchor-id="creating-a-data-frame">Creating a data frame</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name   =</span> <span class="fu">c</span>(<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Carol"</span>, <span class="st">"David"</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">year   =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">gpa    =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="fl">3.2</span>, <span class="fl">3.9</span>, <span class="fl">3.5</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">major  =</span> <span class="fu">c</span>(<span class="st">"PSTAT"</span>, <span class="st">"CS"</span>, <span class="st">"PSTAT"</span>, <span class="st">"Math"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>students</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exploring-a-data-frame" class="level3">
+<h3 class="anchored" data-anchor-id="exploring-a-data-frame">Exploring a data frame</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(students)     <span class="co"># structure: column types and a preview of values</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(students)    <span class="co"># first 6 rows (or fewer if data frame is small)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(students)    <span class="co"># number of rows</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(students)    <span class="co"># number of columns</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(students)     <span class="co"># vector: c(rows, columns)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The output of <code>str()</code> tells you each column’s data type (<code>num</code> for numeric, <code>chr</code> for character, <code>Factor</code> for categorical) and shows the first few values. Always run <code>str()</code> on a new dataset to check that columns loaded with the types you expect.</p>
+</section>
+<section id="accessing-columns" class="level3">
+<h3 class="anchored" data-anchor-id="accessing-columns">Accessing columns</h3>
+<p>Use <code>$</code> to pull out a single column as a vector:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>students<span class="sc">$</span>gpa               <span class="co"># returns the gpa column as a numeric vector</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(students<span class="sc">$</span>gpa)         <span class="co"># mean GPA across all students</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(students<span class="sc">$</span>major)      <span class="co"># frequency table for a categorical column</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You can also use double-bracket notation: <code>students[["gpa"]]</code>. Both are equivalent.</p>
+<hr>
+</section>
+</section>
+<section id="markdown-formatting" class="level2">
+<h2 class="anchored" data-anchor-id="markdown-formatting">Markdown Formatting</h2>
+<p>Markdown is a lightweight markup language that converts plain text into formatted output. Here is a quick reference:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Rendered output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code># Heading 1</code></td>
+<td>Largest heading</td>
+</tr>
+<tr class="even">
+<td><code>## Heading 2</code></td>
+<td>Second-level heading</td>
+</tr>
+<tr class="odd">
+<td><code>### Heading 3</code></td>
+<td>Third-level heading</td>
+</tr>
+<tr class="even">
+<td><code>**bold**</code></td>
+<td><strong>bold</strong></td>
+</tr>
+<tr class="odd">
+<td><code>*italic*</code></td>
+<td><em>italic</em></td>
+</tr>
+<tr class="even">
+<td><code>`inline code`</code></td>
+<td><code>inline code</code></td>
+</tr>
+<tr class="odd">
+<td><code>- item</code></td>
+<td>bullet list item</td>
+</tr>
+<tr class="even">
+<td><code>1. item</code></td>
+<td>numbered list item</td>
+</tr>
+</tbody>
+</table>
+<section id="lists" class="level3">
+<h3 class="anchored" data-anchor-id="lists">Lists</h3>
+<p>An unordered (bulleted) list:</p>
+<pre><code>- Load the data
+- Explore the data
+- Visualize the data
+- Model the data</code></pre>
+<p>A numbered list:</p>
+<pre><code>1. State the question
+2. Collect data
+3. Analyze
+4. Report conclusions</code></pre>
+</section>
+<section id="inline-code" class="level3">
+<h3 class="anchored" data-anchor-id="inline-code">Inline code</h3>
+<p>Surround text with backticks for inline code: <code>mean(x)</code>. Use this whenever you reference an R function, object, or expression inside a sentence. For example: “We computed the mean using <code>mean()</code> and found it to be 67.”</p>
+<hr>
+</section>
+</section>
+<section id="mathematical-typesetting" class="level2">
+<h2 class="anchored" data-anchor-id="mathematical-typesetting">Mathematical Typesetting</h2>
+<p>R Markdown supports LaTeX math notation. Enclose math with single dollar signs for <strong>inline</strong> math and double dollar signs for <strong>display</strong> (centered block) math.</p>
+<section id="inline-math" class="level3">
+<h3 class="anchored" data-anchor-id="inline-math">Inline math</h3>
+<p>The sample mean is <span class="math inline">\(\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i\)</span>.</p>
+<p>The standard deviation is <span class="math inline">\(s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}\)</span>.</p>
+</section>
+<section id="display-math" class="level3">
+<h3 class="anchored" data-anchor-id="display-math">Display math</h3>
+<p>The sample mean centered on its own line:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i\]</span></p>
+<p>The probability density function of the normal distribution:</p>
+<p><span class="math display">\[f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\]</span></p>
+</section>
+<section id="useful-latex-symbols" class="level3">
+<h3 class="anchored" data-anchor-id="useful-latex-symbols">Useful LaTeX symbols</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>LaTeX</th>
+<th>Symbol</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>\mu</code></td>
+<td><span class="math inline">\(\mu\)</span></td>
+<td>Population mean</td>
+</tr>
+<tr class="even">
+<td><code>\sigma</code></td>
+<td><span class="math inline">\(\sigma\)</span></td>
+<td>Population standard deviation</td>
+</tr>
+<tr class="odd">
+<td><code>\bar{x}</code></td>
+<td><span class="math inline">\(\bar{x}\)</span></td>
+<td>Sample mean</td>
+</tr>
+<tr class="even">
+<td><code>\hat{\beta}</code></td>
+<td><span class="math inline">\(\hat{\beta}\)</span></td>
+<td>Estimated coefficient</td>
+</tr>
+<tr class="odd">
+<td><code>\sum_{i=1}^{n}</code></td>
+<td><span class="math inline">\(\sum_{i=1}^{n}\)</span></td>
+<td>Summation</td>
+</tr>
+<tr class="even">
+<td><code>\frac{a}{b}</code></td>
+<td><span class="math inline">\(\frac{a}{b}\)</span></td>
+<td>Fraction</td>
+</tr>
+<tr class="odd">
+<td><code>\sqrt{x}</code></td>
+<td><span class="math inline">\(\sqrt{x}\)</span></td>
+<td>Square root</td>
+</tr>
+<tr class="even">
+<td><code>\in</code></td>
+<td><span class="math inline">\(\in\)</span></td>
+<td>Element of</td>
+</tr>
+<tr class="odd">
+<td><code>\approx</code></td>
+<td><span class="math inline">\(\approx\)</span></td>
+<td>Approximately equal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="loading-packages" class="level2">
+<h2 class="anchored" data-anchor-id="loading-packages">Loading Packages</h2>
+<p>Packages extend R with new functions and datasets. You install a package once with <code>install.packages("pkg")</code>, then load it in every new session with <code>library()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the tidyverse (a collection of data-science packages)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The <code>tidyverse</code> bundles together <code>ggplot2</code> (visualization), <code>dplyr</code> (data manipulation), <code>tidyr</code> (reshaping), <code>readr</code> (file import), and several others. You will use it throughout this course.</p>
+<p>After loading, you can call any function from those packages without a prefix. If two packages define a function with the same name (a “conflict”), R will warn you and use the most recently loaded one. You can always be explicit: <code>dplyr::filter()</code>.</p>
+<hr>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your Turn</h2>
+<p>Work through the following exercises in your downloaded Rmd file. Knit after each exercise to verify your output looks correct.</p>
+<p><strong>Exercise 1.</strong> Add a new code chunk that performs three arithmetic operations of your choice — for example, squaring a number, computing a percentage, or converting units. Label each result with a comment explaining what it computes. Use <code>echo=TRUE</code> so your code is visible in the output.</p>
+<p><strong>Exercise 2.</strong> Create a named numeric vector called <code>quiz_scores</code> containing at least five quiz scores (values between 0 and 100). Then:</p>
+<ul>
+<li>Compute and print the mean and standard deviation.</li>
+<li>Use indexing to extract the highest score.</li>
+<li>Use a logical index to extract all scores above 80.</li>
+</ul>
+<p><strong>Exercise 3.</strong> Create a data frame called <code>course_data</code> with at least four rows and three columns of your choice (e.g., student names, grades, sections). Then:</p>
+<ul>
+<li>Use <code>str()</code> to display its structure.</li>
+<li>Use <code>$</code> to extract one column and compute its mean (if numeric) or display a frequency table with <code>table()</code> (if categorical).</li>
+<li>Report one finding in a complete sentence beneath the chunk.</li>
+</ul>
+<p><strong>Exercise 4.</strong> In the Markdown text area of your Rmd (not inside a code chunk), write a short bulleted list of <strong>at least three</strong> steps in a data analysis workflow. Use <code>**bold**</code> for the name of each step and <code>*italics*</code> for a one-sentence description of that step.</p>
+<p><strong>Exercise 5.</strong> Using display math (<code>$$...$$</code>), typeset the formula for the <strong>sample variance</strong>:</p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2\]</span></p>
+<p>Write the LaTeX yourself (do not copy-paste) to practice the notation. Then write one sentence below the formula explaining in words what each symbol represents.</p>
+<hr>
+<p><strong>Submission:</strong> Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 7, 2027.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

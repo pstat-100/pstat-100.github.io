@@ -1,0 +1,192 @@
+---
+title: "Lab 4: Data Visualization"
+author: "Your Name"
+date: "February 4, 2027"
+output:
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 7, fig.height = 4)
+```
+
+## Objectives
+
+By the end of this lab you will be able to:
+
+- Build scatterplots, adjust axis scales, and use aesthetic encodings in ggplot2
+- Map variables to color, shape, size, and opacity
+- Use faceting to display multiple subgroups side by side
+
+---
+
+## Setup
+
+Download the Lab 4 data files from the course website and place them in a `Lab4/` folder in your working directory.
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(scales)
+
+# Import and format country regional information
+countryinfo <- read_csv('Lab4/country-info.csv') |>
+  select(3, 6, 7) |>
+  rename('Country Code' = 'alpha-3')
+
+# Import and format GDP per capita
+gdp <- read_csv('Lab4/gdp-per-capita.csv', locale = locale(encoding = 'latin1')) |>
+  select(-'Indicator Name', -'Indicator Code') |>
+  pivot_longer(cols = -c('Country Name', 'Country Code'),
+               names_to = 'Year', values_to = 'GDP_per_capita') |>
+  mutate(Year = as.integer(Year))
+
+# Import and format life expectancies
+life <- read_csv('Lab4/life-expectancy.csv') |>
+  rename(Life_Expectancy = All,
+         Male_Life_Expectancy = Male,
+         Female_Life_Expectancy = Female)
+
+# Import population data
+pop <- read_csv('Lab4/population.csv', locale = locale(encoding = 'latin1')) |>
+  pivot_longer(cols = -c('Country Name', 'Country Code'),
+               names_to = 'Year', values_to = 'Population') |>
+  mutate(Year = as.integer(Year)) |>
+  select(-'Country Name')
+
+# Merge all data
+data <- left_join(life, gdp, by = c('Country Name', 'Year')) |>
+  left_join(countryinfo, by = 'Country Code') |>
+  left_join(pop, by = c('Country Code', 'Year')) |>
+  drop_na() |>
+  select(-'Country Code')
+
+head(data)
+```
+
+---
+
+## Exercises
+
+### Question 1: Color Encoding
+
+Map `Year` to color (as a factor) and `region` to color in two separate plots. Which mapping is more informative and why?
+
+```{r}
+# Plot 1: color by Year (factor)
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy,
+                 color = factor(___))) +
+  geom_point(size = 2) +
+  scale_x_log10() +
+  scale_color_viridis_d(name = "Year") +
+  labs(x = "GDP per capita", y = "Life Expectancy at Birth") +
+  theme_minimal()
+```
+
+```{r}
+# Plot 2: color by region
+ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy,
+                 color = ___)) +
+  geom_point(size = 2) +
+  scale_x_log10() +
+  scale_color_viridis_d(name = "Region") +
+  labs(x = "GDP per capita", y = "Life Expectancy at Birth") +
+  theme_minimal()
+```
+
+**Which color mapping is more informative? Why?**
+
+*[Your answer here.]*
+
+---
+
+### Question 2: Faceting and Saving
+
+Create a faceted plot with one panel per year, mapping region to color and population to size. Adjust theme settings and save the result.
+
+```{r}
+p <- ggplot(data, aes(x = GDP_per_capita, y = Life_Expectancy,
+                      color = ___, size = ___)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  scale_y_continuous(name = "Life Expectancy at Birth",
+                     expand = expansion(mult = c(0, 0.07))) +
+  scale_size_continuous(trans = "sqrt",
+                        guide = guide_legend(title = "Population")) +
+  guides(color = guide_legend(title = "Region")) +
+  facet_wrap(~ ___) +
+  theme_minimal() +
+  theme(
+    panel.spacing = unit(___, "lines"),
+    aspect.ratio  = ___
+  )
+p
+```
+
+```{r}
+# Save the plot
+ggsave("faceted_gdp_life.png", plot = p, width = ___, height = ___)
+```
+
+**Describe one pattern you observe from the faceted plot (e.g., how the relationship between GDP and life expectancy changes over time).**
+
+*[Your answer here.]*
+
+---
+
+### Question 3: Adding a Trend Line
+
+Add a smooth trend line to the scatterplot of life expectancy vs. log GDP per capita for the most recent year in the dataset.
+
+```{r}
+# Filter to most recent year
+recent_year <- max(data$Year)
+data_recent <- data |> filter(Year == ___)
+
+ggplot(data_recent, aes(x = GDP_per_capita, y = Life_Expectancy)) +
+  geom_point(aes(color = region), alpha = 0.7) +
+  geom_smooth(method = ___, se = TRUE, color = "black") +
+  scale_x_log10() +
+  scale_color_viridis_d(name = "Region") +
+  labs(
+    title = paste("Life Expectancy vs. GDP per capita in", recent_year),
+    x     = "GDP per capita (log scale)",
+    y     = "Life Expectancy at Birth"
+  ) +
+  theme_minimal()
+```
+
+**Is the relationship between GDP per capita and life expectancy linear on the log scale?**
+
+*[Your answer here.]*
+
+---
+
+### Question 4: Comparing Male and Female Life Expectancy
+
+Create a scatterplot comparing male vs. female life expectancy for all countries and years, colored by region.
+
+```{r}
+ggplot(data, aes(x = ___, y = ___,
+                 color = region)) +
+  geom_point(alpha = 0.4, size = 1.5) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "gray40") +
+  scale_color_viridis_d(name = "Region") +
+  labs(
+    title = "Male vs. Female Life Expectancy",
+    x     = "Male Life Expectancy",
+    y     = "Female Life Expectancy"
+  ) +
+  theme_minimal()
+```
+
+**What does the dashed diagonal line represent? Are there countries where male life expectancy exceeds female life expectancy?**
+
+*[Your answer here.]*
+
+---
+
+**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 4, 2027.

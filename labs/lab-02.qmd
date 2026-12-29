@@ -1,10 +1,300 @@
 ---
-title: "Lab 2: Tidy Data and Data Transformations"
+title: "Lab 2: Tidy Data and Transformations"
 subtitle: "PSTAT 100 — Winter 2027"
 ---
 
-::: callout-note
-Download the PDF below and work through the exercises in RStudio.
-:::
+```{=html}
+<a href="lab-02.Rmd" download="lab-02.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 2 Rmd</a>
+```
 
-<a href="lab2/lab2.pdf" class="btn btn-primary" target="_blank">Download Lab 2 PDF</a>
+## Objectives
+
+By the end of this lab you will be able to:
+
+- State the three principles of tidy data
+- Reshape data between wide and long format using `pivot_longer()` and `pivot_wider()`
+- Use the five core `dplyr` verbs: `filter()`, `select()`, `mutate()`, `arrange()`, `summarize()`
+- Chain operations with the pipe `|>`
+- Compute grouped summaries with `group_by()` + `summarize()`
+
+---
+
+## Setup
+
+We will use the `nycflights13` package, which contains data on all 336,776 flights departing New York City airports in 2013.
+
+```{r, eval=FALSE}
+library(tidyverse)
+library(nycflights13)
+
+# Preview the flights dataset
+glimpse(flights)
+```
+
+The `flights` data frame has 19 variables. Key columns include:
+
+| Column | Description |
+|--------|-------------|
+| `year`, `month`, `day` | Date of departure |
+| `dep_time`, `arr_time` | Actual departure/arrival times (HHMM) |
+| `dep_delay`, `arr_delay` | Departure/arrival delays in minutes |
+| `carrier` | Two-letter airline code |
+| `origin`, `dest` | Origin and destination airport codes |
+| `air_time` | Minutes in the air |
+| `distance` | Miles between airports |
+
+---
+
+## Tidy Data Principles
+
+A dataset is **tidy** when it satisfies three rules:
+
+1. Each **variable** occupies its own column.
+2. Each **observation** occupies its own row.
+3. Each **value** occupies its own cell.
+
+Tidy data is the assumed input format for all `tidyverse` functions — if your data is not tidy, you will spend time wrestling with the tools rather than doing analysis. The key question to ask is: *what is one observation?*
+
+### Example: untidy data
+
+Consider monthly average departure delays per airline formatted as a wide table:
+
+```
+carrier | Jan | Feb | Mar | Apr | ...
+AA      | 14  | 11  | 8   | 12  | ...
+UA      | 20  | 17  | 15  | 19  | ...
+DL      | 9   | 7   | 11  | 8   | ...
+```
+
+This is **not tidy**: each month is a column rather than a value. Month is a variable, so it should have its own column. The tidy version has one row per carrier-month combination.
+
+---
+
+## Reshaping: `pivot_longer()`
+
+`pivot_longer()` converts a wide table to a long (tidy) table. It stacks multiple columns into two new columns: one for the original column *names* (now a variable) and one for the *values*.
+
+```{r, eval=FALSE}
+# Compute average monthly departure delay per carrier (wide format)
+wide_delays <- flights |>
+  group_by(carrier, month) |>
+  summarize(avg_delay = mean(dep_delay, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = month, values_from = avg_delay,
+              names_prefix = "month_")
+
+wide_delays
+```
+
+```{r, eval=FALSE}
+# Convert back to long (tidy) format
+long_delays <- wide_delays |>
+  pivot_longer(
+    cols      = starts_with("month_"),  # which columns to stack
+    names_to  = "month",                # name for the key column
+    values_to = "avg_delay"             # name for the value column
+  )
+
+long_delays
+```
+
+The arguments to `pivot_longer()`:
+
+- `cols` — a selection of columns to pivot (use `starts_with()`, `ends_with()`, or column ranges).
+- `names_to` — the name you want for the new column that holds the old column names.
+- `values_to` — the name you want for the new column that holds the cell values.
+
+---
+
+## Reshaping: `pivot_wider()`
+
+`pivot_wider()` does the reverse: it spreads a key-value pair in long format out into multiple columns (wide format). This is useful for creating summary tables.
+
+```{r, eval=FALSE}
+# Long summary: mean and median departure delay by origin
+origin_summary_long <- flights |>
+  group_by(origin) |>
+  summarize(
+    mean_delay   = mean(dep_delay, na.rm = TRUE),
+    median_delay = median(dep_delay, na.rm = TRUE)
+  ) |>
+  pivot_longer(cols = -origin,
+               names_to  = "statistic",
+               values_to = "minutes")
+
+origin_summary_long
+```
+
+```{r, eval=FALSE}
+# Pivot back to wide for a readable table
+origin_summary_long |>
+  pivot_wider(names_from = "origin", values_from = "minutes")
+```
+
+---
+
+## The Pipe `|>`
+
+The native pipe `|>` (R 4.1+) passes the output of one expression as the first argument of the next. This lets you read a sequence of operations from left to right instead of nesting function calls.
+
+Without the pipe:
+
+```{r, eval=FALSE}
+# Nested calls — read from inside out
+arrange(select(filter(flights, carrier == "AA"), dep_delay, arr_delay), dep_delay)
+```
+
+With the pipe:
+
+```{r, eval=FALSE}
+# Chained calls — read top to bottom
+flights |>
+  filter(carrier == "AA") |>
+  select(dep_delay, arr_delay) |>
+  arrange(dep_delay)
+```
+
+The piped version is easier to read and debug step-by-step.
+
+---
+
+## `dplyr` Verbs
+
+### `filter()` — keep rows matching a condition
+
+```{r, eval=FALSE}
+# Flights departing from JFK
+jfk_flights <- flights |> filter(origin == "JFK")
+nrow(jfk_flights)
+
+# Flights with departure delays over 2 hours (120 minutes)
+long_delays <- flights |> filter(dep_delay > 120)
+
+# Multiple conditions: JFK AND departure delay over 30 min
+flights |> filter(origin == "JFK", dep_delay > 30)
+```
+
+Use `==` for equality, `!=` for not-equal, `>`, `<`, `>=`, `<=` for comparisons, and `&` / `|` for AND / OR (or just separate conditions with a comma for AND).
+
+### `select()` — keep or drop columns
+
+```{r, eval=FALSE}
+# Keep only a few columns
+flights |> select(year, month, day, carrier, dep_delay, arr_delay)
+
+# Drop specific columns
+flights |> select(-year, -month, -day)
+
+# Select columns whose names start with "dep"
+flights |> select(starts_with("dep"))
+```
+
+### `mutate()` — create or modify columns
+
+```{r, eval=FALSE}
+# Add a column: total delay = departure delay + arrival delay
+flights |>
+  mutate(total_delay = dep_delay + arr_delay) |>
+  select(carrier, dep_delay, arr_delay, total_delay) |>
+  head()
+```
+
+```{r, eval=FALSE}
+# Convert air_time from minutes to hours
+flights |>
+  mutate(air_hours = air_time / 60) |>
+  select(carrier, air_time, air_hours) |>
+  head()
+```
+
+### `arrange()` — sort rows
+
+```{r, eval=FALSE}
+# Flights sorted by departure delay (ascending: least delayed first)
+flights |> arrange(dep_delay) |> select(carrier, dep_delay) |> head()
+
+# Most-delayed flights first (descending)
+flights |> arrange(desc(dep_delay)) |> select(carrier, dep_delay) |> head()
+```
+
+### `summarize()` — reduce rows to summary statistics
+
+```{r, eval=FALSE}
+# Overall summary statistics
+flights |>
+  summarize(
+    n_flights    = n(),
+    mean_delay   = mean(dep_delay, na.rm = TRUE),
+    median_delay = median(dep_delay, na.rm = TRUE),
+    max_delay    = max(dep_delay, na.rm = TRUE)
+  )
+```
+
+The `na.rm = TRUE` argument tells `mean()` and similar functions to ignore missing values (`NA`). Without it, any `NA` in the column will cause the result to be `NA`.
+
+---
+
+## Grouped Operations: `group_by()` + `summarize()`
+
+Combining `group_by()` with `summarize()` computes summaries separately for each group. This is one of the most common patterns in data analysis.
+
+```{r, eval=FALSE}
+# Average departure delay by airline carrier
+flights |>
+  group_by(carrier) |>
+  summarize(
+    n_flights  = n(),
+    avg_delay  = mean(dep_delay, na.rm = TRUE),
+    pct_late   = mean(dep_delay > 15, na.rm = TRUE) * 100
+  ) |>
+  arrange(desc(avg_delay))
+```
+
+Here `mean(dep_delay > 15, na.rm = TRUE)` works because `dep_delay > 15` produces `TRUE`/`FALSE` values, and `mean()` on a logical vector gives the proportion of `TRUE`s.
+
+```{r, eval=FALSE}
+# Average delay by origin airport AND month
+flights |>
+  group_by(origin, month) |>
+  summarize(avg_dep_delay = mean(dep_delay, na.rm = TRUE), .groups = "drop") |>
+  arrange(origin, month)
+```
+
+Always add `.groups = "drop"` (or call `ungroup()` afterwards) to avoid accidentally carrying the grouping into later operations.
+
+---
+
+## A Complete Pipeline
+
+Here is a realistic pipeline combining multiple verbs:
+
+```{r, eval=FALSE}
+# Top 5 destinations from JFK by number of flights,
+# with average arrival delay for each
+flights |>
+  filter(origin == "JFK") |>
+  group_by(dest) |>
+  summarize(
+    n_flights    = n(),
+    avg_arr_delay = mean(arr_delay, na.rm = TRUE)
+  ) |>
+  arrange(desc(n_flights)) |>
+  slice_head(n = 5)
+```
+
+---
+
+## Your Turn
+
+Work through the following exercises in your downloaded Rmd file.
+
+**Exercise 1.** Filter the `flights` dataset to keep only flights that **departed from JFK** airport. How many such flights are there? Then further filter to JFK flights with a departure delay greater than 60 minutes. Report both counts in a sentence.
+
+**Exercise 2.** Compute the average departure delay (`dep_delay`) for each airline carrier (`carrier`). Which carrier had the highest average departure delay? Which had the lowest? Arrange your result table from highest to lowest average delay.
+
+**Exercise 3.** Use `mutate()` to add a new column called `speed_mph` that computes the average speed of each flight in miles per hour (distance divided by air time in hours). Then find the five fastest flights using `arrange()` and `slice_head()`. Report the carrier and destination of the fastest flight.
+
+**Exercise 4.** Create a wide summary table showing the average departure delay by **month** (rows) and **origin airport** (columns). Start from the `flights` data, use `group_by()` + `summarize()` to get monthly averages per origin, then use `pivot_wider()` to reshape so that each origin airport becomes its own column. Round values to one decimal place using `round()`.
+
+---
+
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 14, 2027.

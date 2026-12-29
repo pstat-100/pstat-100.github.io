@@ -38,17 +38,17 @@ The official syllabus can be found [here](https://docs.google.com/document/d/1Zh
     <p class="info-card-value">
       Amelia Edwards<br><a href="mailto:amelia_edwards@ucsb.edu">amelia_edwards@ucsb.edu</a><br><br>
       Yuting Ma<br><a href="mailto:yutingma@ucsb.edu">yutingma@ucsb.edu</a><br><br>
-      Bingjiang Xia<br><a href="mailto:bxia@ucsb.edu">bxia@ucsb.edu</a>
+      Abhijit Brahme<br><a href="mailto:abhijitbrahme@ucsb.edu">abhijitbrahme@ucsb.edu</a>
     </p>
   </div>
   <div class="info-card">
     <div class="info-card-label">Discussion Sections</div>
     <p class="info-card-value">
-      Wed 9:00–9:50 AM · PHELP 1518<br>
-      Wed 10:00–10:50 AM · PHELP 1517<br>
-      Wed 11:00–11:50 AM · PHELP 1518<br>
-      Wed 12:00–12:50 PM · SSMS 1007<br>
-      Wed 1:00–1:50 PM · SSMS 1304
+      Wed 9:00–9:50 AM · PHELP 1518 · Amelia Edwards<br>
+      Wed 10:00–10:50 AM · PHELP 1517 · Amelia Edwards<br>
+      Wed 11:00–11:50 AM · PHELP 1518 · Yuting Ma<br>
+      Wed 12:00–12:50 PM · SSMS 1007 · Yuting Ma<br>
+      Wed 1:00–1:50 PM · SSMS 1304 · Abhijit Brahme
     </p>
   </div>
 </div>
@@ -63,18 +63,16 @@ Overview of data science key concepts and the use of tools for data retrieval, a
 - **R** version 4.4.0 or higher
 - **RStudio** version 2024.04.02 or higher
 
-## Learning Objectives
 
-By the end of this course, students will be able to:
 
 ## Grading
 
 | Component | Weight | Notes |
 |:---|:---|:---|
-| Homework | 40% | 4 assignments |
-| Quizzes | 10% | Lowest score dropped |
-| Labs | 15% | 8 assignments |
-| Midterm | 15% | Week 6, closed book |
+| Homework | 30% | 4 assignments |
+| Quizzes | 20% | Lowest score dropped |
+| Labs | 10% | 8 assignments |
+| Midterm | 20% | Week 6, closed book |
 | Final Exam | 20% | Cumulative |
 
 ### Homework
@@ -89,15 +87,15 @@ There will be four in-person quizzes. Please refer to the schedule for quiz date
 
 ### Labs
 
-There will be 8 lab assignments. Labs will take place at your designated discussion section time and are submitted through Gradescope.
+There will be 8 lab assignments. Labs will take place at your designated discussion section time and are submitted through Gradescope. Labs are due by 11:59 PM on the day of your section.
 
 ### Midterm
 
-A midterm will take place in class during Week 6. The midterm is closed book; a formula sheet will be provided.
+A midterm will take place in class on **Tuesday, February 9^th^** during lecture. The midterm is closed book; a formula sheet will be provided.
 
 ### Final Exam
 
-The final exam will take place on **Monday, March 15th from 12:00–3:00 PM**. The exam is cumulative and closed book; a formula sheet will be provided.
+The final exam will take place on **Thursday, March 11^th^** during lecture. The exam is cumulative and closed book; a formula sheet will be provided.
 
 ## Platforms
 

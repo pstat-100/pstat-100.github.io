@@ -2608,7 +2608,7 @@
     "href": "slides/22_transform/slides-transform.html#simple-probability-review-1",
     "title": "Dataframe Transformations",
     "section": "Simple probability review",
-    "text": "Simple probability review\n\nundev |&gt; filter(random_filter)\n\n# A tibble: 10 × 10\n   country         total_pop urban_pct_pop pop_under5 pop_15to64 pop_over65\n   &lt;chr&gt;               &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;\n 1 Gabon                 2.2          89.7        0.3        1.3        0.1\n 2 Grenada               0.1          36.4        0          0.1        0  \n 3 Ireland               4.9          63.4        0.3        3.2        0.7\n 4 Lesotho               2.1          28.6        0.3        1.3        0.1\n 5 Luxembourg            0.6          91.2        0          0.4        0.1\n 6 North Macedonia       2.1          58.2        0.1        1.4        0.3\n 7 South Africa         58.6          66.9        5.8       38.4        3.2\n 8 Sri Lanka            21.3          18.6        1.7       13.9        2.3\n 9 Switzerland           8.6          73.8        0.4        5.7        1.6\n10 Viet Nam             96.5          36.6        7.9       66.8        7.3\n# ℹ 4 more variables: gender_inequality &lt;dbl&gt;, parliament_pct_women &lt;dbl&gt;,\n#   labor_participation_women &lt;dbl&gt;, labor_participation_men &lt;dbl&gt;"
+    "text": "Simple probability review\n\nundev |&gt; filter(random_filter)\n\n# A tibble: 11 × 10\n   country         total_pop urban_pct_pop pop_under5 pop_15to64 pop_over65\n   &lt;chr&gt;               &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;\n 1 Bahrain               1.6          89.4        0.1        1.3        0  \n 2 Djibouti              1            77.9        0.1        0.6        0  \n 3 Ecuador              17.4          64          1.7       11.3        1.3\n 4 Germany              83.5          77.4        4         54         18  \n 5 Ireland               4.9          63.4        0.3        3.2        0.7\n 6 Malta                 0.4          94.7        0          0.3        0.1\n 7 North Macedonia       2.1          58.2        0.1        1.4        0.3\n 8 Norway                5.4          82.6        0.3        3.5        0.9\n 9 Sierra Leone          7.8          42.5        1.1        4.4        0.2\n10 Slovakia              5.5          53.7        0.3        3.7        0.9\n11 Tajikistan            9.3          27.3        1.3        5.6        0.3\n# ℹ 4 more variables: gender_inequality &lt;dbl&gt;, parliament_pct_women &lt;dbl&gt;,\n#   labor_participation_women &lt;dbl&gt;, labor_participation_men &lt;dbl&gt;"
   },
   {
     "objectID": "slides/22_transform/slides-transform.html#logical-comparisons---filtering",
@@ -2828,11 +2828,11 @@
     "text": "Welcome to PSTAT 100!\n\nSyllabus\nData Science Life Cycle\nData and Story-telling"
   },
   {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#people",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#people",
+    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#instructional-team",
+    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#instructional-team",
     "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "People",
-    "text": "People\n\nInstructor: Annie Adams\n\n\n\nTeaching Assistant: Amelia Edwards\nTeaching Assistant: Yuting Ma\nTeaching Assistant: Bingjiang Xia"
+    "section": "Instructional Team",
+    "text": "Instructional Team\n\nInstructor: Annie Adams\n\n\n\nTeaching Assistant: Amelia Edwards\nTeaching Assistant: Yuting Ma\nTeaching Assistant: Bingjiang Xia"
   },
   {
     "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments",
@@ -2840,6 +2840,13 @@
     "title": "Lecture 1:Course Overview & Data Science Life Cycle",
     "section": "Assessments",
     "text": "Assessments\n\n\n\nComponent\nWeight\n\n\n\n\nHomework\n40%\n\n\nQuizzes\n20%\n\n\nMidterm\n20%\n\n\nFinal Exam\n20%"
+  },
+  {
+    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-homework",
+    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-homework",
+    "title": "Lecture 1:Course Overview & Data Science Life Cycle",
+    "section": "Assessments: Homework",
+    "text": "Assessments: Homework\n\nHomework (4 assignments, 40% final grade weight)\n\nApplications of course ideas and lab skills to analysis of real data sets\n4 assignments, released/due ~biweekly\nLate submissions accepted up to 3 days late with 10% deduction per day. No points beyond 72 hours after the deadline."
   },
   {
     "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#homework-case-studies-a-preview",
@@ -2891,13 +2898,6 @@
     "text": "Assessments: Exams\n\nIn-person, closed-book exams (20+20 = 40% final grade weight)\n\nExams emphasize conceptual understanding, decision-making, and data science principles (not extended mathematical calculation).\nQuestions can come from lecture slides and homework assignments.\nMidterm (20%): Week 6, in class. Formula sheet provided.\nFinal (20%): Tuesday, March 11th, 12:30–1:45 PM, in class. Cumulative. Formula sheet provided."
   },
   {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-exams-1",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-exams-1",
-    "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "Assessments: Exams",
-    "text": "Assessments: Exams\nMidterm: Fall 25\n\n\n\nFinal: Fall 25"
-  },
-  {
     "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-quizzes",
     "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-quizzes",
     "title": "Lecture 1:Course Overview & Data Science Life Cycle",
@@ -2919,11 +2919,11 @@
     "text": "AI policy\nPermitted uses:\n\nHelping understand statistical concepts or mathematical formulas\nDebugging your own code (asking why an error occurred)\nClarifying course material or lecture concepts\n\n\nNot permitted:\n\nHaving AI write or complete assignments for you\nGenerating code solutions or solving homework/exam problems\nUsing AI output without understanding what it does\n\n\n\nViolations will result in a lower score on the assignment."
   },
   {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#tentative-schedule",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#tentative-schedule",
+    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#platforms",
+    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#platforms",
     "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "Tentative schedule",
-    "text": "Tentative schedule\n\nWeek 1-2: the Tidy data standard and tidyverse\nWeek 3-4: Sampling, study design and missingness.\nWeek 5: Data visualization\nWeek 6: Uncertainty Quantification\nWeek 8-10: Linear regression, logistic regression, data privacy, principal component analysis and parallel computing."
+    "section": "Platforms",
+    "text": "Platforms\n\nCanvas — Grades, announcements, and file/resource distribution\nCourse Website — Schedule, lecture slides, homework, and resources\nGradescope — Submitting assignments and viewing feedback"
   },
   {
     "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#scope",
@@ -3138,7 +3138,139 @@
     "href": "labs/lab-07.html",
     "title": "Lab 7: Bootstrapping",
     "section": "",
-    "text": "Note\n\n\n\nOpen the interactive lab below in your browser.\n\n\nOpen Lab 7",
+    "text": "Download Lab 7 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#objectives",
+    "href": "labs/lab-07.html#objectives",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nExplain the bootstrap idea and when to use it\nImplement a bootstrap loop in R using replicate()\nConstruct a bootstrap confidence interval using the percentile method\nCompare bootstrap CIs to classical normal-theory CIs\nApply bootstrapping to statistics other than the mean (e.g., median)",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#review-sampling-distributions",
+    "href": "labs/lab-07.html#review-sampling-distributions",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Review: Sampling Distributions",
+    "text": "Review: Sampling Distributions\nRecall from Lab 3 that a sampling distribution is the distribution of a statistic (like \\(\\bar{x}\\)) over all possible samples of a given size. In an ideal world we could draw thousands of samples from the population to estimate this distribution. In practice, we have only one sample.\nThe Central Limit Theorem (CLT) tells us that for large \\(n\\), the sampling distribution of \\(\\bar{x}\\) is approximately:\n\\[\\bar{x} \\sim N\\!\\left(\\mu, \\frac{\\sigma^2}{n}\\right)\\]\nThis lets us build a confidence interval:\n\\[\\bar{x} \\pm z_{\\alpha/2} \\cdot \\frac{s}{\\sqrt{n}}\\]\nBut the CLT approach has limitations:\n\nIt requires a large enough sample.\nIt is designed for the mean. Other statistics (median, correlation, ratio) don’t have such clean formulas.\nIf the population is heavily skewed or has heavy tails, the CLT approximation may be poor at small \\(n\\).\n\nThe bootstrap solves these problems.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#the-bootstrap-idea",
+    "href": "labs/lab-07.html#the-bootstrap-idea",
+    "title": "Lab 7: Bootstrapping",
+    "section": "The Bootstrap Idea",
+    "text": "The Bootstrap Idea\nThe key insight: treat your sample as a stand-in for the population and repeatedly resample from it.\nAlgorithm:\n\nStart with your observed sample \\(x_1, \\ldots, x_n\\).\nDraw a bootstrap sample: \\(n\\) observations sampled with replacement from your data.\nCompute the statistic of interest on the bootstrap sample. Call it \\(\\hat{\\theta}^*\\).\nRepeat steps 2–3 a large number of times \\(B\\) (typically 1000–10000).\nThe distribution of the \\(B\\) bootstrap statistics approximates the sampling distribution of \\(\\hat{\\theta}\\).\n\nThe crucial phrase is with replacement: because we sample with replacement, the bootstrap sample may contain repeats of some observations and omit others entirely, mimicking the variability of a new sample from the population.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#setup",
+    "href": "labs/lab-07.html#setup",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Setup",
+    "text": "Setup\nWe will use the penguins dataset from palmerpenguins. Let’s focus on Gentoo penguin flipper lengths.\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\n# Extract Gentoo flipper lengths (drop NAs)\ngentoo &lt;- penguins |&gt;\n  filter(species == \"Gentoo\") |&gt;\n  drop_na(flipper_length_mm) |&gt;\n  pull(flipper_length_mm)\n\nn    &lt;- length(gentoo)\nx_bar &lt;- mean(gentoo)\nx_med &lt;- median(gentoo)\n\ncat(\"n =\", n, \"\\n\")\ncat(\"Sample mean:  \", x_bar, \"mm\\n\")\ncat(\"Sample median:\", x_med, \"mm\\n\")",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#bootstrap-the-mean",
+    "href": "labs/lab-07.html#bootstrap-the-mean",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Bootstrap the Mean",
+    "text": "Bootstrap the Mean\n\nset.seed(100)\nB &lt;- 5000\n\n# Bootstrap distribution of the mean\nboot_means &lt;- replicate(B, {\n  boot_sample &lt;- sample(gentoo, size = n, replace = TRUE)\n  mean(boot_sample)\n})\n\n# Summary of bootstrap distribution\nsummary(boot_means)\nsd(boot_means)   # bootstrap estimate of the standard error\n\n\n# Plot the bootstrap distribution\ntibble(boot_mean = boot_means) |&gt;\n  ggplot(aes(x = boot_mean)) +\n  geom_histogram(bins = 50, fill = \"steelblue\", color = \"white\", alpha = 0.8) +\n  geom_vline(xintercept = x_bar, color = \"red\", linewidth = 1) +\n  labs(x = \"Bootstrap Sample Mean (mm)\",\n       y = \"Count\",\n       title = \"Bootstrap Distribution of the Mean — Gentoo Flipper Length\",\n       subtitle = \"Red line = observed sample mean\") +\n  theme_minimal()\n\nThe bootstrap distribution is approximately bell-shaped and centered near the sample mean — consistent with what the CLT predicts.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#bootstrap-confidence-interval-percentile-method",
+    "href": "labs/lab-07.html#bootstrap-confidence-interval-percentile-method",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Bootstrap Confidence Interval: Percentile Method",
+    "text": "Bootstrap Confidence Interval: Percentile Method\nThe simplest bootstrap CI uses the percentiles of the bootstrap distribution. A 95% CI is the interval from the 2.5th to the 97.5th percentile of the bootstrap statistics:\n\nboot_ci_mean &lt;- quantile(boot_means, probs = c(0.025, 0.975))\nboot_ci_mean\n\nThis interval contains the middle 95% of bootstrap means — values of the mean that are “plausible” given the data.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#comparison-to-normal-ci",
+    "href": "labs/lab-07.html#comparison-to-normal-ci",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Comparison to Normal CI",
+    "text": "Comparison to Normal CI\nThe classical 95% CI using the \\(t\\)-distribution:\n\nt_ci &lt;- t.test(gentoo)$conf.int\ncat(\"Bootstrap 95% CI: [\", round(boot_ci_mean[1], 2), \",\",\n    round(boot_ci_mean[2], 2), \"]\\n\")\ncat(\"t-interval 95% CI: [\", round(t_ci[1], 2), \",\",\n    round(t_ci[2], 2), \"]\\n\")\n\nFor large samples with roughly normal data, the two methods give nearly identical intervals. The bootstrap becomes more valuable when:\n\nThe sample is small and the distribution is skewed.\nYou want a CI for a statistic other than the mean.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#bootstrap-the-median",
+    "href": "labs/lab-07.html#bootstrap-the-median",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Bootstrap the Median",
+    "text": "Bootstrap the Median\nThe CLT doesn’t directly give us a simple CI for the median. The bootstrap handles it effortlessly:\n\nboot_medians &lt;- replicate(B, {\n  boot_sample &lt;- sample(gentoo, size = n, replace = TRUE)\n  median(boot_sample)\n})\n\nboot_ci_median &lt;- quantile(boot_medians, probs = c(0.025, 0.975))\n\ncat(\"Sample median:\", x_med, \"mm\\n\")\ncat(\"Bootstrap 95% CI for median: [\",\n    round(boot_ci_median[1], 2), \",\",\n    round(boot_ci_median[2], 2), \"]\\n\")\n\n\n# Compare bootstrap distributions of mean and median\nbind_rows(\n  tibble(stat = \"Mean\",   value = boot_means),\n  tibble(stat = \"Median\", value = boot_medians)\n) |&gt;\n  ggplot(aes(x = value, fill = stat)) +\n  geom_density(alpha = 0.5) +\n  scale_fill_viridis_d() +\n  labs(x = \"Value (mm)\", y = \"Density\",\n       title = \"Bootstrap Distributions: Mean vs. Median\") +\n  theme_minimal()\n\nNotice that the bootstrap distribution of the median may be slightly more discrete/jagged than the mean, especially in smaller samples. This is because the median can only take values actually present in the data.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#effect-of-number-of-bootstrap-replicates",
+    "href": "labs/lab-07.html#effect-of-number-of-bootstrap-replicates",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Effect of Number of Bootstrap Replicates",
+    "text": "Effect of Number of Bootstrap Replicates\nHow many bootstrap replicates do you need? In general, \\(B = 1000\\) is a minimum and \\(B = 5000\\)–\\(10000\\) gives stable intervals.\n\n# Compare CI width for different B\nci_width &lt;- sapply(c(100, 500, 1000, 5000, 10000), function(b) {\n  bm &lt;- replicate(b, mean(sample(gentoo, size = n, replace = TRUE)))\n  q  &lt;- quantile(bm, probs = c(0.025, 0.975))\n  q[2] - q[1]\n})\n\ntibble(B = c(100, 500, 1000, 5000, 10000), ci_width = ci_width) |&gt;\n  ggplot(aes(x = B, y = ci_width)) +\n  geom_line(color = \"steelblue\") +\n  geom_point(size = 3, color = \"steelblue\") +\n  scale_x_log10() +\n  labs(x = \"Number of bootstrap replicates (log scale)\",\n       y = \"CI width (mm)\",\n       title = \"Bootstrap CI Width vs. B\") +\n  theme_minimal()\n\nThe CI width stabilizes once \\(B\\) is large enough. The remaining variation with \\(B = 10000\\) reflects genuine sampling variability, not Monte Carlo error.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#bootstrap-standard-error",
+    "href": "labs/lab-07.html#bootstrap-standard-error",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Bootstrap Standard Error",
+    "text": "Bootstrap Standard Error\nThe standard deviation of the bootstrap distribution is an estimate of the standard error of the statistic. For the mean:\n\nse_boot    &lt;- sd(boot_means)\nse_formula &lt;- sd(gentoo) / sqrt(n)   # classical formula\n\ncat(\"Bootstrap SE:  \", round(se_boot, 4), \"\\n\")\ncat(\"Formula SE:    \", round(se_formula, 4), \"\\n\")\n\nFor the median there is no equally simple formula, so the bootstrap SE is especially useful:\n\ncat(\"Bootstrap SE of median:\", round(sd(boot_medians), 4), \"\\n\")",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 7"
+    ]
+  },
+  {
+    "objectID": "labs/lab-07.html#your-turn",
+    "href": "labs/lab-07.html#your-turn",
+    "title": "Lab 7: Bootstrapping",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Using the Adelie penguin bill_length_mm values (filter and pull() as above), draw \\(B = 4000\\) bootstrap samples of size \\(n\\). Plot the bootstrap distribution of the sample mean and report the bootstrap estimate of the standard error. How does it compare to \\(s / \\sqrt{n}\\)?\nExercise 2. Construct a 95% bootstrap confidence interval for the median bill length of Adelie penguins using the percentile method. Interpret the interval in context: what does it tell you about the median bill length in the population of Adelie penguins?\nExercise 3. Compute both the 95% bootstrap percentile CI and the 95% \\(t\\)-interval (use t.test()) for the mean bill length of Adelie penguins. Display both intervals and comment on how similar or different they are. Under what conditions would you expect larger differences between the two approaches?\nExercise 4. Bootstrap the standard deviation of bill length for Adelie penguins (use sd() in your replicate() call). Report the bootstrap distribution’s mean and standard deviation, and construct a 90% confidence interval for the population standard deviation. There is no simple closed-form CI for the SD, so this is a case where bootstrapping is especially valuable — comment on why.\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 25, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3148,9 +3280,117 @@
   {
     "objectID": "labs/lab-05.html",
     "href": "labs/lab-05.html",
-    "title": "Lab 5: Kernel Methods",
+    "title": "Lab 5: Density Estimation and Smoothing",
     "section": "",
-    "text": "Note\n\n\n\nOpen the interactive lab below in your browser.\n\n\nOpen Lab 5",
+    "text": "Download Lab 5 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#objectives",
+    "href": "labs/lab-05.html#objectives",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nCreate and interpret histograms and understand the effect of bin width\nExplain kernel density estimation conceptually\nUse geom_density() and control the bandwidth parameter\nOverlay density curves on histograms\nCompare distributions across groups using filled density plots",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#setup",
+    "href": "labs/lab-05.html#setup",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Setup",
+    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\n# Preview the data\nglimpse(penguins)\n\nThe palmerpenguins package contains body measurements for 344 penguins from three species (Adelie, Chinstrap, Gentoo) collected at Palmer Station, Antarctica. Key numeric variables include bill_length_mm, bill_depth_mm, flipper_length_mm, and body_mass_g. We will focus on flipper_length_mm (flipper length in millimeters).",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#histograms",
+    "href": "labs/lab-05.html#histograms",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Histograms",
+    "text": "Histograms\nA histogram divides the range of a variable into bins and displays the count (or proportion) of observations falling in each bin. It is the simplest way to visualize the distribution of a numeric variable.\n\nBasic histogram\n\npenguins |&gt;\n  drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_histogram(bins = 30, fill = \"steelblue\", color = \"white\") +\n  labs(x = \"Flipper Length (mm)\", y = \"Count\",\n       title = \"Distribution of Flipper Length\") +\n  theme_minimal()\n\n\n\nEffect of bin width\nThe bins argument (number of bins) or binwidth argument dramatically affects what you see. Too few bins hide detail; too many bins create spurious spikes.\n\n# Very few bins — over-smoothed\np1 &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_histogram(bins = 5, fill = \"steelblue\", color = \"white\") +\n  labs(title = \"bins = 5\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\n# Moderate bins\np2 &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_histogram(bins = 20, fill = \"steelblue\", color = \"white\") +\n  labs(title = \"bins = 20\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\n# Many bins — under-smoothed\np3 &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_histogram(bins = 60, fill = \"steelblue\", color = \"white\") +\n  labs(title = \"bins = 60\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\nlibrary(patchwork)\np1 + p2 + p3\n\nNotice that with bins = 5 the bimodal structure of the distribution is hidden, while bins = 60 creates a jagged appearance. The middle choice reveals the underlying shape most clearly.\nRule of thumb: Start with Sturges’ rule (\\(k \\approx 1 + \\log_2 n\\)) or Scott’s rule, then adjust visually.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#kernel-density-estimation",
+    "href": "labs/lab-05.html#kernel-density-estimation",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Kernel Density Estimation",
+    "text": "Kernel Density Estimation\nA kernel density estimate (KDE) is a smooth, continuous approximation to the underlying probability density of a variable. Instead of placing data into bins, it places a small “bump” (kernel) centered at each data point and sums them up.\nThe KDE at point \\(x\\) is:\n\\[\\hat{f}(x) = \\frac{1}{nh} \\sum_{i=1}^{n} K\\!\\left(\\frac{x - x_i}{h}\\right)\\]\nwhere:\n\n\\(n\\) is the sample size\n\\(h\\) is the bandwidth (the smoothing parameter)\n\\(K(\\cdot)\\) is the kernel function (usually a Gaussian: \\(K(u) = \\frac{1}{\\sqrt{2\\pi}} e^{-u^2/2}\\))\n\n\nBasic KDE with geom_density()\n\npenguins |&gt;\n  drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_density(fill = \"steelblue\", alpha = 0.4) +\n  labs(x = \"Flipper Length (mm)\", y = \"Density\",\n       title = \"KDE of Flipper Length\") +\n  theme_minimal()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#bandwidth-selection",
+    "href": "labs/lab-05.html#bandwidth-selection",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Bandwidth Selection",
+    "text": "Bandwidth Selection\nThe bandwidth \\(h\\) controls how smooth the estimate is:\n\nSmall \\(h\\): Each kernel is narrow; the estimate is spiky and over-fits the data (high variance, low bias).\nLarge \\(h\\): Each kernel is wide; the estimate is too smooth and misses real features (low variance, high bias).\n\nThis is a classic bias-variance tradeoff.\n\n# Small bandwidth — spiky (undersmoothed)\np_small &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_density(bw = 1, fill = \"tomato\", alpha = 0.4) +\n  labs(title = \"bw = 1 (undersmoothed)\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\n# Default bandwidth (Silverman's rule-of-thumb)\np_default &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_density(fill = \"steelblue\", alpha = 0.4) +\n  labs(title = \"Default bandwidth\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\n# Large bandwidth — oversmoothed\np_large &lt;- penguins |&gt; drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_density(bw = 20, fill = \"seagreen\", alpha = 0.4) +\n  labs(title = \"bw = 20 (oversmoothed)\", x = \"Flipper Length (mm)\") +\n  theme_minimal()\n\np_small + p_default + p_large\n\nggplot2 defaults to Silverman’s rule-of-thumb:\n\\[h = 0.9 \\cdot \\min(s, \\text{IQR}/1.34) \\cdot n^{-1/5}\\]\nThis provides a reasonable balance for unimodal, roughly normal distributions, but may over-smooth multimodal data.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#overlaying-a-density-curve-on-a-histogram",
+    "href": "labs/lab-05.html#overlaying-a-density-curve-on-a-histogram",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Overlaying a Density Curve on a Histogram",
+    "text": "Overlaying a Density Curve on a Histogram\nTo overlay a KDE on a histogram, the histogram must use aes(y = after_stat(density)) so both are on the same (density) scale:\n\npenguins |&gt;\n  drop_na(flipper_length_mm) |&gt;\n  ggplot(aes(x = flipper_length_mm)) +\n  geom_histogram(aes(y = after_stat(density)),\n                 bins = 25, fill = \"steelblue\", color = \"white\", alpha = 0.6) +\n  geom_density(color = \"red\", linewidth = 1) +\n  labs(x = \"Flipper Length (mm)\", y = \"Density\",\n       title = \"Flipper Length: Histogram + KDE Overlay\") +\n  theme_minimal()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#comparing-distributions-across-groups",
+    "href": "labs/lab-05.html#comparing-distributions-across-groups",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Comparing Distributions Across Groups",
+    "text": "Comparing Distributions Across Groups\nOne of the most powerful uses of density plots is comparing multiple distributions on the same axes. Use fill = Species (or color = Species) in aes() to separate groups.\n\nFilled (overlapping) density plots\n\npenguins |&gt;\n  drop_na(flipper_length_mm, species) |&gt;\n  ggplot(aes(x = flipper_length_mm, fill = species)) +\n  geom_density(alpha = 0.5) +\n  scale_fill_viridis_d(name = \"Species\") +\n  labs(x = \"Flipper Length (mm)\", y = \"Density\",\n       title = \"Flipper Length Distribution by Species\") +\n  theme_minimal()\n\n\n\nStacked density plots (facets)\nFaceting by species separates the panels so they don’t overlap:\n\npenguins |&gt;\n  drop_na(flipper_length_mm, species) |&gt;\n  ggplot(aes(x = flipper_length_mm, fill = species)) +\n  geom_density(alpha = 0.6) +\n  facet_wrap(~ species, ncol = 1) +\n  scale_fill_viridis_d(guide = \"none\") +\n  labs(x = \"Flipper Length (mm)\", y = \"Density\") +\n  theme_minimal()\n\nThe overlapping plot makes it easy to compare centers and spreads directly; the faceted plot makes individual shapes easier to read. Use whichever serves the story you are telling.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#comparing-multiple-variables",
+    "href": "labs/lab-05.html#comparing-multiple-variables",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Comparing Multiple Variables",
+    "text": "Comparing Multiple Variables\nYou can also compare the distributions of multiple numeric variables. First reshape to long format:\n\npenguins |&gt;\n  drop_na() |&gt;\n  select(species, bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g) |&gt;\n  pivot_longer(cols = -species,\n               names_to  = \"variable\",\n               values_to = \"value\") |&gt;\n  ggplot(aes(x = value, fill = species)) +\n  geom_density(alpha = 0.4) +\n  facet_wrap(~ variable, scales = \"free\") +\n  scale_fill_viridis_d(name = \"Species\") +\n  labs(x = NULL, y = \"Density\",\n       title = \"Distribution of Penguin Measurements by Species\") +\n  theme_minimal()\n\nThe scales = \"free\" argument lets each panel have its own x-axis range, which is important when variables have very different units or magnitudes.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 5"
+    ]
+  },
+  {
+    "objectID": "labs/lab-05.html#your-turn",
+    "href": "labs/lab-05.html#your-turn",
+    "title": "Lab 5: Density Estimation and Smoothing",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Using the penguins dataset, create three histograms of body_mass_g using bins = 8, bins = 25, and bins = 60. Arrange them side by side (use patchwork or facet_wrap after pivoting). Which bin count best reveals the shape of the distribution? Justify your answer in 2-3 sentences.\nExercise 2. For bill_length_mm, overlay a KDE curve on a histogram (remember to use after_stat(density) for the y-axis). Try at least two different bandwidth values (bw argument in geom_density()). Which bandwidth reveals the most useful features of the distribution? Briefly explain the bias-variance tradeoff in this context.\nExercise 3. Create a grouped density plot of body_mass_g with fill = species and alpha = 0.5. Describe the differences in body mass distributions across the three species: which species is heaviest on average? Which has the most spread?\nExercise 4. Pick any two numeric variables from the penguins dataset and compare their distributions across the three species using faceted density plots (one panel per species, both variables shown as separate colored densities within each panel). Which variable shows the clearest separation between species? Based on your plot, could you use that variable alone to distinguish species? Explain.\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 11, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3162,7 +3402,127 @@
     "href": "labs/lab-03.html",
     "title": "Lab 3: Sampling Designs and Statistical Bias",
     "section": "",
-    "text": "Note\n\n\n\nDownload the PDF below and work through the exercises in RStudio.\n\n\nDownload Lab 3 PDF",
+    "text": "Download Lab 3 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#objectives",
+    "href": "labs/lab-03.html#objectives",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nDistinguish between a population and a sample\nImplement simple random, systematic, and stratified sampling in R\nExplain selection bias, non-response bias, and measurement bias\nSimulate a sampling distribution using replicate()\nCompare sample statistics to the population parameter",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#setup",
+    "href": "labs/lab-03.html#setup",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Setup",
+    "text": "Setup\nWe will simulate a population dataset and use it to explore sampling methods.\n\nlibrary(tidyverse)\nset.seed(100)   # for reproducibility\n\n# Simulate a population of 5000 students\nN &lt;- 5000\npopulation &lt;- data.frame(\n  id      = 1:N,\n  gpa     = round(rnorm(N, mean = 3.2, sd = 0.5), 2),\n  year    = sample(c(\"Freshman\", \"Sophomore\", \"Junior\", \"Senior\"),\n                   N, replace = TRUE, prob = c(0.3, 0.25, 0.25, 0.2)),\n  major   = sample(c(\"STEM\", \"Humanities\", \"Social Science\", \"Business\"),\n                   N, replace = TRUE, prob = c(0.4, 0.2, 0.25, 0.15)),\n  hours_study = round(rgamma(N, shape = 4, rate = 0.8), 1)\n)\n\n# Clip GPA to [0, 4]\npopulation$gpa &lt;- pmin(pmax(population$gpa, 0), 4)\n\nglimpse(population)\n\nThe population parameter we will try to estimate is the true mean GPA:\n\n(mu &lt;- mean(population$gpa))",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#population-vs.-sample",
+    "href": "labs/lab-03.html#population-vs.-sample",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Population vs. Sample",
+    "text": "Population vs. Sample\nIn statistics, the population is the complete set of all individuals we care about. A sample is a subset of the population that we actually observe. We collect a sample because measuring every individual in the population is usually too costly or impractical.\nWe use statistics (numbers computed from the sample) to estimate parameters (numbers describing the population). For example:\n\nPopulation mean: \\(\\mu = \\frac{1}{N}\\sum_{i=1}^{N} x_i\\) (parameter, usually unknown)\nSample mean: \\(\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\\) (statistic, computed from data)\n\nThe quality of that estimation depends critically on how we draw the sample.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#simple-random-sampling-srs",
+    "href": "labs/lab-03.html#simple-random-sampling-srs",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Simple Random Sampling (SRS)",
+    "text": "Simple Random Sampling (SRS)\nIn simple random sampling, every possible sample of size \\(n\\) from the population has an equal probability of being selected. This is the gold standard for unbiased estimation.\nIn R, sample(x, size, replace = FALSE) draws size elements from vector x without replacement.\n\n# Draw an SRS of size 100 from the population\nn &lt;- 100\nsrs_indices &lt;- sample(1:N, size = n, replace = FALSE)\nsrs_sample  &lt;- population[srs_indices, ]\n\n# Estimate the mean GPA\nx_bar_srs &lt;- mean(srs_sample$gpa)\nx_bar_srs\n\n# Compare to population mean\ncat(\"Population mean:\", mu, \"\\n\")\ncat(\"SRS sample mean:\", x_bar_srs, \"\\n\")\ncat(\"Difference:     \", abs(mu - x_bar_srs), \"\\n\")\n\nEach time you run this code (with a different seed or no seed) you will get a slightly different sample mean. That variability is called sampling variability and is a fundamental feature of statistical inference.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#systematic-sampling",
+    "href": "labs/lab-03.html#systematic-sampling",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Systematic Sampling",
+    "text": "Systematic Sampling\nIn systematic sampling, you select every \\(k\\)-th element from a list of the population, starting from a random starting point. If the population has \\(N\\) units and you want a sample of size \\(n\\), then \\(k = \\lfloor N/n \\rfloor\\).\n\n# Systematic sample of size 100\nn_sys &lt;- 100\nk     &lt;- floor(N / n_sys)   # interval: 50\nstart &lt;- sample(1:k, size = 1)   # random start between 1 and k\n\nsys_indices &lt;- seq(from = start, to = N, by = k)\nsys_sample  &lt;- population[sys_indices, ]\n\ncat(\"Systematic sample size:\", nrow(sys_sample), \"\\n\")\ncat(\"Systematic sample mean GPA:\", mean(sys_sample$gpa), \"\\n\")\n\nSystematic sampling is easy to implement and efficient in the field (e.g., survey every 50th customer who walks in), but it can produce biased results if there is a periodic pattern in the list at the same interval \\(k\\).",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#stratified-sampling",
+    "href": "labs/lab-03.html#stratified-sampling",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Stratified Sampling",
+    "text": "Stratified Sampling\nIn stratified sampling, the population is divided into non-overlapping subgroups called strata. An SRS is then drawn from each stratum. This guarantees representation from every subgroup and can improve precision.\n\n# Stratified sample: proportional allocation by year\n# Total sample size 200; allocate proportionally to stratum size\nstrat_sample &lt;- population |&gt;\n  group_by(year) |&gt;\n  slice_sample(prop = 0.04) |&gt;   # ~4% of each stratum\n  ungroup()\n\n# Check stratum representation\nstrat_sample |&gt; count(year)\n\n# Estimate mean GPA\nmean(strat_sample$gpa)\n\nThe key advantage over SRS is that every stratum is represented in proportion to its size, so estimates for subgroups are also reliable.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#sources-of-bias",
+    "href": "labs/lab-03.html#sources-of-bias",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Sources of Bias",
+    "text": "Sources of Bias\nEven with a well-designed sampling plan, bias can creep in. Here are three common sources:\n\nSelection bias\nSelection bias occurs when the probability of being included in the sample differs systematically across the population. The resulting sample is not representative.\nExample: Surveying students in the library about study habits — students who study more are more likely to be in the library, so the sample overrepresents heavy studiers.\n\n\nNon-response bias\nNon-response bias occurs when individuals who choose not to respond differ systematically from those who do respond.\nExample: An email survey about satisfaction with university services — dissatisfied students may be more motivated to respond, skewing results negative.\n\n\nMeasurement bias\nMeasurement bias occurs when the measurement instrument or process systematically over- or under-measures the true value.\nExample: Asking students to self-report their GPA — some may round up or recall incorrectly, inflating the average.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#sampling-distribution-via-simulation",
+    "href": "labs/lab-03.html#sampling-distribution-via-simulation",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Sampling Distribution via Simulation",
+    "text": "Sampling Distribution via Simulation\nA sampling distribution is the distribution of a sample statistic (like \\(\\bar{x}\\)) over all possible samples of a given size. We rarely observe it in practice, but we can approximate it via simulation.\n\n# Simulate 1000 SRS samples of size 50 and compute mean GPA each time\nB    &lt;- 1000\nn_sim &lt;- 50\n\nsample_means &lt;- replicate(B, {\n  idx &lt;- sample(1:N, size = n_sim, replace = FALSE)\n  mean(population$gpa[idx])\n})\n\n# Summary of the sampling distribution\nsummary(sample_means)\nsd(sample_means)   # this is the standard error of the mean\n\n\n# Plot the sampling distribution\ntibble(xbar = sample_means) |&gt;\n  ggplot(aes(x = xbar)) +\n  geom_histogram(bins = 40, fill = \"steelblue\", color = \"white\") +\n  geom_vline(xintercept = mu, color = \"red\", linewidth = 1) +\n  labs(\n    title = \"Sampling Distribution of the Sample Mean (n = 50)\",\n    subtitle = \"Red line = population mean\",\n    x = expression(bar(x)),\n    y = \"Count\"\n  ) +\n  theme_minimal()\n\nNotice:\n\nThe distribution of sample means is approximately normal (by the Central Limit Theorem), even though the population distribution may not be.\nThe distribution is centered near \\(\\mu\\) — the estimator is unbiased.\nThe spread of the sampling distribution decreases as \\(n\\) increases.\n\n\nStandard error\nThe theoretical standard error of the sample mean is:\n\\[\\text{SE}(\\bar{x}) = \\frac{\\sigma}{\\sqrt{n}}\\]\nwhere \\(\\sigma\\) is the population standard deviation. We can compare this formula to our simulation:\n\nsigma  &lt;- sd(population$gpa)       # population SD\nse_theoretical &lt;- sigma / sqrt(n_sim)\nse_simulated   &lt;- sd(sample_means)\n\ncat(\"Theoretical SE:\", round(se_theoretical, 4), \"\\n\")\ncat(\"Simulated SE:  \", round(se_simulated, 4), \"\\n\")\n\nThey should be very close. Any discrepancy is due to Monte Carlo variability (we used only 1000 simulations).",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#effect-of-sample-size",
+    "href": "labs/lab-03.html#effect-of-sample-size",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Effect of Sample Size",
+    "text": "Effect of Sample Size\nLarger samples give sampling distributions with less spread — estimates are more precise.\n\n# Compare sampling distributions for three sample sizes\nsim_means &lt;- bind_rows(\n  tibble(n = 10,  xbar = replicate(B, mean(sample(population$gpa, 10)))),\n  tibble(n = 50,  xbar = replicate(B, mean(sample(population$gpa, 50)))),\n  tibble(n = 200, xbar = replicate(B, mean(sample(population$gpa, 200))))\n)\n\nsim_means |&gt;\n  mutate(n_label = paste0(\"n = \", n)) |&gt;\n  ggplot(aes(x = xbar, fill = n_label)) +\n  geom_density(alpha = 0.5) +\n  geom_vline(xintercept = mu, color = \"red\", linewidth = 1) +\n  scale_fill_viridis_d() +\n  labs(\n    title = \"Sampling Distributions for Different Sample Sizes\",\n    x     = expression(bar(x)),\n    fill  = \"Sample size\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 3"
+    ]
+  },
+  {
+    "objectID": "labs/lab-03.html#your-turn",
+    "href": "labs/lab-03.html#your-turn",
+    "title": "Lab 3: Sampling Designs and Statistical Bias",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Draw a simple random sample of size 50 from the population data frame. Compute the sample mean GPA and the absolute difference from the population mean \\(\\mu\\). Repeat with a sample of size 200. How does the difference change? Report your findings in one or two sentences.\nExercise 2. Compute the sample mean and population mean of hours_study (weekly study hours), using the same SRS of size 50 you drew in Exercise 1. Then compute the percent error:\n\\[\\text{percent error} = \\frac{|\\bar{x} - \\mu|}{\\mu} \\times 100\\%\\]\nIs the sample mean a good estimate of the population mean for this variable?\nExercise 3. Simulate the sampling distribution of the sample mean GPA using 2000 replicates at sample size \\(n = 30\\). Create a histogram of the sampling distribution, adding a vertical line at \\(\\mu\\). Report the mean and standard deviation of the simulated sampling distribution. How does the simulated standard deviation compare to the theoretical standard error \\(\\sigma / \\sqrt{n}\\)?\nExercise 4. Read each of the following scenarios and identify the primary source of bias (selection bias, non-response bias, or measurement bias). Briefly explain your reasoning in 1-2 sentences.\n\nA researcher estimates average household income by calling landline phone numbers randomly selected from the phonebook.\nAn online poll asks website visitors whether they support a proposed policy. The results are reported as representative of public opinion.\nParticipants in a sleep study are asked to estimate how many hours they slept last night.\n\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 21, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3172,9 +3532,117 @@
   {
     "objectID": "labs/lab-01.html",
     "href": "labs/lab-01.html",
-    "title": "Lab 1: Dataframe Overview with R",
+    "title": "Lab 1: Getting Started with R Markdown",
     "section": "",
-    "text": "Note\n\n\n\nDownload the PDF below and work through the exercises in RStudio.\n\n\nDownload Lab 1 PDF",
+    "text": "Download Lab 1 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#objectives",
+    "href": "labs/lab-01.html#objectives",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nDescribe the structure of an R Markdown (.Rmd) file\nUse code chunk options to control output behavior\nCreate and work with vectors and data frames in R\nWrite formatted text using Markdown syntax\nTypeset mathematical expressions using LaTeX notation\nLoad and use packages with library()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#what-is-r-markdown",
+    "href": "labs/lab-01.html#what-is-r-markdown",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "What is R Markdown?",
+    "text": "What is R Markdown?\nAn R Markdown file (.Rmd) weaves together prose, code, and output into a single reproducible document. When you click Knit, R processes the file from top to bottom: it runs every code chunk and inserts the results directly beneath each chunk, then renders the whole document into your chosen output format (PDF, HTML, or Word).\nThis makes R Markdown ideal for data analysis reports — your narrative, your code, and your results live in one place, so anyone can reproduce your work exactly.\n\nStructure of an Rmd file\nAn Rmd file has three parts:\n\nYAML front matter — the header between --- fences. It sets the title, author, date, and output format.\nMarkdown text — plain prose with lightweight formatting syntax.\nCode chunks — fenced blocks beginning with ```{r} and ending with ```.\n\nA minimal Rmd looks like this:\n---\ntitle: \"My First Report\"\nauthor: \"Your Name\"\ndate: \"January 7, 2027\"\noutput: pdf_document\n---\n\n## Introduction\n\nThis document demonstrates R Markdown.\nThen a code chunk starts with three backticks and {r}, contains R code, and ends with three backticks. Inside the chunk you might write x &lt;- c(1, 2, 3, 4, 5) on one line and mean(x) on the next.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#code-chunk-options",
+    "href": "labs/lab-01.html#code-chunk-options",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Code Chunk Options",
+    "text": "Code Chunk Options\nYou can control how each chunk behaves by adding options inside the curly braces. The most useful options are listed below.\n\n\n\nOption\nValues\nEffect\n\n\n\n\necho\nTRUE / FALSE\nShow or hide the code\n\n\neval\nTRUE / FALSE\nRun or skip the code\n\n\nmessage\nTRUE / FALSE\nShow or suppress messages\n\n\nwarning\nTRUE / FALSE\nShow or suppress warnings\n\n\nfig.height\nnumber (inches)\nHeight of figures\n\n\nfig.width\nnumber (inches)\nWidth of figures\n\n\n\nExample — hide code, show output:\n\n# echo=FALSE hides the chunk; only the output appears below it\nmean(c(10, 20, 30, 40, 50))\n\nExample — suppress a noisy package message:\n\n# message=FALSE keeps the loading banner off the page\nlibrary(tidyverse)\n\nA common pattern in finished reports is echo=FALSE, message=FALSE for every chunk so the reader sees only the narrative and figures. During development you usually want echo=TRUE so you can inspect your code.\nYou can also set global defaults at the top of your document using knitr::opts_chunk$set():\n\nknitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)\n\nThis saves you from repeating options on every single chunk.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#vectors-in-r",
+    "href": "labs/lab-01.html#vectors-in-r",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Vectors in R",
+    "text": "Vectors in R\nA vector is the fundamental data structure in R — an ordered collection of values of the same type. Create one with c() (short for combine).\n\n# Numeric vector\nheights &lt;- c(63, 67, 70, 65, 72)\n\n# Character vector\nnames_vec &lt;- c(\"Alice\", \"Bob\", \"Carol\", \"David\", \"Eva\")\n\n# Logical vector\npassed &lt;- c(TRUE, FALSE, TRUE, TRUE, FALSE)\n\n\nBasic vector operations\nArithmetic on vectors is element-wise: every operation is applied to each element in turn.\n\nheights_cm &lt;- heights * 2.54   # convert inches to centimeters\nheights_cm\n\nSummary statistics:\n\nmean(heights)      # arithmetic mean\nmedian(heights)    # median\nsd(heights)        # standard deviation\nsum(heights)       # sum\nlength(heights)    # number of elements\nrange(heights)     # min and max\n\n\n\nIndexing\nUse square brackets [ ] to extract elements. R uses 1-based indexing — the first element is at index 1, not 0.\n\nheights[1]            # first element: 63\nheights[c(1, 3)]      # first and third: 63, 70\nheights[-2]           # all except the second element\nheights[heights &gt; 66] # elements greater than 66\n\nLogical indexing is especially powerful: heights &gt; 66 creates a logical vector (TRUE/FALSE) and only the TRUE positions are returned.\n\n\nNamed vectors\nAttach labels to elements for more readable indexing:\n\nscores &lt;- c(midterm = 88, final = 91, hw = 95)\nscores[\"final\"]   # access by name: 91\nnames(scores)     # retrieve all names",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#data-frames",
+    "href": "labs/lab-01.html#data-frames",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Data Frames",
+    "text": "Data Frames\nA data frame is a rectangular table where each column is a vector and each row is one observation. It is the standard structure for datasets in R.\n\nCreating a data frame\n\nstudents &lt;- data.frame(\n  name   = c(\"Alice\", \"Bob\", \"Carol\", \"David\"),\n  year   = c(2, 3, 2, 4),\n  gpa    = c(3.8, 3.2, 3.9, 3.5),\n  major  = c(\"PSTAT\", \"CS\", \"PSTAT\", \"Math\")\n)\nstudents\n\n\n\nExploring a data frame\n\nstr(students)     # structure: column types and a preview of values\nhead(students)    # first 6 rows (or fewer if data frame is small)\nnrow(students)    # number of rows\nncol(students)    # number of columns\ndim(students)     # vector: c(rows, columns)\n\nThe output of str() tells you each column’s data type (num for numeric, chr for character, Factor for categorical) and shows the first few values. Always run str() on a new dataset to check that columns loaded with the types you expect.\n\n\nAccessing columns\nUse $ to pull out a single column as a vector:\n\nstudents$gpa               # returns the gpa column as a numeric vector\nmean(students$gpa)         # mean GPA across all students\ntable(students$major)      # frequency table for a categorical column\n\nYou can also use double-bracket notation: students[[\"gpa\"]]. Both are equivalent.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#markdown-formatting",
+    "href": "labs/lab-01.html#markdown-formatting",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Markdown Formatting",
+    "text": "Markdown Formatting\nMarkdown is a lightweight markup language that converts plain text into formatted output. Here is a quick reference:\n\n\n\nSyntax\nRendered output\n\n\n\n\n# Heading 1\nLargest heading\n\n\n## Heading 2\nSecond-level heading\n\n\n### Heading 3\nThird-level heading\n\n\n**bold**\nbold\n\n\n*italic*\nitalic\n\n\n`inline code`\ninline code\n\n\n- item\nbullet list item\n\n\n1. item\nnumbered list item\n\n\n\n\nLists\nAn unordered (bulleted) list:\n- Load the data\n- Explore the data\n- Visualize the data\n- Model the data\nA numbered list:\n1. State the question\n2. Collect data\n3. Analyze\n4. Report conclusions\n\n\nInline code\nSurround text with backticks for inline code: mean(x). Use this whenever you reference an R function, object, or expression inside a sentence. For example: “We computed the mean using mean() and found it to be 67.”",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#mathematical-typesetting",
+    "href": "labs/lab-01.html#mathematical-typesetting",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Mathematical Typesetting",
+    "text": "Mathematical Typesetting\nR Markdown supports LaTeX math notation. Enclose math with single dollar signs for inline math and double dollar signs for display (centered block) math.\n\nInline math\nThe sample mean is \\(\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\\).\nThe standard deviation is \\(s = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\).\n\n\nDisplay math\nThe sample mean centered on its own line:\n\\[\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\\]\nThe probability density function of the normal distribution:\n\\[f(x \\mid \\mu, \\sigma^2) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)\\]\n\n\nUseful LaTeX symbols\n\n\n\nLaTeX\nSymbol\nUse\n\n\n\n\n\\mu\n\\(\\mu\\)\nPopulation mean\n\n\n\\sigma\n\\(\\sigma\\)\nPopulation standard deviation\n\n\n\\bar{x}\n\\(\\bar{x}\\)\nSample mean\n\n\n\\hat{\\beta}\n\\(\\hat{\\beta}\\)\nEstimated coefficient\n\n\n\\sum_{i=1}^{n}\n\\(\\sum_{i=1}^{n}\\)\nSummation\n\n\n\\frac{a}{b}\n\\(\\frac{a}{b}\\)\nFraction\n\n\n\\sqrt{x}\n\\(\\sqrt{x}\\)\nSquare root\n\n\n\\in\n\\(\\in\\)\nElement of\n\n\n\\approx\n\\(\\approx\\)\nApproximately equal",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#loading-packages",
+    "href": "labs/lab-01.html#loading-packages",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Loading Packages",
+    "text": "Loading Packages\nPackages extend R with new functions and datasets. You install a package once with install.packages(\"pkg\"), then load it in every new session with library():\n\n# Load the tidyverse (a collection of data-science packages)\nlibrary(tidyverse)\n\nThe tidyverse bundles together ggplot2 (visualization), dplyr (data manipulation), tidyr (reshaping), readr (file import), and several others. You will use it throughout this course.\nAfter loading, you can call any function from those packages without a prefix. If two packages define a function with the same name (a “conflict”), R will warn you and use the most recently loaded one. You can always be explicit: dplyr::filter().",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 1"
+    ]
+  },
+  {
+    "objectID": "labs/lab-01.html#your-turn",
+    "href": "labs/lab-01.html#your-turn",
+    "title": "Lab 1: Getting Started with R Markdown",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file. Knit after each exercise to verify your output looks correct.\nExercise 1. Add a new code chunk that performs three arithmetic operations of your choice — for example, squaring a number, computing a percentage, or converting units. Label each result with a comment explaining what it computes. Use echo=TRUE so your code is visible in the output.\nExercise 2. Create a named numeric vector called quiz_scores containing at least five quiz scores (values between 0 and 100). Then:\n\nCompute and print the mean and standard deviation.\nUse indexing to extract the highest score.\nUse a logical index to extract all scores above 80.\n\nExercise 3. Create a data frame called course_data with at least four rows and three columns of your choice (e.g., student names, grades, sections). Then:\n\nUse str() to display its structure.\nUse $ to extract one column and compute its mean (if numeric) or display a frequency table with table() (if categorical).\nReport one finding in a complete sentence beneath the chunk.\n\nExercise 4. In the Markdown text area of your Rmd (not inside a code chunk), write a short bulleted list of at least three steps in a data analysis workflow. Use **bold** for the name of each step and *italics* for a one-sentence description of that step.\nExercise 5. Using display math ($$...$$), typeset the formula for the sample variance:\n\\[s^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2\\]\nWrite the LaTeX yourself (do not copy-paste) to practice the notation. Then write one sentence below the formula explaining in words what each symbol represents.\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 7, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3200,7 +3668,7 @@
     "href": "index.html#teaching-team",
     "title": "PSTAT 100: Data Science Concepts and Analysis",
     "section": "Teaching Team",
-    "text": "Teaching Team\n\n\nInstructor\nAnnie Adams\naradams@ucsb.edu\nOffice hours: — see the office hours page\n\n\nTeaching Assistants"
+    "text": "Teaching Team\n\n\nInstructor\nAnnie Adams\naradams@ucsb.edu\nOffice hours: — see the office hours page\n\n\nTeaching Assistants\nAmelia Edwards\namelia_edwards@ucsb.edu\nYuting Ma\nyutingma@ucsb.edu\nAbhijit Brahme\nabhijitbrahme@ucsb.edu"
   },
   {
     "objectID": "index.html#acknowledgements",
@@ -3406,7 +3874,7 @@
     "href": "course-syllabus.html#course-information",
     "title": "Course Syllabus",
     "section": "Course Information",
-    "text": "Course Information\nThe official syllabus can be found here\n\n  \n    Instructor\n    Annie Adamsaradams@ucsb.edu\n  \n  \n    Lectures\n    Tue/Thu 12:30–1:45 PMNorth Hall 1006\n  \n  \n    Office Hours\n    See office hours page\n  \n  \n    Units\n    4 Units\n  \n  \n    Prerequisites\n    PSTAT 120A, CS 9 or CS 16, and Math 4A\n  \n  \n    Teaching Assistants\n    \n      Amelia Edwardsamelia_edwards@ucsb.edu\n      Yuting Mayutingma@ucsb.edu\n      Bingjiang Xiabxia@ucsb.edu\n    \n  \n  \n    Discussion Sections\n    \n      Wed 9:00–9:50 AM · PHELP 1518\n      Wed 10:00–10:50 AM · PHELP 1517\n      Wed 11:00–11:50 AM · PHELP 1518\n      Wed 12:00–12:50 PM · SSMS 1007\n      Wed 1:00–1:50 PM · SSMS 1304",
+    "text": "Course Information\nThe official syllabus can be found here\n\n  \n    Instructor\n    Annie Adamsaradams@ucsb.edu\n  \n  \n    Lectures\n    Tue/Thu 12:30–1:45 PMNorth Hall 1006\n  \n  \n    Office Hours\n    See office hours page\n  \n  \n    Units\n    4 Units\n  \n  \n    Prerequisites\n    PSTAT 120A, CS 9 or CS 16, and Math 4A\n  \n  \n    Teaching Assistants\n    \n      Amelia Edwardsamelia_edwards@ucsb.edu\n      Yuting Mayutingma@ucsb.edu\n      Abhijit Brahmeabhijitbrahme@ucsb.edu\n    \n  \n  \n    Discussion Sections\n    \n      Wed 9:00–9:50 AM · PHELP 1518 · Amelia Edwards\n      Wed 10:00–10:50 AM · PHELP 1517 · Amelia Edwards\n      Wed 11:00–11:50 AM · PHELP 1518 · Yuting Ma\n      Wed 12:00–12:50 PM · SSMS 1007 · Yuting Ma\n      Wed 1:00–1:50 PM · SSMS 1304 · Abhijit Brahme",
     "crumbs": [
       "Syllabus",
       "Course Information",
@@ -3438,23 +3906,11 @@
     ]
   },
   {
-    "objectID": "course-syllabus.html#learning-objectives",
-    "href": "course-syllabus.html#learning-objectives",
-    "title": "Course Syllabus",
-    "section": "Learning Objectives",
-    "text": "Learning Objectives\nBy the end of this course, students will be able to:",
-    "crumbs": [
-      "Syllabus",
-      "Course Information",
-      "Syllabus"
-    ]
-  },
-  {
     "objectID": "course-syllabus.html#grading",
     "href": "course-syllabus.html#grading",
     "title": "Course Syllabus",
     "section": "Grading",
-    "text": "Grading\n\n\n\nComponent\nWeight\nNotes\n\n\n\n\nHomework\n40%\n4 assignments\n\n\nQuizzes\n10%\nLowest score dropped\n\n\nLabs\n15%\n8 assignments\n\n\nMidterm\n15%\nWeek 6, closed book\n\n\nFinal Exam\n20%\nCumulative\n\n\n\n\nHomework\nThere will be four homework assignments. You will have approximately two weeks to complete each assignment. All assignments are due at 11:59 PM on the date listed and must be submitted through Gradescope.\nLate submissions: Homeworks submitted after the deadline will be accepted for up to 3 days late, with a 10% deduction per day (1 day late = 90% max score, 2 days = 80% max, 3 days = 70% max). Submissions more than 3 days late will not be accepted and will receive a 0.\n\n\nQuizzes\nThere will be four in-person quizzes. Please refer to the schedule for quiz dates. Quizzes will take place at the end of class. Your lowest quiz score will be dropped.\n\n\nLabs\nThere will be 8 lab assignments. Labs will take place at your designated discussion section time and are submitted through Gradescope.\n\n\nMidterm\nA midterm will take place in class during Week 6. The midterm is closed book; a formula sheet will be provided.\n\n\nFinal Exam\nThe final exam will take place on Monday, March 15th from 12:00–3:00 PM. The exam is cumulative and closed book; a formula sheet will be provided.",
+    "text": "Grading\n\n\n\nComponent\nWeight\nNotes\n\n\n\n\nHomework\n30%\n4 assignments\n\n\nQuizzes\n20%\nLowest score dropped\n\n\nLabs\n10%\n8 assignments\n\n\nMidterm\n20%\nWeek 6, closed book\n\n\nFinal Exam\n20%\nCumulative\n\n\n\n\nHomework\nThere will be four homework assignments. You will have approximately two weeks to complete each assignment. All assignments are due at 11:59 PM on the date listed and must be submitted through Gradescope.\nLate submissions: Homeworks submitted after the deadline will be accepted for up to 3 days late, with a 10% deduction per day (1 day late = 90% max score, 2 days = 80% max, 3 days = 70% max). Submissions more than 3 days late will not be accepted and will receive a 0.\n\n\nQuizzes\nThere will be four in-person quizzes. Please refer to the schedule for quiz dates. Quizzes will take place at the end of class. Your lowest quiz score will be dropped.\n\n\nLabs\nThere will be 8 lab assignments. Labs will take place at your designated discussion section time and are submitted through Gradescope. Labs are due by 11:59 PM on the day of your section.\n\n\nMidterm\nA midterm will take place in class on Tuesday, February 9th during lecture. The midterm is closed book; a formula sheet will be provided.\n\n\nFinal Exam\nThe final exam will take place on Thursday, March 11th during lecture. The exam is cumulative and closed book; a formula sheet will be provided.",
     "crumbs": [
       "Syllabus",
       "Course Information",
@@ -3684,7 +4140,7 @@
     "href": "labs.html",
     "title": "Labs",
     "section": "",
-    "text": "Lab\nDate\nTopic\n\n\n\n\nLab 1\nWed, Jan 7\nDataframe Overview with R\n\n\nLab 2\nWed, Jan 14\nTidy Data and Data Transformations\n\n\nLab 3\nWed, Jan 21\nSampling Designs and Statistical Bias\n\n\nLab 4\nWed, Jan 28\nData Visualization\n\n\nMidterm Office Hours\nWed, Feb 3\nNo lab — office hours in section\n\n\nLab 5\nWed, Feb 10\nKernel Methods\n\n\nLab 6\nWed, Feb 17\nCross-Validation and PCA\n\n\nLab 7\nWed, Feb 24\nBootstrapping\n\n\nLab 8\nWed, Mar 3\nCausality\n\n\nFinal Office Hours\nWed, Mar 10\nNo lab — office hours in section",
+    "text": "Lab\nDate\nTopic\n\n\n\n\nLab 1\nWed, Jan 7\nGetting Started with R Markdown\n\n\nLab 2\nWed, Jan 14\nTidy Data and Transformations\n\n\nLab 3\nWed, Jan 21\nSampling Designs and Statistical Bias\n\n\nNo Lab\nWed, Jan 28\nNo lab — section used for review\n\n\nLab 4\nWed, Feb 4\nData Visualization\n\n\nLab 5\nWed, Feb 11\nDensity Estimation and Smoothing\n\n\nLab 6\nWed, Feb 18\nPrincipal Component Analysis\n\n\nLab 7\nWed, Feb 25\nBootstrapping\n\n\nLab 8\nWed, Mar 4\nLinear Models\n\n\nFinal Office Hours\nWed, Mar 11\nNo lab — office hours in section",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3694,9 +4150,129 @@
   {
     "objectID": "labs/lab-02.html",
     "href": "labs/lab-02.html",
-    "title": "Lab 2: Tidy Data and Data Transformations",
+    "title": "Lab 2: Tidy Data and Transformations",
     "section": "",
-    "text": "Note\n\n\n\nDownload the PDF below and work through the exercises in RStudio.\n\n\nDownload Lab 2 PDF",
+    "text": "Download Lab 2 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#objectives",
+    "href": "labs/lab-02.html#objectives",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nState the three principles of tidy data\nReshape data between wide and long format using pivot_longer() and pivot_wider()\nUse the five core dplyr verbs: filter(), select(), mutate(), arrange(), summarize()\nChain operations with the pipe |&gt;\nCompute grouped summaries with group_by() + summarize()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#setup",
+    "href": "labs/lab-02.html#setup",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Setup",
+    "text": "Setup\nWe will use the nycflights13 package, which contains data on all 336,776 flights departing New York City airports in 2013.\n\nlibrary(tidyverse)\nlibrary(nycflights13)\n\n# Preview the flights dataset\nglimpse(flights)\n\nThe flights data frame has 19 variables. Key columns include:\n\n\n\nColumn\nDescription\n\n\n\n\nyear, month, day\nDate of departure\n\n\ndep_time, arr_time\nActual departure/arrival times (HHMM)\n\n\ndep_delay, arr_delay\nDeparture/arrival delays in minutes\n\n\ncarrier\nTwo-letter airline code\n\n\norigin, dest\nOrigin and destination airport codes\n\n\nair_time\nMinutes in the air\n\n\ndistance\nMiles between airports",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#tidy-data-principles",
+    "href": "labs/lab-02.html#tidy-data-principles",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Tidy Data Principles",
+    "text": "Tidy Data Principles\nA dataset is tidy when it satisfies three rules:\n\nEach variable occupies its own column.\nEach observation occupies its own row.\nEach value occupies its own cell.\n\nTidy data is the assumed input format for all tidyverse functions — if your data is not tidy, you will spend time wrestling with the tools rather than doing analysis. The key question to ask is: what is one observation?\n\nExample: untidy data\nConsider monthly average departure delays per airline formatted as a wide table:\ncarrier | Jan | Feb | Mar | Apr | ...\nAA      | 14  | 11  | 8   | 12  | ...\nUA      | 20  | 17  | 15  | 19  | ...\nDL      | 9   | 7   | 11  | 8   | ...\nThis is not tidy: each month is a column rather than a value. Month is a variable, so it should have its own column. The tidy version has one row per carrier-month combination.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#reshaping-pivot_longer",
+    "href": "labs/lab-02.html#reshaping-pivot_longer",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Reshaping: pivot_longer()",
+    "text": "Reshaping: pivot_longer()\npivot_longer() converts a wide table to a long (tidy) table. It stacks multiple columns into two new columns: one for the original column names (now a variable) and one for the values.\n\n# Compute average monthly departure delay per carrier (wide format)\nwide_delays &lt;- flights |&gt;\n  group_by(carrier, month) |&gt;\n  summarize(avg_delay = mean(dep_delay, na.rm = TRUE), .groups = \"drop\") |&gt;\n  pivot_wider(names_from = month, values_from = avg_delay,\n              names_prefix = \"month_\")\n\nwide_delays\n\n\n# Convert back to long (tidy) format\nlong_delays &lt;- wide_delays |&gt;\n  pivot_longer(\n    cols      = starts_with(\"month_\"),  # which columns to stack\n    names_to  = \"month\",                # name for the key column\n    values_to = \"avg_delay\"             # name for the value column\n  )\n\nlong_delays\n\nThe arguments to pivot_longer():\n\ncols — a selection of columns to pivot (use starts_with(), ends_with(), or column ranges).\nnames_to — the name you want for the new column that holds the old column names.\nvalues_to — the name you want for the new column that holds the cell values.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#reshaping-pivot_wider",
+    "href": "labs/lab-02.html#reshaping-pivot_wider",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Reshaping: pivot_wider()",
+    "text": "Reshaping: pivot_wider()\npivot_wider() does the reverse: it spreads a key-value pair in long format out into multiple columns (wide format). This is useful for creating summary tables.\n\n# Long summary: mean and median departure delay by origin\norigin_summary_long &lt;- flights |&gt;\n  group_by(origin) |&gt;\n  summarize(\n    mean_delay   = mean(dep_delay, na.rm = TRUE),\n    median_delay = median(dep_delay, na.rm = TRUE)\n  ) |&gt;\n  pivot_longer(cols = -origin,\n               names_to  = \"statistic\",\n               values_to = \"minutes\")\n\norigin_summary_long\n\n\n# Pivot back to wide for a readable table\norigin_summary_long |&gt;\n  pivot_wider(names_from = \"origin\", values_from = \"minutes\")",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#the-pipe",
+    "href": "labs/lab-02.html#the-pipe",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "The Pipe |>",
+    "text": "The Pipe |&gt;\nThe native pipe |&gt; (R 4.1+) passes the output of one expression as the first argument of the next. This lets you read a sequence of operations from left to right instead of nesting function calls.\nWithout the pipe:\n\n# Nested calls — read from inside out\narrange(select(filter(flights, carrier == \"AA\"), dep_delay, arr_delay), dep_delay)\n\nWith the pipe:\n\n# Chained calls — read top to bottom\nflights |&gt;\n  filter(carrier == \"AA\") |&gt;\n  select(dep_delay, arr_delay) |&gt;\n  arrange(dep_delay)\n\nThe piped version is easier to read and debug step-by-step.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#dplyr-verbs",
+    "href": "labs/lab-02.html#dplyr-verbs",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "dplyr Verbs",
+    "text": "dplyr Verbs\n\nfilter() — keep rows matching a condition\n\n# Flights departing from JFK\njfk_flights &lt;- flights |&gt; filter(origin == \"JFK\")\nnrow(jfk_flights)\n\n# Flights with departure delays over 2 hours (120 minutes)\nlong_delays &lt;- flights |&gt; filter(dep_delay &gt; 120)\n\n# Multiple conditions: JFK AND departure delay over 30 min\nflights |&gt; filter(origin == \"JFK\", dep_delay &gt; 30)\n\nUse == for equality, != for not-equal, &gt;, &lt;, &gt;=, &lt;= for comparisons, and & / | for AND / OR (or just separate conditions with a comma for AND).\n\n\nselect() — keep or drop columns\n\n# Keep only a few columns\nflights |&gt; select(year, month, day, carrier, dep_delay, arr_delay)\n\n# Drop specific columns\nflights |&gt; select(-year, -month, -day)\n\n# Select columns whose names start with \"dep\"\nflights |&gt; select(starts_with(\"dep\"))\n\n\n\nmutate() — create or modify columns\n\n# Add a column: total delay = departure delay + arrival delay\nflights |&gt;\n  mutate(total_delay = dep_delay + arr_delay) |&gt;\n  select(carrier, dep_delay, arr_delay, total_delay) |&gt;\n  head()\n\n\n# Convert air_time from minutes to hours\nflights |&gt;\n  mutate(air_hours = air_time / 60) |&gt;\n  select(carrier, air_time, air_hours) |&gt;\n  head()\n\n\n\narrange() — sort rows\n\n# Flights sorted by departure delay (ascending: least delayed first)\nflights |&gt; arrange(dep_delay) |&gt; select(carrier, dep_delay) |&gt; head()\n\n# Most-delayed flights first (descending)\nflights |&gt; arrange(desc(dep_delay)) |&gt; select(carrier, dep_delay) |&gt; head()\n\n\n\nsummarize() — reduce rows to summary statistics\n\n# Overall summary statistics\nflights |&gt;\n  summarize(\n    n_flights    = n(),\n    mean_delay   = mean(dep_delay, na.rm = TRUE),\n    median_delay = median(dep_delay, na.rm = TRUE),\n    max_delay    = max(dep_delay, na.rm = TRUE)\n  )\n\nThe na.rm = TRUE argument tells mean() and similar functions to ignore missing values (NA). Without it, any NA in the column will cause the result to be NA.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#grouped-operations-group_by-summarize",
+    "href": "labs/lab-02.html#grouped-operations-group_by-summarize",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Grouped Operations: group_by() + summarize()",
+    "text": "Grouped Operations: group_by() + summarize()\nCombining group_by() with summarize() computes summaries separately for each group. This is one of the most common patterns in data analysis.\n\n# Average departure delay by airline carrier\nflights |&gt;\n  group_by(carrier) |&gt;\n  summarize(\n    n_flights  = n(),\n    avg_delay  = mean(dep_delay, na.rm = TRUE),\n    pct_late   = mean(dep_delay &gt; 15, na.rm = TRUE) * 100\n  ) |&gt;\n  arrange(desc(avg_delay))\n\nHere mean(dep_delay &gt; 15, na.rm = TRUE) works because dep_delay &gt; 15 produces TRUE/FALSE values, and mean() on a logical vector gives the proportion of TRUEs.\n\n# Average delay by origin airport AND month\nflights |&gt;\n  group_by(origin, month) |&gt;\n  summarize(avg_dep_delay = mean(dep_delay, na.rm = TRUE), .groups = \"drop\") |&gt;\n  arrange(origin, month)\n\nAlways add .groups = \"drop\" (or call ungroup() afterwards) to avoid accidentally carrying the grouping into later operations.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#a-complete-pipeline",
+    "href": "labs/lab-02.html#a-complete-pipeline",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "A Complete Pipeline",
+    "text": "A Complete Pipeline\nHere is a realistic pipeline combining multiple verbs:\n\n# Top 5 destinations from JFK by number of flights,\n# with average arrival delay for each\nflights |&gt;\n  filter(origin == \"JFK\") |&gt;\n  group_by(dest) |&gt;\n  summarize(\n    n_flights    = n(),\n    avg_arr_delay = mean(arr_delay, na.rm = TRUE)\n  ) |&gt;\n  arrange(desc(n_flights)) |&gt;\n  slice_head(n = 5)",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 2"
+    ]
+  },
+  {
+    "objectID": "labs/lab-02.html#your-turn",
+    "href": "labs/lab-02.html#your-turn",
+    "title": "Lab 2: Tidy Data and Transformations",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Filter the flights dataset to keep only flights that departed from JFK airport. How many such flights are there? Then further filter to JFK flights with a departure delay greater than 60 minutes. Report both counts in a sentence.\nExercise 2. Compute the average departure delay (dep_delay) for each airline carrier (carrier). Which carrier had the highest average departure delay? Which had the lowest? Arrange your result table from highest to lowest average delay.\nExercise 3. Use mutate() to add a new column called speed_mph that computes the average speed of each flight in miles per hour (distance divided by air time in hours). Then find the five fastest flights using arrange() and slice_head(). Report the carrier and destination of the fastest flight.\nExercise 4. Create a wide summary table showing the average departure delay by month (rows) and origin airport (columns). Start from the flights data, use group_by() + summarize() to get monthly averages per origin, then use pivot_wider() to reshape so that each origin airport becomes its own column. Round values to one decimal place using round().\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 14, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3708,7 +4284,7 @@
     "href": "labs/lab-04.html",
     "title": "Lab 4: Data Visualization",
     "section": "",
-    "text": "Data visualizations are graphical representations of quantitative or qualitative data. Visualizations are essential for both exploration and presentation: they help identify patterns, guide model development, check assumptions, and communicate results effectively. Creating good visualizations is an iterative process—plot, evaluate, and revise—where exploratory graphics prioritize speed and insight, while presentation graphics focus on clarity and refinement.\nObjectives\nIn this lab you’ll become familiar with the basic functionality of ggplot — the basic kinds of graphics it generates and how to construct these graphics from a dataframe — and get a taste of the process of constructing good graphics.\nTechnical tutorial. You’ll get an introduction to each of these steps:\nVisualization process. In addition, our goal is to model for you the process of constructing a good visualization through iterative revisions.",
+    "text": "Download Lab 4 Rmd\nData visualizations are graphical representations of quantitative or qualitative data. Visualizations are essential for both exploration and presentation: they help identify patterns, guide model development, check assumptions, and communicate results effectively. Creating good visualizations is an iterative process—plot, evaluate, and revise—where exploratory graphics prioritize speed and insight, while presentation graphics focus on clarity and refinement.\nObjectives\nIn this lab you’ll become familiar with the basic functionality of ggplot — the basic kinds of graphics it generates and how to construct these graphics from a dataframe — and get a taste of the process of constructing good graphics.\nTechnical tutorial. You’ll get an introduction to each of these steps:\nVisualization process. In addition, our goal is to model for you the process of constructing a good visualization through iterative revisions.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3778,9 +4354,141 @@
   {
     "objectID": "labs/lab-06.html",
     "href": "labs/lab-06.html",
-    "title": "Lab 6: Cross-Validation and PCA",
+    "title": "Lab 6: Principal Component Analysis",
     "section": "",
-    "text": "Note\n\n\n\nDownload the PDF below and work through the exercises in RStudio.\n\n\nDownload Lab 6 PDF",
+    "text": "Download Lab 6 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#objectives",
+    "href": "labs/lab-06.html#objectives",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nExplain the goal of dimensionality reduction\nStandardize variables with scale() and explain why standardization matters for PCA\nRun PCA in R using prcomp()\nCompute and interpret proportion of variance explained (PVE)\nProduce and read a scree plot\nInterpret loadings to understand what each principal component represents\nVisualize a biplot",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#motivation-why-reduce-dimensions",
+    "href": "labs/lab-06.html#motivation-why-reduce-dimensions",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Motivation: Why Reduce Dimensions?",
+    "text": "Motivation: Why Reduce Dimensions?\nMany real datasets have dozens or hundreds of numeric variables. Analyzing all of them simultaneously is difficult because:\n\nVisualization becomes impossible beyond 3 dimensions.\nNoise accumulates: not every variable carries useful signal.\nMulticollinearity makes regression and other models unstable.\n\nPrincipal Component Analysis (PCA) finds a small number of new variables — principal components (PCs) — that capture most of the variation in the original data. Each PC is a linear combination of the original variables.\nMathematically, if we have \\(p\\) variables \\(X_1, \\ldots, X_p\\), the first PC is:\n\\[Z_1 = \\phi_{11} X_1 + \\phi_{21} X_2 + \\cdots + \\phi_{p1} X_p\\]\nwhere the loadings \\(\\phi_{j1}\\) are chosen to maximize the variance of \\(Z_1\\), subject to the constraint \\(\\sum_j \\phi_{j1}^2 = 1\\). Each subsequent PC is orthogonal to all previous ones and maximizes remaining variance.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#setup",
+    "href": "labs/lab-06.html#setup",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Setup",
+    "text": "Setup\n\nlibrary(tidyverse)\n\n# We will use the USArrests dataset (built into R)\n# Variables: Murder, Assault, UrbanPop, Rape (all per 100,000 residents)\nhead(USArrests)\ndim(USArrests)\nsummary(USArrests)\n\nThe dataset contains crime statistics for all 50 US states. The four variables are on different scales and have very different variances — which makes standardization essential before PCA.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-1-standardize-the-data",
+    "href": "labs/lab-06.html#step-1-standardize-the-data",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 1: Standardize the Data",
+    "text": "Step 1: Standardize the Data\nPCA is sensitive to the scale of variables. If one variable has a much larger variance than others, it will dominate the first principal component regardless of its actual importance.\n\n# Check variances\napply(USArrests, 2, var)\n\nNotice that Assault has variance ~6945, while UrbanPop has variance ~209. If we ran PCA without scaling, Assault would dominate simply because it has large numbers.\nStandardize each variable to have mean 0 and standard deviation 1:\n\narrests_scaled &lt;- scale(USArrests)\n\n# Confirm mean ≈ 0 and sd ≈ 1 for all variables\napply(arrests_scaled, 2, mean)\napply(arrests_scaled, 2, sd)",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-2-run-pca-with-prcomp",
+    "href": "labs/lab-06.html#step-2-run-pca-with-prcomp",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 2: Run PCA with prcomp()",
+    "text": "Step 2: Run PCA with prcomp()\n\npca_result &lt;- prcomp(USArrests, scale. = TRUE)\n\nThe scale. = TRUE argument tells prcomp() to standardize for us (equivalent to running PCA on the scaled matrix). The output is an object with several components:\n\nnames(pca_result)\n\n\n\n\n\n\n\n\nComponent\nContents\n\n\n\n\ncenter\nMean of each original variable\n\n\nscale\nSD of each original variable\n\n\nrotation\nLoading matrix (\\(p \\times p\\)): how much each variable contributes to each PC\n\n\nx\nScores matrix (\\(n \\times p\\)): each observation’s coordinates in PC space\n\n\nsdev\nStandard deviation of each PC\n\n\n\n\nLoadings\nThe loading matrix ($rotation) tells you which variables drive each PC:\n\npca_result$rotation\n\nEach column is a PC. Larger absolute values mean that variable has more influence on that PC. The sign indicates direction: a negative loading means that variable decreases when the PC score increases.\n\n\nScores\nThe score matrix ($x) gives each observation’s location in PC space:\n\nhead(pca_result$x)",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-3-proportion-of-variance-explained-pve",
+    "href": "labs/lab-06.html#step-3-proportion-of-variance-explained-pve",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 3: Proportion of Variance Explained (PVE)",
+    "text": "Step 3: Proportion of Variance Explained (PVE)\nThe variance of each PC equals the square of its standard deviation. Dividing by the total variance gives the proportion of variance explained:\n\n# Variance of each PC\npc_var &lt;- pca_result$sdev^2\npc_var\n\n# Proportion of variance explained\npve &lt;- pc_var / sum(pc_var)\npve\n\n# Cumulative PVE\ncumsum(pve)\n\nFor the USArrests data, the first two PCs typically explain around 86% of total variance, meaning we can represent 4 variables reasonably well in just 2 dimensions.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-4-scree-plot",
+    "href": "labs/lab-06.html#step-4-scree-plot",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 4: Scree Plot",
+    "text": "Step 4: Scree Plot\nA scree plot displays the PVE for each component and helps you decide how many components to retain (the “elbow” rule: look for the point where the curve bends and flattens).\n\n# Scree plot\nplot(pve,\n     type = \"b\",           # both points and lines\n     xlab = \"Principal Component\",\n     ylab = \"Proportion of Variance Explained\",\n     main = \"Scree Plot — USArrests\",\n     ylim = c(0, 1),\n     pch  = 19,\n     col  = \"steelblue\")\nabline(h = 1 / ncol(USArrests), lty = 2, col = \"gray50\")  # Kaiser criterion\n\nThe dashed line is the Kaiser criterion (\\(1/p\\) for standardized data): retain PCs with PVE above this line. For USArrests with \\(p = 4\\), the threshold is \\(1/4 = 0.25\\).\nA nicer ggplot version:\n\ntibble(pc  = 1:length(pve),\n       pve = pve) |&gt;\n  ggplot(aes(x = pc, y = pve)) +\n  geom_point(size = 3, color = \"steelblue\") +\n  geom_line(color = \"steelblue\") +\n  geom_hline(yintercept = 1 / ncol(USArrests), linetype = \"dashed\", color = \"gray50\") +\n  scale_x_continuous(breaks = 1:length(pve)) +\n  labs(x = \"Principal Component\", y = \"Proportion of Variance Explained\",\n       title = \"Scree Plot — USArrests\") +\n  theme_minimal()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-5-biplot",
+    "href": "labs/lab-06.html#step-5-biplot",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 5: Biplot",
+    "text": "Step 5: Biplot\nA biplot overlays the loading vectors on the score plot. It shows:\n\nHow observations (states) are distributed in PC space\nWhich original variables load most heavily on each PC (direction and length of arrows)\n\n\nbiplot(pca_result, scale = 0, cex = 0.7,\n       col = c(\"steelblue\", \"tomato\"))\n\nInterpretation tips:\n\nObservations (state names) far from the origin in a PC direction have extreme values on the variables that load on that PC.\nVariable arrows that point in the same direction are positively correlated.\nVariable arrows that point in opposite directions are negatively correlated.\nThe length of an arrow reflects how strongly that variable contributes to the displayed PCs.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#step-6-interpreting-pc1-and-pc2",
+    "href": "labs/lab-06.html#step-6-interpreting-pc1-and-pc2",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Step 6: Interpreting PC1 and PC2",
+    "text": "Step 6: Interpreting PC1 and PC2\n\nround(pca_result$rotation[, 1:2], 3)\n\nPC1: All four crime-related variables (Murder, Assault, Rape) load heavily and in the same direction, while UrbanPop loads somewhat less. PC1 is a measure of overall crime rate — states with high PC1 scores are high-crime states.\nPC2: UrbanPop loads strongly positive, while the crime variables load negatively. PC2 distinguishes urbanized low-crime states (high PC2) from rural high-crime states (low PC2).",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#visualizing-scores",
+    "href": "labs/lab-06.html#visualizing-scores",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Visualizing Scores",
+    "text": "Visualizing Scores\nWe can plot the first two principal component scores colored by an external variable (not used in PCA). Let’s add a region label manually:\n\n# Manually classify states into Census regions (abbreviated)\nstate_region &lt;- data.frame(\n  state  = rownames(USArrests),\n  region = state.region   # built-in R vector\n)\n\nscores_df &lt;- as.data.frame(pca_result$x) |&gt;\n  rownames_to_column(\"state\") |&gt;\n  left_join(state_region, by = \"state\")\n\nggplot(scores_df, aes(x = PC1, y = PC2, color = region, label = state)) +\n  geom_point(size = 3) +\n  geom_text(size = 2.5, hjust = -0.1) +\n  scale_color_viridis_d(name = \"Region\") +\n  labs(title = \"PCA Score Plot — USArrests\",\n       x = \"PC1 (62% of variance)\",\n       y = \"PC2 (25% of variance)\") +\n  theme_minimal()",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 6"
+    ]
+  },
+  {
+    "objectID": "labs/lab-06.html#your-turn",
+    "href": "labs/lab-06.html#your-turn",
+    "title": "Lab 6: Principal Component Analysis",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Run PCA on the iris dataset (use only the four numeric columns: Sepal.Length, Sepal.Width, Petal.Length, Petal.Width). Before running PCA, check whether standardization is needed by comparing the variances of the four variables. Run prcomp() with scale. = TRUE. Print the loading matrix.\nExercise 2. Compute the proportion of variance explained (PVE) by each principal component for the iris PCA. How much of the total variance do the first two PCs explain together? Report the cumulative PVE through PC2.\nExercise 3. Create a scree plot for the iris PCA. Based on the plot, how many principal components would you retain? Justify your answer using the elbow rule or the Kaiser criterion.\nExercise 4. Interpret the loadings for PC1 from the iris PCA. Which variables load most heavily on PC1? What aspect of iris flower morphology does PC1 appear to capture? Then create a score plot of PC1 vs. PC2 with points colored by Species. Do the three species separate well in PC space? Describe what you see.\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 18, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3790,9 +4498,129 @@
   {
     "objectID": "labs/lab-08.html",
     "href": "labs/lab-08.html",
-    "title": "Lab 8: Causality",
+    "title": "Lab 8: Linear Models",
     "section": "",
-    "text": "Note\n\n\n\nOpen the interactive lab below in your browser.\n\n\nOpen Lab 8",
+    "text": "Download Lab 8 Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#objectives",
+    "href": "labs/lab-08.html#objectives",
+    "title": "Lab 8: Linear Models",
+    "section": "Objectives",
+    "text": "Objectives\nBy the end of this lab you will be able to:\n\nFit simple and multiple linear regression models using lm() in R\nInterpret the intercept, slope(s), and R-squared from summary()\nExtract fitted values and residuals from a model object\nProduce and interpret standard diagnostic plots (residuals vs. fitted, QQ plot)\nCompare models using R-squared and assess whether adding a predictor improves fit",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#background-simple-linear-regression",
+    "href": "labs/lab-08.html#background-simple-linear-regression",
+    "title": "Lab 8: Linear Models",
+    "section": "Background: Simple Linear Regression",
+    "text": "Background: Simple Linear Regression\nSimple linear regression models the relationship between a numeric response \\(Y\\) and a single predictor \\(X\\):\n\\[Y = \\beta_0 + \\beta_1 X + \\varepsilon, \\quad \\varepsilon \\sim N(0, \\sigma^2)\\]\n\n\\(\\beta_0\\) is the intercept: the expected value of \\(Y\\) when \\(X = 0\\).\n\\(\\beta_1\\) is the slope: the expected change in \\(Y\\) for a one-unit increase in \\(X\\).\n\\(\\varepsilon\\) is the error term: the irreducible random variation not explained by \\(X\\).\n\nThe ordinary least squares (OLS) estimates \\(\\hat{\\beta}_0\\) and \\(\\hat{\\beta}_1\\) minimize the sum of squared residuals:\n\\[\\text{RSS} = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2 = \\sum_{i=1}^{n}(y_i - \\hat{\\beta}_0 - \\hat{\\beta}_1 x_i)^2\\]\nThe closed-form solutions are:\n\\[\\hat{\\beta}_1 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}, \\qquad \\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1 \\bar{x}\\]",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#setup",
+    "href": "labs/lab-08.html#setup",
+    "title": "Lab 8: Linear Models",
+    "section": "Setup",
+    "text": "Setup\nWe will use the mtcars dataset built into R, which contains fuel efficiency and design variables for 32 car models from 1974.\n\nlibrary(tidyverse)\n\nhead(mtcars)\ndim(mtcars)\n\nKey variables:\n\n\n\nVariable\nDescription\n\n\n\n\nmpg\nMiles per gallon (fuel efficiency)\n\n\nwt\nWeight (1000 lbs)\n\n\nhp\nGross horsepower\n\n\ndisp\nDisplacement (cubic inches)\n\n\ncyl\nNumber of cylinders\n\n\nam\nTransmission: 0 = automatic, 1 = manual",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#fitting-a-simple-linear-regression",
+    "href": "labs/lab-08.html#fitting-a-simple-linear-regression",
+    "title": "Lab 8: Linear Models",
+    "section": "Fitting a Simple Linear Regression",
+    "text": "Fitting a Simple Linear Regression\nWe will model fuel efficiency (mpg) as a function of weight (wt).\n\n# Fit the model\nmodel1 &lt;- lm(mpg ~ wt, data = mtcars)\n\nThe formula mpg ~ wt reads: “model mpg as a linear function of wt.”\n\nExamining the output\n\nsummary(model1)\n\nThe summary() output contains:\n\nCoefficients table: estimates (\\(\\hat{\\beta}_0\\), \\(\\hat{\\beta}_1\\)), standard errors, \\(t\\)-statistics, and \\(p\\)-values.\nResidual standard error: \\(\\hat{\\sigma}\\), the estimated SD of the errors.\nR-squared: proportion of variance in \\(Y\\) explained by the model.\nF-statistic: tests whether the model explains a significant amount of variance overall.\n\n\ncoef(model1)   # just the coefficient estimates\n\n\n\nInterpreting coefficients\n\nb0 &lt;- coef(model1)[1]   # intercept\nb1 &lt;- coef(model1)[2]   # slope\n\ncat(\"Intercept:\", round(b0, 3), \"\\n\")\ncat(\"Slope for wt:\", round(b1, 3), \"\\n\")\n\nInterpretation:\n\nIntercept (\\(\\hat{\\beta}_0 \\approx 37.3\\)): A car weighing 0 lbs would have an estimated fuel efficiency of 37.3 mpg. The intercept is not meaningful here (cars don’t weigh 0 lbs), but it is needed to properly fit the line.\nSlope (\\(\\hat{\\beta}_1 \\approx -5.3\\)): For every additional 1000 lbs of weight, fuel efficiency is expected to decrease by about 5.3 mpg, on average.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#visualizing-the-fit",
+    "href": "labs/lab-08.html#visualizing-the-fit",
+    "title": "Lab 8: Linear Models",
+    "section": "Visualizing the Fit",
+    "text": "Visualizing the Fit\n\nggplot(mtcars, aes(x = wt, y = mpg)) +\n  geom_point(size = 2.5, color = \"steelblue\") +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"tomato\") +\n  labs(x = \"Weight (1000 lbs)\", y = \"Miles per Gallon\",\n       title = \"Fuel Efficiency vs. Weight\",\n       subtitle = paste0(\"y = \", round(b0, 2), \" + \", round(b1, 2), \"x\")) +\n  theme_minimal()\n\nThe shaded band is a 95% confidence band for the mean response at each \\(x\\) value (not for individual predictions).",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#fitted-values-and-residuals",
+    "href": "labs/lab-08.html#fitted-values-and-residuals",
+    "title": "Lab 8: Linear Models",
+    "section": "Fitted Values and Residuals",
+    "text": "Fitted Values and Residuals\n\n# Fitted values: y-hat = b0 + b1 * x\ny_hat &lt;- fitted(model1)\n\n# Residuals: e = y - y-hat\ne &lt;- residuals(model1)\n\n# Or equivalently:\ny_hat &lt;- predict(model1)\ne     &lt;- mtcars$mpg - y_hat\n\nhead(data.frame(mpg = mtcars$mpg, fitted = y_hat, residual = e))\n\nA residual \\(e_i = y_i - \\hat{y}_i\\) tells you how far observation \\(i\\) is from the regression line. Positive residuals mean the actual value is above the line; negative residuals mean it is below.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#r-squared",
+    "href": "labs/lab-08.html#r-squared",
+    "title": "Lab 8: Linear Models",
+    "section": "R-squared",
+    "text": "R-squared\nR-squared (\\(R^2\\)) measures the proportion of variance in \\(Y\\) explained by the model:\n\\[R^2 = 1 - \\frac{\\text{RSS}}{\\text{TSS}} = 1 - \\frac{\\sum_i(y_i - \\hat{y}_i)^2}{\\sum_i(y_i - \\bar{y})^2}\\]\n\\(R^2\\) ranges from 0 (the model explains nothing) to 1 (the model explains everything).\n\nsummary(model1)$r.squared\n\nAn \\(R^2\\) of 0.75 means that 75% of the variability in mpg is explained by wt. The remaining 25% is unexplained — it is due to other variables and random variation.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#diagnostic-plots",
+    "href": "labs/lab-08.html#diagnostic-plots",
+    "title": "Lab 8: Linear Models",
+    "section": "Diagnostic Plots",
+    "text": "Diagnostic Plots\nBefore trusting the model, we check whether the assumptions of linear regression are met:\n\nLinearity: The relationship between \\(X\\) and \\(Y\\) is actually linear.\nHomoscedasticity: Residual variance is constant across fitted values.\nNormality: Residuals are approximately normally distributed.\nIndependence: Observations are independent of each other.\n\nThe two most important diagnostic plots are:\n\nResiduals vs. Fitted\n\ntibble(fitted = fitted(model1), residual = residuals(model1)) |&gt;\n  ggplot(aes(x = fitted, y = residual)) +\n  geom_point(size = 2, color = \"steelblue\") +\n  geom_hline(yintercept = 0, linetype = \"dashed\", color = \"red\") +\n  labs(x = \"Fitted Values\", y = \"Residuals\",\n       title = \"Residuals vs. Fitted\") +\n  theme_minimal()\n\nWhat to look for: No pattern. If you see a U-shape or a fan pattern, linearity or homoscedasticity is violated.\n\n\nNormal QQ Plot\n\ntibble(residual = residuals(model1)) |&gt;\n  ggplot(aes(sample = residual)) +\n  stat_qq(color = \"steelblue\") +\n  stat_qq_line(color = \"red\") +\n  labs(x = \"Theoretical Quantiles\", y = \"Sample Quantiles\",\n       title = \"Normal QQ Plot of Residuals\") +\n  theme_minimal()\n\nWhat to look for: Points should fall close to the diagonal line. Systematic curvature or heavy tails indicate non-normality.\nYou can also use R’s built-in diagnostic plots:\n\npar(mfrow = c(2, 2))\nplot(model1)",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#multiple-linear-regression",
+    "href": "labs/lab-08.html#multiple-linear-regression",
+    "title": "Lab 8: Linear Models",
+    "section": "Multiple Linear Regression",
+    "text": "Multiple Linear Regression\nMultiple linear regression includes more than one predictor:\n\\[Y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\cdots + \\beta_p X_p + \\varepsilon\\]\nEach slope \\(\\beta_j\\) represents the expected change in \\(Y\\) for a one-unit increase in \\(X_j\\), holding all other predictors constant.\n\nAdding a second predictor\n\n# Add horsepower as a second predictor\nmodel2 &lt;- lm(mpg ~ wt + hp, data = mtcars)\nsummary(model2)\n\n\n# Compare R-squared of the two models\ncat(\"R-squared (wt only):     \", round(summary(model1)$r.squared, 4), \"\\n\")\ncat(\"R-squared (wt + hp):     \", round(summary(model2)$r.squared, 4), \"\\n\")\ncat(\"Adj. R-squared (wt only):\", round(summary(model1)$adj.r.squared, 4), \"\\n\")\ncat(\"Adj. R-squared (wt + hp):\", round(summary(model2)$adj.r.squared, 4), \"\\n\")\n\nAdding hp increases \\(R^2\\). However, \\(R^2\\) always increases (or stays the same) when you add variables — even useless ones. The adjusted R-squared penalizes for the number of predictors and is a better comparison metric:\n\\[R^2_{\\text{adj}} = 1 - \\frac{(1 - R^2)(n - 1)}{n - p - 1}\\]\nwhere \\(p\\) is the number of predictors.\n\n\nInterpretation of coefficients in multiple regression\n\ncoef(model2)\n\n\n(Intercept): expected mpg when both wt = 0 and hp = 0 (not interpretable on its own)\nwt: holding hp constant, each additional 1000 lbs is associated with a decrease of ~3.9 mpg\nhp: holding wt constant, each additional horsepower is associated with a decrease of ~0.03 mpg\n\nBoth effects are negative: heavier and more powerful cars tend to be less fuel efficient, even after accounting for the other variable.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#your-turn",
+    "href": "labs/lab-08.html#your-turn",
+    "title": "Lab 8: Linear Models",
+    "section": "Your Turn",
+    "text": "Your Turn\nWork through the following exercises in your downloaded Rmd file.\nExercise 1. Fit a simple linear regression of mpg on hp (horsepower). Report the estimated intercept and slope from summary(), and interpret each coefficient in a sentence using units. What is the R-squared? How does it compare to the model using wt as the predictor?\nExercise 2. From the model in Exercise 1, extract the fitted values and residuals. Create a residuals-vs-fitted plot. Comment on what you observe: do the residuals appear randomly scattered around zero, or is there a pattern? What does any pattern suggest about the model assumptions?\nExercise 3. Create a Normal QQ plot of the residuals from your model in Exercise 1. Do the residuals appear approximately normally distributed? Note any departures from normality (e.g., heavy tails, skewness).\nExercise 4. Fit a multiple regression of mpg on both hp and wt. Compare the adjusted R-squared of this model to the single-predictor models from Exercise 1 and the tutorial. Does adding both predictors improve the fit over either single-predictor model? Interpret the coefficient for hp from the multiple regression model and explain how (if at all) it differs from the coefficient in the simple regression from Exercise 1. What does this difference tell you about the relationship between hp, wt, and mpg?\n\nSubmission: Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, March 4, 2027.",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -3811,7 +4639,7 @@
     "href": "schedule.html",
     "title": "Course Schedule",
     "section": "",
-    "text": "Note\n\n\n\nThis schedule will be updated as the quarter progresses. Topics, readings, and due dates may be adjusted.\n\n\n\n\n\n\n\nDate\nTopic\nMaterials\nLab\nDue\n\n\n\n\nWeek 1\n\n\n\nData Science Lifecycle\nSlides\nLab 1\n\n\n\n\n\n\n\n\n\n\nWeek 2\n\n\n\nTidy Tabular Data\nSlides\nLab 2\n\n\n\n\nDataframe Transformations\nSlides\n\nHW 1\n\n\nWeek 3\n\n\n\nSampling\nSlides\n\n\n\n\n\n\n\n\n\n\n\nWeek 4\n\n\n\nVisualization\nSlides\n\n\n\n\n\n\n\n\nHW 2\n\n\nWeek 5\n\n\n\nDensity Estimation and Smoothing\nSlides\nLab 5\n\n\n\n\n\n\n\n\n\n\nWeek 6\n\n\n\nPrincipal Component Analysis\nSlides\nLab 6\n\n\n\n\n\n\n\n\n\n\nWeek 7\n\n\n\nBootstrapping\nSlides\nLab 7\n\n\n\n\n\n\n\nHW 3\n\n\nWeek 8\n\n\n\nRandomized Responses and Data Privacy\nSlides\n\n\n\n\n\n\n\n\n\n\n\nWeek 9\n\n\n\nLinear Models\nSlides\n\n\n\n\n\n\n\n\n\n\n\nWeek 10\n\n\n\nCausality\nSlides\nLab 8\n\n\n\n\n\n\n\nHW 4",
+    "text": "Note\n\n\n\nThis schedule will be updated as the quarter progresses. Topics, readings, and due dates may be adjusted.\n\n\n\n\n\n\n\nDate\nTopic\nMaterials\nLab\nDue\n\n\n\n\nWeek 1\n\n\n\nData Science Lifecycle\nSlides\nLab 1\n\n\n\n\n\n\n\n\n\n\nWeek 2\n\n\n\nTidy Tabular Data\nSlides\nLab 2\n\n\n\n\nDataframe Transformations\nSlides\n\nHW 1\n\n\nWeek 3\n\n\n\nSampling\nSlides\nLab 3\n\n\n\n\n\n\n\n\n\n\nWeek 4\n\n\n\nVisualization\nSlides\n\n\n\n\n\n\n\n\nHW 2\n\n\nWeek 5\n\n\n\nDensity Estimation and Smoothing\nSlides\nLab 4\n\n\n\n\n\n\n\n\n\n\nWeek 6\n\n\n\nPrincipal Component Analysis\nSlides\nLab 5\n\n\n\n\n\n\n\n\n\n\nWeek 7\n\n\n\nBootstrapping\nSlides\nLab 6\n\n\n\n\n\n\n\nHW 3\n\n\nWeek 8\n\n\n\nRandomized Responses and Data Privacy\nSlides\nLab 7\n\n\n\n\n\n\n\n\n\n\nWeek 9\n\n\n\nLinear Models\nSlides\nLab 8\n\n\n\n\n\n\n\n\n\n\nWeek 10\n\n\n\nCausality\nSlides\n\n\n\n\n\n\n\n\nHW 4",
     "crumbs": [
       "Syllabus",
       "Lecture Materials"
@@ -6343,26 +7171,5 @@
     "title": "Causality",
     "section": "Summary",
     "text": "Summary\n\nRegression answers seeing questions. Causal effects are doing questions: what happens to \\(Y\\) if we change \\(X\\)?\nA linear causal model is a DAG plus one linear equation per variable.\nWith the right controls, lm() recovers the causal effect. Forks: adjust. Chains: don’t adjust (for the total effect). Colliders: don’t adjust or select.\nMore data doesn’t fix confounding, but randomization does."
-  },
-  {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-homework",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#assessments-homework",
-    "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "Assessments: Homework",
-    "text": "Assessments: Homework\n\nHomework (4 assignments, 40% final grade weight)\n\nApplications of course ideas and lab skills to analysis of real data sets\n4 assignments, released/due ~biweekly\nLate submissions accepted up to 3 days late with 10% deduction per day. No points beyond 72 hours after the deadline."
-  },
-  {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#platforms",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#platforms",
-    "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "Platforms",
-    "text": "Platforms\n\nCanvas — Grades, announcements, and file/resource distribution\nCourse Website — Schedule, lecture slides, homework, and resources\nGradescope — Submitting assignments and viewing feedback"
-  },
-  {
-    "objectID": "slides/11_data_science_lifecycle/slides_life_cycle.html#instructional-team",
-    "href": "slides/11_data_science_lifecycle/slides_life_cycle.html#instructional-team",
-    "title": "Lecture 1:Course Overview & Data Science Life Cycle",
-    "section": "Instructional Team",
-    "text": "Instructional Team\n\nInstructor: Annie Adams\n\n\n\nTeaching Assistant: Amelia Edwards\nTeaching Assistant: Yuting Ma\nTeaching Assistant: Bingjiang Xia"
   }
 ]

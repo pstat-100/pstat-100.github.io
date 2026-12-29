@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 6: Cross-Validation and PCA – PSTAT 100</title>
+<title>Lab 6: Principal Component Analysis – PSTAT 100</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -45,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63a25585da15d9d21dbd6d1d367e90c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d12c3aa4ed0d638c083aeed13b0ede62.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +109,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -285,15 +349,35 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#motivation-why-reduce-dimensions" id="toc-motivation-why-reduce-dimensions" class="nav-link" data-scroll-target="#motivation-why-reduce-dimensions">Motivation: Why Reduce Dimensions?</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#step-1-standardize-the-data" id="toc-step-1-standardize-the-data" class="nav-link" data-scroll-target="#step-1-standardize-the-data">Step 1: Standardize the Data</a></li>
+  <li><a href="#step-2-run-pca-with-prcomp" id="toc-step-2-run-pca-with-prcomp" class="nav-link" data-scroll-target="#step-2-run-pca-with-prcomp">Step 2: Run PCA with <code>prcomp()</code></a>
+  <ul class="collapse">
+  <li><a href="#loadings" id="toc-loadings" class="nav-link" data-scroll-target="#loadings">Loadings</a></li>
+  <li><a href="#scores" id="toc-scores" class="nav-link" data-scroll-target="#scores">Scores</a></li>
+  </ul></li>
+  <li><a href="#step-3-proportion-of-variance-explained-pve" id="toc-step-3-proportion-of-variance-explained-pve" class="nav-link" data-scroll-target="#step-3-proportion-of-variance-explained-pve">Step 3: Proportion of Variance Explained (PVE)</a></li>
+  <li><a href="#step-4-scree-plot" id="toc-step-4-scree-plot" class="nav-link" data-scroll-target="#step-4-scree-plot">Step 4: Scree Plot</a></li>
+  <li><a href="#step-5-biplot" id="toc-step-5-biplot" class="nav-link" data-scroll-target="#step-5-biplot">Step 5: Biplot</a></li>
+  <li><a href="#step-6-interpreting-pc1-and-pc2" id="toc-step-6-interpreting-pc1-and-pc2" class="nav-link" data-scroll-target="#step-6-interpreting-pc1-and-pc2">Step 6: Interpreting PC1 and PC2</a></li>
+  <li><a href="#visualizing-scores" id="toc-visualizing-scores" class="nav-link" data-scroll-target="#visualizing-scores">Visualizing Scores</a></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your Turn</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab-06.html">Lab 6</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 6: Cross-Validation and PCA</h1>
+<h1 class="title">Lab 6: Principal Component Analysis</h1>
 <p class="subtitle lead">PSTAT 100 — Winter 2027</p>
 </div>
 
@@ -311,22 +395,242 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<a href="lab-06.Rmd" download="lab-06.Rmd" class="btn btn-primary"><i class="bi bi-download"></i> Download Lab 6 Rmd</a>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Explain the goal of dimensionality reduction</li>
+<li>Standardize variables with <code>scale()</code> and explain why standardization matters for PCA</li>
+<li>Run PCA in R using <code>prcomp()</code></li>
+<li>Compute and interpret proportion of variance explained (PVE)</li>
+<li>Produce and read a scree plot</li>
+<li>Interpret loadings to understand what each principal component represents</li>
+<li>Visualize a biplot</li>
+</ul>
+<hr>
+</section>
+<section id="motivation-why-reduce-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="motivation-why-reduce-dimensions">Motivation: Why Reduce Dimensions?</h2>
+<p>Many real datasets have dozens or hundreds of numeric variables. Analyzing all of them simultaneously is difficult because:</p>
+<ol type="1">
+<li><strong>Visualization</strong> becomes impossible beyond 3 dimensions.</li>
+<li><strong>Noise</strong> accumulates: not every variable carries useful signal.</li>
+<li><strong>Multicollinearity</strong> makes regression and other models unstable.</li>
+</ol>
+<p><strong>Principal Component Analysis (PCA)</strong> finds a small number of new variables — <strong>principal components (PCs)</strong> — that capture most of the variation in the original data. Each PC is a linear combination of the original variables.</p>
+<p>Mathematically, if we have <span class="math inline">\(p\)</span> variables <span class="math inline">\(X_1, \ldots, X_p\)</span>, the first PC is:</p>
+<p><span class="math display">\[Z_1 = \phi_{11} X_1 + \phi_{21} X_2 + \cdots + \phi_{p1} X_p\]</span></p>
+<p>where the loadings <span class="math inline">\(\phi_{j1}\)</span> are chosen to maximize the variance of <span class="math inline">\(Z_1\)</span>, subject to the constraint <span class="math inline">\(\sum_j \phi_{j1}^2 = 1\)</span>. Each subsequent PC is orthogonal to all previous ones and maximizes remaining variance.</p>
+<hr>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We will use the USArrests dataset (built into R)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Variables: Murder, Assault, UrbanPop, Rape (all per 100,000 residents)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(USArrests)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(USArrests)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(USArrests)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<p>The dataset contains crime statistics for all 50 US states. The four variables are on different scales and have very different variances — which makes standardization essential before PCA.</p>
+<hr>
+</section>
+<section id="step-1-standardize-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-standardize-the-data">Step 1: Standardize the Data</h2>
+<p>PCA is sensitive to the scale of variables. If one variable has a much larger variance than others, it will dominate the first principal component regardless of its actual importance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check variances</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(USArrests, <span class="dv">2</span>, var)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Notice that <code>Assault</code> has variance ~6945, while <code>UrbanPop</code> has variance ~209. If we ran PCA without scaling, <code>Assault</code> would dominate simply because it has large numbers.</p>
+<p><strong>Standardize</strong> each variable to have mean 0 and standard deviation 1:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>arrests_scaled <span class="ot">&lt;-</span> <span class="fu">scale</span>(USArrests)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm mean ≈ 0 and sd ≈ 1 for all variables</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(arrests_scaled, <span class="dv">2</span>, mean)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(arrests_scaled, <span class="dv">2</span>, sd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Download the PDF below and work through the exercises in RStudio.</p>
+<hr>
+</section>
+<section id="step-2-run-pca-with-prcomp" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-run-pca-with-prcomp">Step 2: Run PCA with <code>prcomp()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pca_result <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(USArrests, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The <code>scale. = TRUE</code> argument tells <code>prcomp()</code> to standardize for us (equivalent to running PCA on the scaled matrix). The output is an object with several components:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pca_result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="Lab6/PSTAT100_Lab6.pdf" class="btn btn-primary" target="_blank">Download Lab 6 PDF</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>center</code></td>
+<td>Mean of each original variable</td>
+</tr>
+<tr class="even">
+<td><code>scale</code></td>
+<td>SD of each original variable</td>
+</tr>
+<tr class="odd">
+<td><code>rotation</code></td>
+<td>Loading matrix (<span class="math inline">\(p \times p\)</span>): how much each variable contributes to each PC</td>
+</tr>
+<tr class="even">
+<td><code>x</code></td>
+<td>Scores matrix (<span class="math inline">\(n \times p\)</span>): each observation’s coordinates in PC space</td>
+</tr>
+<tr class="odd">
+<td><code>sdev</code></td>
+<td>Standard deviation of each PC</td>
+</tr>
+</tbody>
+</table>
+<section id="loadings" class="level3">
+<h3 class="anchored" data-anchor-id="loadings">Loadings</h3>
+<p>The <strong>loading matrix</strong> (<code>$rotation</code>) tells you which variables drive each PC:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pca_result<span class="sc">$</span>rotation</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each column is a PC. Larger absolute values mean that variable has more influence on that PC. The sign indicates direction: a negative loading means that variable decreases when the PC score increases.</p>
+</section>
+<section id="scores" class="level3">
+<h3 class="anchored" data-anchor-id="scores">Scores</h3>
+<p>The <strong>score matrix</strong> (<code>$x</code>) gives each observation’s location in PC space:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pca_result<span class="sc">$</span>x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="step-3-proportion-of-variance-explained-pve" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-proportion-of-variance-explained-pve">Step 3: Proportion of Variance Explained (PVE)</h2>
+<p>The variance of each PC equals the square of its standard deviation. Dividing by the total variance gives the <strong>proportion of variance explained</strong>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variance of each PC</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>pc_var <span class="ot">&lt;-</span> pca_result<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>pc_var</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of variance explained</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>pve <span class="ot">&lt;-</span> pc_var <span class="sc">/</span> <span class="fu">sum</span>(pc_var)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>pve</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Cumulative PVE</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cumsum</span>(pve)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For the <code>USArrests</code> data, the first two PCs typically explain around 86% of total variance, meaning we can represent 4 variables reasonably well in just 2 dimensions.</p>
+<hr>
+</section>
+<section id="step-4-scree-plot" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-scree-plot">Step 4: Scree Plot</h2>
+<p>A <strong>scree plot</strong> displays the PVE for each component and helps you decide how many components to retain (the “elbow” rule: look for the point where the curve bends and flattens).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scree plot</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pve,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">"b"</span>,           <span class="co"># both points and lines</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Principal Component"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Proportion of Variance Explained"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Scree Plot — USArrests"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">pch  =</span> <span class="dv">19</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">col  =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">ncol</span>(USArrests), <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)  <span class="co"># Kaiser criterion</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The dashed line is the <strong>Kaiser criterion</strong> (<span class="math inline">\(1/p\)</span> for standardized data): retain PCs with PVE above this line. For <code>USArrests</code> with <span class="math inline">\(p = 4\)</span>, the threshold is <span class="math inline">\(1/4 = 0.25\)</span>.</p>
+<p>A nicer ggplot version:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">pc  =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(pve),</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">pve =</span> pve) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> pc, <span class="at">y =</span> pve)) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">ncol</span>(USArrests), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(pve)) <span class="sc">+</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Principal Component"</span>, <span class="at">y =</span> <span class="st">"Proportion of Variance Explained"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Scree Plot — USArrests"</span>) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+<section id="step-5-biplot" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-biplot">Step 5: Biplot</h2>
+<p>A <strong>biplot</strong> overlays the loading vectors on the score plot. It shows:</p>
+<ul>
+<li>How observations (states) are distributed in PC space</li>
+<li>Which original variables load most heavily on each PC (direction and length of arrows)</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">biplot</span>(pca_result, <span class="at">scale =</span> <span class="dv">0</span>, <span class="at">cex =</span> <span class="fl">0.7</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Interpretation tips:</p>
+<ul>
+<li><strong>Observations</strong> (state names) far from the origin in a PC direction have extreme values on the variables that load on that PC.</li>
+<li><strong>Variable arrows</strong> that point in the same direction are positively correlated.</li>
+<li><strong>Variable arrows</strong> that point in opposite directions are negatively correlated.</li>
+<li>The length of an arrow reflects how strongly that variable contributes to the displayed PCs.</li>
+</ul>
+<hr>
+</section>
+<section id="step-6-interpreting-pc1-and-pc2" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-interpreting-pc1-and-pc2">Step 6: Interpreting PC1 and PC2</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(pca_result<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>PC1:</strong> All four crime-related variables (Murder, Assault, Rape) load heavily and in the same direction, while UrbanPop loads somewhat less. PC1 is a measure of <strong>overall crime rate</strong> — states with high PC1 scores are high-crime states.</p>
+<p><strong>PC2:</strong> UrbanPop loads strongly positive, while the crime variables load negatively. PC2 distinguishes <strong>urbanized low-crime</strong> states (high PC2) from <strong>rural high-crime</strong> states (low PC2).</p>
+<hr>
+</section>
+<section id="visualizing-scores" class="level2">
+<h2 class="anchored" data-anchor-id="visualizing-scores">Visualizing Scores</h2>
+<p>We can plot the first two principal component scores colored by an external variable (not used in PCA). Let’s add a region label manually:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually classify states into Census regions (abbreviated)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>state_region <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">state  =</span> <span class="fu">rownames</span>(USArrests),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> state.region   <span class="co"># built-in R vector</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>scores_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(pca_result<span class="sc">$</span>x) <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"state"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(state_region, <span class="at">by =</span> <span class="st">"state"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(scores_df, <span class="fu">aes</span>(<span class="at">x =</span> PC1, <span class="at">y =</span> PC2, <span class="at">color =</span> region, <span class="at">label =</span> state)) <span class="sc">+</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>(<span class="at">name =</span> <span class="st">"Region"</span>) <span class="sc">+</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"PCA Score Plot — USArrests"</span>,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"PC1 (62% of variance)"</span>,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"PC2 (25% of variance)"</span>) <span class="sc">+</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your Turn</h2>
+<p>Work through the following exercises in your downloaded Rmd file.</p>
+<p><strong>Exercise 1.</strong> Run PCA on the <code>iris</code> dataset (use only the four numeric columns: <code>Sepal.Length</code>, <code>Sepal.Width</code>, <code>Petal.Length</code>, <code>Petal.Width</code>). Before running PCA, check whether standardization is needed by comparing the variances of the four variables. Run <code>prcomp()</code> with <code>scale. = TRUE</code>. Print the loading matrix.</p>
+<p><strong>Exercise 2.</strong> Compute the proportion of variance explained (PVE) by each principal component for the <code>iris</code> PCA. How much of the total variance do the first two PCs explain together? Report the cumulative PVE through PC2.</p>
+<p><strong>Exercise 3.</strong> Create a scree plot for the <code>iris</code> PCA. Based on the plot, how many principal components would you retain? Justify your answer using the elbow rule or the Kaiser criterion.</p>
+<p><strong>Exercise 4.</strong> Interpret the loadings for PC1 from the <code>iris</code> PCA. Which variables load most heavily on PC1? What aspect of iris flower morphology does PC1 appear to capture? Then create a score plot of PC1 vs.&nbsp;PC2 with points colored by <code>Species</code>. Do the three species separate well in PC space? Describe what you see.</p>
+<hr>
+<p><strong>Submission:</strong> Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, February 18, 2027.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
