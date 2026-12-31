@@ -1,11 +1,11 @@
 ---
 title: "Course Schedule"
-subtitle: "PSTAT 100 — Fall 2026"
+subtitle: "PSTAT 100 — Winter 2027"
 toc: false
 ---
 
 ::: callout-note
-This schedule will be updated as the quarter progresses. Topics, readings, and due dates may be adjusted.
+This schedule will be updated as the quarter progresses. Topics and due dates may be adjusted.
 :::
 
 ```{=html}
@@ -24,167 +24,170 @@ This schedule will be updated as the quarter progresses. Topics, readings, and d
 
     <tr class="week-row"><td colspan="5">Week 1</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Data Science Lifecycle</td>
+      <td class="date-cell">Tue, Jan 5</td>
+      <td class="topic-cell">Course Overview &amp; Data Science Lifecycle</td>
       <td><a href="slides/11_data_science_lifecycle/slides_life_cycle.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-01.html" target="_blank"><span class="badge-lab">Lab 1</span></a></td>
+      <td><a href="labs/lab-01.html"><span class="badge-lab">Lab 1</span></a></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
+      <td class="date-cell">Thu, Jan 7</td>
+      <td class="topic-cell">Tidy Tabular Data</td>
+      <td><a href="slides/21_tidy_long_short_tables/slides_tidy_long_short_tables.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
     </tr>
 
+  </tbody>
+</table>
+</div>
+
+<!--
     <tr class="week-row"><td colspan="5">Week 2</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Tidy Tabular Data</td>
-      <td><a href="slides/21_tidy_long_short_tables/slides_tidy_long_short_tables.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-02.html"><span class="badge-lab">Lab 2</span></a></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="date-cell"></td>
+      <td class="date-cell">Tue, Jan 12</td>
       <td class="topic-cell">Dataframe Transformations</td>
       <td><a href="slides/22_transform/slides-transform.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td></td>
+      <td><span class="badge-lab">Lab 2</span></td>
       <td><a href="hw/hw-01.html"><span class="badge-hw">HW 1</span></a></td>
+    </tr>
+    <tr>
+      <td class="date-cell">Thu, Jan 14</td>
+      <td class="topic-cell">Sampling: Designs and Populations</td>
+      <td><a href="slides/30_sampling/slides_sampling_1.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
+      <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 3</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Sampling</td>
-      <td><a href="slides/30_sampling/slides_sampling.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-03.html"><span class="badge-lab">Lab 3</span></a></td>
+      <td class="date-cell">Tue, Jan 19</td>
+      <td class="topic-cell">Sampling: Simulation and Bias</td>
+      <td><a href="slides/30_sampling/slides_sampling_2.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 3</span></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
+      <td class="date-cell">Thu, Jan 21</td>
+      <td class="topic-cell">Visualization: Foundations</td>
+      <td><a href="slides/41_visualization/week4-visualization_1.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 4</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Visualization</td>
-      <td><a href="slides/41_visualization/week4-visualization.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td></td>
-      <td></td>
+      <td class="date-cell">Tue, Jan 26</td>
+      <td class="topic-cell">Visualization: Color and Exploration</td>
+      <td><a href="slides/41_visualization/week4-visualization_2.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 4</span></td>
+      <td><a href="hw/hw-02.html"><span class="badge-hw">HW 2</span></a></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
+      <td class="date-cell">Thu, Jan 28</td>
+      <td class="topic-cell">Exploratory Analysis &amp; Density Estimation</td>
+      <td><a href="slides/50_smoothing/week5-density.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
-      <td><a href="hw/hw-02.html"><span class="badge-hw">HW 2</span></a></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 5</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Density Estimation and Smoothing</td>
-      <td><a href="slides/50_smoothing/density_and_smoothing.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-04.html"><span class="badge-lab">Lab 4</span></a></td>
+      <td class="date-cell">Tue, Feb 2</td>
+      <td class="topic-cell">Density Estimation, Mixture Models &amp; Smoothing</td>
+      <td><a href="slides/50_smoothing/week5-smoothing.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
+      <td class="date-cell">Thu, Feb 4</td>
+      <td class="topic-cell">Principal Component Analysis</td>
+      <td><a href="slides/6_PCA/week6-pca.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 6</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Principal Component Analysis</td>
-      <td><a href="slides/6_PCA/week6-pca.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-05.html"><span class="badge-lab">Lab 5</span></a></td>
+      <td class="date-cell">Tue, Feb 9</td>
+      <td class="topic-cell"><strong>Midterm Exam</strong></td>
+      <td></td>
+      <td></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
-      <td></td>
+      <td class="date-cell">Thu, Feb 11</td>
+      <td class="topic-cell">Bootstrapping</td>
+      <td><a href="slides/71_bootstrapping/slides_bootstrap_1.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 5</span></td>
       <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 7</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Bootstrapping</td>
-      <td><a href="slides/71_bootstrapping/slides_bootstrap.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-06.html"><span class="badge-lab">Lab 6</span></a></td>
-      <td></td>
+      <td class="date-cell">Tue, Feb 16</td>
+      <td class="topic-cell">Bootstrapping: Confidence Intervals</td>
+      <td><a href="slides/71_bootstrapping/slides_bootstrap_2.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 6</span></td>
+      <td><a href="hw/hw-03.html"><span class="badge-hw">HW 3</span></a></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
+      <td class="date-cell">Thu, Feb 18</td>
+      <td class="topic-cell">Randomized Responses &amp; Data Privacy</td>
+      <td><a href="slides/8_privacy/slides_privacy_1.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
-      <td><a href="hw/hw-03.html"><span class="badge-hw">HW 3</span></a></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 8</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Randomized Responses and Data Privacy</td>
-      <td><a href="slides/8_privacy/slides_randomized_responses.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-07.html"><span class="badge-lab">Lab 7</span></a></td>
+      <td class="date-cell">Tue, Feb 23</td>
+      <td class="topic-cell">Data Privacy: Survey Analysis</td>
+      <td><a href="slides/8_privacy/slides_privacy_2.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 7</span></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
+      <td class="date-cell">Thu, Feb 25</td>
+      <td class="topic-cell">Linear Models: Least Squares</td>
+      <td><a href="slides/9_linear_models/linear_models_1.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 9</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Linear Models</td>
-      <td><a href="slides/9_linear_models/linear_models.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
-      <td><a href="labs/lab-08.html"><span class="badge-lab">Lab 8</span></a></td>
+      <td class="date-cell">Tue, Mar 2</td>
+      <td class="topic-cell">Linear Models: Multiple Regression</td>
+      <td><a href="slides/9_linear_models/linear_models_2.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td><span class="badge-lab">Lab 8</span></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
-      <td></td>
+      <td class="date-cell">Thu, Mar 4</td>
+      <td class="topic-cell">Causality</td>
+      <td><a href="slides/92_causality/causality.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
       <td></td>
       <td></td>
     </tr>
 
     <tr class="week-row"><td colspan="5">Week 10</td></tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell">Causality</td>
-      <td><a href="slides/92_causality/causality.html" target="_blank"><span class="badge-slide">Slides</span></a></td>
+      <td class="date-cell">Tue, Mar 9</td>
+      <td class="topic-cell"></td>
+      <td></td>
       <td></td>
       <td></td>
     </tr>
     <tr>
-      <td class="date-cell"></td>
-      <td class="topic-cell"></td>
+      <td class="date-cell">Thu, Mar 11</td>
+      <td class="topic-cell"><strong>Final Exam</strong></td>
       <td></td>
       <td></td>
       <td><a href="hw/hw-04.html"><span class="badge-hw">HW 4</span></a></td>
     </tr>
 
-  </tbody>
-</table>
-</div>
+-->
 <script>
   document.querySelectorAll('a.badge-slide').forEach(a => a.target = '_blank');
   document.querySelectorAll('.schedule-table a[href^="http"]').forEach(a => a.target = '_blank');

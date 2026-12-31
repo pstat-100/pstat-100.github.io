@@ -1,0 +1,119 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Sampling: Designs and Populations"
+format:
+  revealjs:
+    theme: [default, ../../styles.scss]
+    slide-number: true
+    preview-links: auto
+    html-math-method: mathjax
+    scrollable: true
+    width: 1280
+    embed-resources: true
+    footnotes-hover: true
+    footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+    logo: ""
+    title-slide-attributes:
+      data-background-color: "#003660"
+knitr:
+  opts_chunk:
+    fig.align: center
+execute:
+  eval: true
+  echo: true
+---
+
+```{r setup, echo = F}
+library(tidyverse)
+library(countdown)
+library(fixest)
+library(modelsummary) # Make sure you have >=v2.0.0
+library(GGally)
+library(ggokabeito)
+library(reshape2)
+library(pander)
+library(gridExtra)
+library(cowplot)
+library(patchwork)
+```
+
+
+## Why sampling?
+
+Let's say we want to know the average body weight of a species of animal.
+
+What we should do in practice depends on the specific kind...
+
+
+## Case 1: Pinta Island tortoise
+
+A recently extinct subspecies of Galápagos tortoise (2012)
+
+Lonesome George, the last known individual of his species, at the Charles Darwin Research Station in 2006.
+
+<center>![](figures/george.png){width="50%"}</center>
+
+No statistics needed!
+
+## Case 2: Vaquita
+
+There are less than 20 alive. 
+
+It is possible to conduct a **census**. In such cases, we can, in principle, measure every individual in the **target population**. In this case **sample** = **population**.
+
+<center>![](figures/Vaquita.jpg){width="50%"}</center>
+
+##  Case 3: Red-tailed hawk
+
+There are hundreds of thousands across North America, including plenty here in Santa Barbara.
+
+It’s not practical to conduct a **census** here (far too many, and they're hard to catch!).
+
+
+<center>![](figures/hawk.jpg){width="50%"}</center>
+
+
+## Population, frame, and sample
+
+Researchers capture and band hawks so that individuals can be identified, measured and released. In this context, the following three sampling concepts are meaningfully different:
+
+**target population**: All red-tailed hawks living in the Santa Barbara area. 
+
+. . . 
+
+**sampling frame**: Hawks that can be located and captured. Birds nesting outside the surveyed area are excluded from the sampling frame, because they are never encountered and it is not possible to sample them.
+
+. . . 
+
+**sample**: The 50 hawks that were captured and measured.
+
+## Population, frame and sample
+    
+More generally,
+
+-  **Target population**: the collection of individuals we aim to measure.
+
+-   **Access/Sampling frame**: the population we can realistically sample from (we do not enforce it to be a strict subset of the target population).
+
+-   **Sample**: the subset we actually observe.
+
+## Another Example: Voter Turnout
+
+Suppose we would like to determine which US voters are most likely to vote for a particular candidate in a local election, and suppose we do so by way of a text survey, i.e., a survey sent to people’s smartphones.
+
+. . . 
+
+Is a person who is eligible to vote, lives in this area, but does not have a phone included in the target population? Are they included in the sampling frame?
+
+. . . 
+
+Is a person who has a smartphone, lives in this area, but not eligible to vote included in the target population? Sampling frame?
+
+## Example: Voter Turnout
+
+![](figures/voter_sample.svg)
+
+## Example: Voter Turnout
+
+![](figures/voter_sample2.svg)
+

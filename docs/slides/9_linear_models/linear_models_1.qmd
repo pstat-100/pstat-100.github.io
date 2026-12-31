@@ -1,0 +1,696 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Linear Models: Least Squares"
+format:
+  revealjs:
+    theme: [default, ../../styles.scss]
+    slide-number: true
+    preview-links: auto
+    html-math-method: mathjax
+    scrollable: true
+    width: 1280
+    embed-resources: true
+    auto-stretch: false # otherwise plots below code shrink to fit the leftover space
+    footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+    logo: ""
+    title-slide-attributes:
+      data-background-color: "#003660"
+knitr:
+  opts_chunk:
+    fig.align: center
+execute:
+  eval: true
+  echo: true
+  message: false
+---
+
+```{r, echo = FALSE}
+rm(list = ls())
+library(tidyverse)
+library(gt)
+theme_set(theme_bw(base_size = 16))
+
+# colors shared with the bootstrap lecture
+pop_col  <- "#D9A43B" # population / truth
+boot_col <- "#047C91" # bootstrap
+est_col  <- "#6D7D33" # estimates computed from a sample
+hist_col <- "#C9BF9D"
+```
+
+
+# Why linear models?
+
+## Recall: kernel smoothing
+
+In the smoothing lecture we predicted life expectancy from (log) GDP per capita with a kernel smoother.
+
+```{r}
+life <- read_csv("data/life-gdp.csv") |>
+  filter(Year == 2000) |>
+  select(country = `Country Name`, life_exp = All, gdp = `GDP per capita`) |>
+  mutate(log_gdp = log2(gdp))
+
+b_cv <- 1.1 # bandwidth chosen by leave-one-out cross-validation in the smoothing lecture
+ks_fit <- ksmooth(life$log_gdp, life$life_exp, kernel = "normal", bandwidth = b_cv)
+```
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 5
+life |>
+  ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point(alpha = 0.5) +
+  geom_line(aes(x = x, y = y), data = as_tibble(ks_fit), color = "red", linewidth = 1.2) +
+  labs(x = "log GDP per capita", y = "Life expectancy (years)")
+```
+
+To predict at $x$, we take a weighted average of the life expectancies of countries with GDP near $x$. There are no assumptions about the shape of the curve.
+
+## Least squares lines
+
+Now add the **least squares line** (we'll define it shortly):
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 5
+life_fit <- lm(life_exp ~ log_gdp, data = life)
+
+life |>
+  ggplot(aes(x = log_gdp, y = life_exp)) +
+  geom_point(alpha = 0.5) +
+  geom_line(aes(x = x, y = y, color = "kernel smoother"), data = as_tibble(ks_fit), linewidth = 1.2) +
+  geom_abline(aes(intercept = coef(life_fit)[1], slope = coef(life_fit)[2],
+                  color = "least squares line"), linewidth = 1.2) +
+  scale_color_manual(values = c("kernel smoother" = "red", "least squares line" = "blue")) +
+  labs(x = "log GDP per capita", y = "Life expectancy (years)", color = NULL) +
+  theme(legend.position = "top")
+```
+
+The line is described by just two numbers, an intercept and a slope:
+
+```{r}
+coef(lm(life_exp ~ log_gdp, data = life))
+```
+
+## Which one predicts better?
+
+We can use leave-one-out cross-validation to decide which method is better.
+
+```{r}
+loo_kernel <- numeric(nrow(life))
+loo_line <- numeric(nrow(life))
+
+for (i in 1:nrow(life)) {
+  train <- life[-i, ]
+  test <- life[i, ]
+  loo_kernel[i] <- ksmooth(train$log_gdp, train$life_exp, kernel = "normal",
+                           bandwidth = b_cv, x.points = test$log_gdp)$y
+  loo_line[i] <- predict(lm(life_exp ~ log_gdp, data = train), newdata = test)
+}
+
+cv_results <- tibble(method = c("kernel smoother", "straight line"),
+                     cv_rmse = c(sqrt(mean((life$life_exp - loo_kernel)^2)),
+                                 sqrt(mean((life$life_exp - loo_line)^2))))
+cv_results
+```
+
+Kernel smoothing is a little better: the trend flattens out for rich countries, and the straight line can't capture that. But the error is only slightly worse, with the average prediction error `r round(diff(cv_results$cv_rmse), 1)` years larger.
+
+## So why linear models?
+
+Linear models are the most widely used tool in statistics. Some reasons:
+
+. . .
+
+1. **A one-number summary.** "How much longer do people live in richer countries?" Each doubling of GDP per capita increases the life expectancy by `r round(coef(life_fit)[2] * log(2), 1)` more years of life expectancy, on average. A smooth curve has no single number to report.
+
+. . .
+
+2. **Many predictor variables.** A kernel smoother needs neighbors that are close for every predictor variable. With several variables, that breaks down quickly (we only showed smoothers with one predictor).
+
+. . .
+
+3. **Adjusting for other variables.** "Comparing countries with the *same GDP*, how is health expenditure related to life expectancy?" A linear model answers this directly.
+
+. . .
+
+4. **Stability.** A line is actually a very rigid smoother. It may have some bias, but it has low variance. (Recall the bias–variance tradeoff.)
+
+. . .
+
+5. **Uncertainty.** It is straightforward to put a standard error and a confidence interval on a slope.
+
+6. **Foundational** The theory of linear models sets the foundation for more sophisticated methods.
+
+<!-- ## The curse of dimensionality -->
+
+<!-- Suppose each variable is spread evenly over its range, and the kernel window covers 20% of the range of each variable. With $n = 2000$ observations, how many neighbors fall in the window? -->
+
+<!-- ```{r} -->
+<!-- tibble(n_variables = c(1, 2, 3, 5, 10), -->
+<!--        fraction_in_window = 0.2^n_variables, -->
+<!--        expected_neighbors = 2000 * 0.2^n_variables) -->
+<!-- ``` -->
+
+<!-- With 5 variables the window is usually empty. To keep enough neighbors, the window must grow so wide that it is no longer "local". -->
+
+<!-- . . . -->
+
+<!-- A linear model avoids this by assuming a simple shape: each variable moves the prediction up or down by a fixed amount per unit. It uses *all* the data to estimate each of those amounts. -->
+
+## Goals of modeling
+
+Models serve three main purposes:
+
+- **Description**: summarize the observed data (e.g., a slope).
+
+- **Inference**: draw conclusions about a larger population than the observed data (e.g., a confidence interval for the slope).
+
+- **Prediction**: predict the response for new units before it is observed.
+
+. . .
+
+Kernel smoothing is mostly a prediction (and visualization) tool. Linear models do all three.
+
+# Least squares
+
+## A familiar example
+
+In HW2 you made this plot with `geom_smooth(method = "lm")`:
+
+<center>![](figures/fig1-hw2.png){width="55%"}</center>
+
+What is `lm` actually computing? And what do the gray bands mean?
+
+## The SEDA data
+
+```{r}
+seda <- read_csv("data/seda.csv")
+
+regdata <- seda |>
+  filter(subject == "math") |>
+  drop_na() |>
+  select(-subject)
+
+head(regdata, 3)
+nrow(regdata)
+```
+
+- Each row is a California school district.
+- `log_income`: log of the district's median household income.
+- `gap`: average math score of boys minus girls, in standard deviations of the national average. Positive values favor boys.
+
+## The data as pairs
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 5
+regdata |>
+  ggplot(aes(x = log_income, y = gap)) +
+  geom_point(shape = 1) +
+  theme_bw(base_size=16) +
+  labs(x = "log median income", y = "math gap (boys - girls)")
+```
+
+The data are $n = `r nrow(regdata)`$ pairs, one per district: $(x_1, y_1), \dots, (x_n, y_n)$, where $x$ is log income and $y$ is the gap.
+
+## Lines and residuals
+
+A line has an intercept $b_0$ and a slope $b_1$: $\;y = b_0 + b_1 x$.
+
+The points never fall exactly on a line. But we can always write each $y_i$ as a point on the line plus a **residual**:
+
+$$y_i = \underbrace{b_0 + b_1 x_i}_\text{line} + \underbrace{e_i}_\text{residual}$$
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 4.5
+slr <- lm(gap ~ log_income, data = regdata)
+
+regdata |>
+  ggplot(aes(x = log_income, y = gap)) +
+  geom_segment(aes(xend = log_income, yend = fitted(slr)), color = "gray60", alpha = 0.6) +
+  geom_point(shape = 1) +
+  geom_abline(intercept = coef(slr)[1], slope = coef(slr)[2], color = "red", linewidth = 1) +
+  labs(x = "log median income", y = "math gap (boys - girls)")
+```
+
+Each residual (gray) is the vertical distance from a point to the line: $e_i = y_i - (b_0 + b_1 x_i)$.
+
+## Which line is best?
+
+Every choice of $b_0, b_1$ gives a different set of residuals. Here are three candidates, with the **sum of squared residuals** (SSR) for each:
+
+```{r, echo = FALSE}
+#| fig-width: 13
+#| fig-height: 5
+candidates <- tibble(
+  line = c("A: flat, at the average gap", "B: 50% steeper than C", "C: least squares"),
+  b1 = c(0, 1.5 * coef(slr)[2], coef(slr)[2]),
+  b0 = mean(regdata$gap) - b1 * mean(regdata$log_income)
+) |>
+  mutate(ssr = map2_dbl(b0, b1, \(a, b) sum((regdata$gap - a - b * regdata$log_income)^2)),
+         label = paste0(line, "\nSSR = ", round(ssr, 2)))
+
+candidates |>
+  cross_join(regdata) |>
+  mutate(on_line = b0 + b1 * log_income) |>
+  ggplot(aes(x = log_income, y = gap)) +
+  geom_segment(aes(xend = log_income, yend = on_line), color = "gray60", alpha = 0.6) +
+  geom_point(shape = 1, alpha = 0.6) +
+  geom_abline(aes(intercept = b0, slope = b1), data = candidates, color = "red", linewidth = 1) +
+  facet_wrap(~ label) +
+  labs(x = "log median income", y = "math gap")
+```
+
+## The least squares line
+
+Choose the intercept and slope that make the sum of squared residuals as small as possible:
+
+$$\text{SSR}(b_0, b_1) = \sum_{i=1}^n \big(y_i - b_0 - b_1 x_i\big)^2$$
+
+The minimizers, written $\hat\beta_0$ and $\hat\beta_1$, give the **least squares line** (also called *ordinary least squares*, or OLS).
+
+. . .
+
+- By squaring the residuals, we try to avoid lines with big outliers.
+
+- Least squares is just a rule for summarizing a scatterplot with a line. We'll bring in randomness later, to quantify uncertainty.
+
+## A familiar special case: the mean
+
+With no $x$ at all, the best constant $c$ minimizes $\sum_i (y_i - c)^2$. The answer is the sample mean:
+
+```{r}
+ssr_constant <- function(c) sum((regdata$gap - c)^2)
+optimize(ssr_constant, interval = c(-1, 1))$minimum
+mean(regdata$gap)
+```
+
+. . .
+
+So the least squares line extends the mean: instead of one average, it gives an average that changes (linearly) with $x$.
+
+Kernel smoothing was a *local* average. Least squares fits one *global* line.
+
+## Computing the least squares line in R
+
+```{r}
+slr <- lm(gap ~ log_income, data = regdata)
+coef(slr)
+```
+
+. . .
+
+Check: minimize the SSR directly with a general-purpose optimizer.
+
+```{r}
+ssr <- function(b) sum((regdata$gap - b[1] - b[2] * regdata$log_income)^2)
+optim(c(0, 0), ssr, method = "BFGS")$par
+```
+
+Same answer. `lm` doesn't search: there is an exact formula for the minimizer (see the [optional appendix](#least-squares-formula) or PSTAT 126).
+
+## Terminology
+
+$$y_i = \hat\beta_0 + \hat\beta_1 x_i + e_i$$
+
+- $y$ is the **response** variable (here, the gap).
+
+- $x$ is the **explanatory** variable (also called a *predictor* or *feature*; here, log income).
+
+- $\hat\beta_0, \hat\beta_1$ are the estimated **coefficients**: the intercept and the slope.
+
+- $\hat y_i = \hat\beta_0 + \hat\beta_1 x_i$ is the **fitted value** for unit $i$: the point on the line.
+
+- $e_i = y_i - \hat y_i$ is the **residual** for unit $i$.
+
+## Fitted values and residuals
+
+```{r}
+regdata <- regdata |>
+  mutate(fitted = fitted(slr),
+         residual = resid(slr)) # same as gap - fitted
+
+head(regdata, 3)
+```
+
+. . .
+
+Two properties of least squares residuals:
+
+```{r}
+mean(regdata$residual)                     # residuals average to zero
+cor(regdata$residual, regdata$log_income)  # and are uncorrelated with x
+```
+
+The line has used up all the *linear* information in $x$. Any pattern left in the residuals is non-linear.
+
+## Interpreting the slope
+
+```{r}
+coef(slr)
+```
+
+**Slope:** comparing two districts whose log median income differs by 1, the math gap is on average `r round(coef(slr)[2], 3)` higher (more in favor of boys) in the higher-income district.
+
+. . .
+
+A difference of 1 in log income is hard to picture. A difference of $\log 2 \approx 0.69$ is a *doubling* of income:
+
+```{r}
+coef(slr)[2] * log(2)
+```
+
+Comparing two districts where one has twice the median income of the other, the math gap is on average `r round(coef(slr)[2] * log(2), 3)` standard deviations more in favor of boys in the richer district.
+
+## Interpreting the intercept
+
+**Intercept:** the value of the line at $x = 0$, i.e., a median income of $e^0 = \$1$.
+
+```{r}
+range(exp(regdata$log_income))
+```
+
+The intercept is not meaningful by itself. It appropriately centers the line to run through the data.
+
+## Interpreting Coefficients
+
+**General templates:**
+
+- (Intercept) At [$x = 0$], the line's value for [response] is [$\hat\beta_0$ units].
+
+- (Slope) Comparing units that differ by [one unit of $x$], [response] is on average [$\hat\beta_1$ units] higher in the unit with the larger $x$.
+
+These describe associations. They don't say what would happen if one district's income changed. We cannot make **causal** claims without more assumptions.
+
+## Prediction
+
+To predict for a district with median income \$86,000, plug in $x_{new} = \log(86000)$:
+
+$$\hat y_{new} = \hat\beta_0 + \hat\beta_1 \log(86000)$$
+
+```{r}
+coef(slr)[1] + coef(slr)[2] * log(86000)
+
+new_district <- tibble(log_income = log(86000))
+predict(slr, newdata = new_district)
+```
+
+How much should we trust this number? What are we estimating and what is the uncertainty?
+
+# What are we estimating?
+
+## The line depends on the sample
+
+If we had observed a different set of districts, we would get a different least squares line.
+
+. . .
+
+So the least squares line is an estimate (like a sample mean).  This means it has a sampling distribution.
+
+. . .
+
+| | Single variable | Regression |
+|---|---|---|
+| Population quantity (target) | population mean $\mu$ | population least squares line $\beta_0, \beta_1$ |
+| Estimate from the sample | sample mean $\hat\mu$ | least squares line $\hat\beta_0, \hat\beta_1$ |
+
+The **population least squares line** is the line we would get if we could fit least squares to the *entire population*.
+
+## Even if the truth is curved
+
+The population least squares line is the **best linear approximation** to the population. It is well defined whether or not the true relationship is a straight line.
+
+```{r, echo = FALSE}
+#| fig-width: 11
+#| fig-height: 5.5
+set.seed(2026)
+N <- 20000
+sim_pop <- tibble(x = runif(N, 0, 10)) |>
+  mutate(avg = 20 * (1 - exp(-x / 3)),          # curved average
+         y = avg + rnorm(N, sd = 1 + 0.4 * x))   # spread grows with x
+
+pop_line <- coef(lm(y ~ x, data = sim_pop))
+
+sample_lines <- map_dfr(1:20, \(s) {
+  sim_sample <- slice_sample(sim_pop, n = 25)
+  b <- coef(lm(y ~ x, data = sim_sample))
+  tibble(b0 = b[1], b1 = b[2])
+})
+
+sim_pop |>
+  slice_sample(n = 3000) |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point(alpha = 0.15, color = "gray40", size = 0.8) +
+  geom_abline(aes(intercept = b0, slope = b1), data = sample_lines,
+              color = est_col, alpha = 0.6, linewidth = 0.6) +
+  geom_line(aes(y = avg), linetype = "dashed", linewidth = 1) +
+  geom_abline(intercept = pop_line[1], slope = pop_line[2], color = pop_col, linewidth = 2) +
+  labs(title = "A simulated population: the average of y is curved, and the spread grows with x",
+       subtitle = "dashed: true average  |  gold: population least squares line  |  green: lines from 20 samples of n = 25") +
+  theme(plot.title = element_text(size = 15), plot.subtitle = element_text(size = 13))
+```
+
+The sample lines scatter around the gold line. The gold line is the target, even though no line describes the curve exactly.
+
+## Assumption-lean regression
+
+A general "assumption-lean" framework:
+
+- **We assume** the units (rows) are a random sample of  $x$ and $y$ pairs from the population
+
+- We **don't assume** that the true relationship is a straight line
+- We **don't assume** that the spread around the line is the same at every $x$ (called "homoskedasticity" in 126)
+- We **don't assume** that the residuals follow a bell curve (normal distribution).
+
+## Assumption-lean regression
+
+The **assumption-lean** regression (Berk, Buja, Brown, et al., "Assumption Lean Regression", *The American Statistician*, 2021) emphasizes the utility of linear models as an approximation to the truth.
+
+Other courses (e.g., PSTAT 126) add the extra assumptions above and derive formulas for standard errors from them. We'll compute standard errors from the bootstrap instead.
+
+<!-- ## When to be careful -->
+
+<!-- The one assumption we keep still matters: -->
+
+<!-- - **Sketchy sampling.** If units were not sampled at random, the population target is unclear, and the bootstrap cannot fix bias (recall the hawks: the bootstrap sees variability, not bias). -->
+
+<!-- - **Very small samples.** With only a handful of units, the fitted line is unstable, and the bootstrap can be unreliable too. -->
+
+<!-- . . . -->
+
+<!-- For SEDA, the population is conceptual: think of these 625 districts as one draw of the districts and student cohorts that *could* have been tested. In the tree cover case study, we'll have an actual population to check our answers against. -->
+
+## The Paired Bootstrap
+
+The rule from the bootstrap lecture: **resample whole units (rows), so every variable that belongs to a unit stays with that unit.**
+
+For regression, resample districts. Each district brings its $(x, y)$ pair with it. This is the **paired bootstrap**.
+
+. . .
+
+1. Resample $n$ districts with replacement.
+2. Fit least squares to the bootstrap sample. Save the intercept and slope.
+3. Repeat many times. The spread of the saved slopes estimates the standard error of $\hat\beta_1$.
+
+## One bootstrap sample
+
+```{r}
+set.seed(100)
+boot_districts <- regdata |> slice_sample(n = nrow(regdata), replace = TRUE)
+coef(lm(gap ~ log_income, data = boot_districts))
+coef(slr) # our estimate, for comparison
+```
+
+Some districts appear more than once and others not at all, so the line moves a little.
+
+## The complete bootstrap
+
+```{r}
+set.seed(1)
+n_bootstrap <- 2000
+boot_coefs <- tibble(intercept = numeric(n_bootstrap),
+                     slope = numeric(n_bootstrap))
+
+for (rep_id in 1:n_bootstrap) {
+  boot_districts <- regdata |> slice_sample(n = nrow(regdata), replace = TRUE)
+  boot_fit <- lm(gap ~ log_income, data = boot_districts)
+  boot_coefs$intercept[rep_id] <- coef(boot_fit)[1]
+  boot_coefs$slope[rep_id] <- coef(boot_fit)[2]
+}
+
+head(boot_coefs)
+```
+
+## 50 bootstrap lines
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 5.5
+regdata |>
+  ggplot(aes(x = log_income, y = gap)) +
+  geom_point(shape = 1, alpha = 0.5) +
+  geom_abline(aes(intercept = intercept, slope = slope), data = slice_head(boot_coefs, n = 50),
+              color = boot_col, alpha = 0.3) +
+  geom_abline(intercept = coef(slr)[1], slope = coef(slr)[2], color = est_col, linewidth = 1.2) +
+  labs(x = "log median income", y = "math gap (boys - girls)")
+```
+
+Each teal line is the least squares line from one bootstrap sample; the green line is our estimate. The lines fan out at the edges, where there are fewer districts.
+
+## Bootstrap distribution of the slope
+
+```{r}
+slope_se <- sd(boot_coefs$slope)
+slope_ci <- quantile(boot_coefs$slope, probs = c(0.025, 0.975))
+slope_se
+slope_ci
+```
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 4.5
+ggplot(boot_coefs, aes(x = slope)) +
+  geom_histogram(bins = 40, fill = hist_col, color = "white") +
+  geom_vline(xintercept = slope_ci, color = boot_col, linewidth = 1.5) +
+  geom_vline(xintercept = coef(slr)[2], color = est_col, linewidth = 1.5) +
+  labs(x = "bootstrap slope", y = "count")
+```
+
+We report: slope `r round(coef(slr)[2], 3)`, bootstrap standard error `r round(slope_se, 3)`, 95% CI [`r round(slope_ci[1], 3)`, `r round(slope_ci[2], 3)`].
+
+## Was the income association a fluke?
+
+The 95% confidence interval for the slope does not include 0. So we're confident the population slope is positive: in richer districts, the math gap tends to be more in favor of boys.
+
+. . .
+
+Per doubling of income, multiply by $\log 2$:
+
+```{r}
+slope_ci * log(2)
+```
+
+"We are 95% confident that, comparing two districts where one has twice the median income of the other, the average math gap is between `r round(slope_ci[1] * log(2), 3)` and `r round(slope_ci[2] * log(2), 3)` standard deviations more in favor of boys in the richer district."
+
+## A common mistake: resampling $x$ and $y$ separately
+
+What goes wrong here?
+
+```{r}
+set.seed(100)
+boot_slopes_wrong <- numeric(n_bootstrap)
+
+for (rep_id in 1:n_bootstrap) {
+  x_star <- sample(regdata$log_income, replace = TRUE)
+  y_star <- sample(regdata$gap, replace = TRUE)
+  boot_slopes_wrong[rep_id] <- coef(lm(y_star ~ x_star))[2]
+}
+
+c(center = mean(boot_slopes_wrong), se = sd(boot_slopes_wrong))
+```
+
+. . .
+
+Resampling $x$ and $y$ separately breaks up the pairs, so each bootstrap sample has *no relationship* between income and gap. The slopes center on 0 instead of on our estimate, `r round(coef(slr)[2], 3)`.
+
+**Rule:** resample whole units, so each district's $x$ stays with its $y$.
+
+## An uncertainty band for the line
+
+At each income level, the 2.5% and 97.5% quantiles of the 2000 bootstrap lines give a band:
+
+```{r}
+income_grid <- tibble(log_income = seq(min(regdata$log_income), max(regdata$log_income),
+                                       length.out = 100))
+
+band <- expand_grid(boot_coefs, income_grid) |>
+  mutate(on_line = intercept + slope * log_income) |>
+  group_by(log_income) |>
+  summarize(lower = quantile(on_line, 0.025),
+            upper = quantile(on_line, 0.975))
+```
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 4.5
+regdata |>
+  ggplot(aes(x = log_income)) +
+  geom_point(aes(y = gap), shape = 1, alpha = 0.4) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), data = band, fill = boot_col, alpha = 0.4) +
+  geom_abline(intercept = coef(slr)[1], slope = coef(slr)[2], color = est_col, linewidth = 1.2) +
+  labs(x = "log median income", y = "math gap (boys - girls)")
+```
+
+This is essentially the gray band that `geom_smooth(method = "lm")` drew in HW2.
+
+## The band is for the line, not for districts
+
+The band shows where the **population line** (the average gap at each income) plausibly lies. It says nothing about where individual districts fall.
+
+```{r}
+# the band's limits at each district's own income (approx() interpolates)
+lower_i <- approx(band$log_income, band$lower, xout = regdata$log_income)$y
+upper_i <- approx(band$log_income, band$upper, xout = regdata$log_income)$y
+
+inside_band <- regdata$gap >= lower_i & regdata$gap <= upper_i
+mean(inside_band) # fraction of districts inside the band
+```
+
+Only about `r round(100 * mean(inside_band))`% of districts fall inside it. (Compare: a CI for a median is not a range for 95% of the data.)
+
+## Predicting a new district
+
+For a district with median income \$86,000:
+
+```{r}
+x_new <- log(86000)
+pred_new <- coef(slr)[1] + coef(slr)[2] * x_new
+
+# the average gap among districts with this income: bootstrap the line's height
+boot_pred_new <- boot_coefs$intercept + boot_coefs$slope * x_new
+quantile(boot_pred_new, probs = c(0.025, 0.975))
+
+# one individual district: add the typical spread of districts around the line
+pred_new + quantile(regdata$residual, probs = c(0.025, 0.975))
+```
+
+. . .
+
+- The **average** gap at \$86K is pinned down well.
+- The range for an **individual** district is about `r round(diff(quantile(regdata$residual, c(0.025, 0.975))) / diff(quantile(boot_pred_new, c(0.025, 0.975))))` times wider.
+- The second range assumes districts scatter around the line about equally at every income level. Check the scatterplot before trusting it.
+
+## What about `summary(lm)`?
+
+`summary()` prints a "Std. Error" for each coefficient:
+
+```{r}
+summary(slr)$coefficients
+```
+
+That column comes from a **formula** that assumes the spread around the line is the same at every $x$. The `t value` and `Pr(>|t|)` columns add a normal-distribution assumption.
+
+. . .
+
+```{r, echo = FALSE}
+set.seed(4)
+boot_life_slopes <- numeric(n_bootstrap)
+for (rep_id in 1:n_bootstrap) {
+  boot_countries <- life |> slice_sample(n = nrow(life), replace = TRUE)
+  boot_life_slopes[rep_id] <- coef(lm(life_exp ~ log_gdp, data = boot_countries))[2]
+}
+```
+
+```{r}
+se_comparison <- tibble(
+  data = c("SEDA: gap ~ log income", "Life expectancy: life_exp ~ log GDP"),
+  formula_se = c(summary(slr)$coefficients[2, "Std. Error"],
+                 summary(life_fit)$coefficients[2, "Std. Error"]),
+  bootstrap_se = c(sd(boot_coefs$slope), sd(boot_life_slopes)))
+se_comparison
+```
+
+For SEDA they roughly agree. For life expectancy the formula SE is about `r round(100 * (se_comparison$formula_se[2] / se_comparison$bootstrap_se[2] - 1))`% larger: the spread around the line is much larger among poor countries than rich ones, which breaks the formula's assumption. The paired bootstrap does not need it.
+

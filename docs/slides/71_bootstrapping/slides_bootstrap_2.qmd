@@ -1,0 +1,308 @@
+---
+ subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+ title: "Bootstrapping: Confidence Intervals"
+ format:
+   revealjs:
+     theme: [default, ../../styles.scss]
+     slide-number: true
+     preview-links: auto
+     html-math-method: mathjax
+     scrollable: true
+     width: 1280
+     embed-resources: true
+     footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+     logo: ""
+     title-slide-attributes:
+       data-background-color: "#003660"
+ knitr:
+   opts_chunk:
+     fig.align: center
+ execute:
+   eval: true
+   echo: true
+---
+
+```{r, echo = FALSE}
+rm(list = ls())
+library(ggridges)
+library(ggplot2)
+library(tidyverse)
+library(readr)
+library(dplyr)
+
+# Recreate hawk population from the sampling lecture (same seeds)
+set.seed(8888)
+n_female <- 250
+n_male   <- 250
+female_hawks <- tibble(length = rnorm(n = n_female, mean = 57.5, sd = 3), sex = "female")
+male_hawks   <- tibble(length = rnorm(n = n_male,   mean = 50.5, sd = 3), sex = "male")
+hawk_pop <- bind_rows(female_hawks, male_hawks) |>
+  mutate(bird_id = str_c("H", sprintf("%03d", row_number()))) |>
+  select(bird_id, sex, length)
+num_hawks       <- nrow(hawk_pop)
+population_mean <- mean(hawk_pop$length)
+```
+
+# Case study: hawks revisited
+
+## Recall: a biased sample of hawks
+
+In the sampling lecture we simulated a population of 500 red-tailed hawks: 250 females (about 57.5 cm long on average) and 250 males (about 50.5 cm).
+
+Lengths came from dead specimens, and females were **9 times as likely** to be sampled as males.
+
+- The **sample mean** was biased upward: too many long females.
+- **Inverse probability weighting (IPW)** removed the bias by giving each hawk the weight $w_i = 1/p_i$:
+
+$$
+\hat \mu_{IPW} = \frac{\sum_i w_i Y_i}{\sum_i w_i}
+$$
+
+. . .
+
+We also saw that IPW has a **larger variance** than the sample mean. But we learned that by drawing 1000 new samples from the full population, which we can't do in practice.
+
+. . .
+
+**Question:** with only *one* sample of 50 hawks, what is the standard error of $\hat \mu_{IPW}$?
+
+There is no simple formula like ${\rm Var}(\hat\mu) = n^{-1}{\rm Var}(Y_1)$, because the weights make the math messy. Let's bootstrap it.
+
+## Our one biased sample
+
+We use the same `hawk_pop` from the recap, and draw the same biased sample of 50 hawks as in the sampling lecture (same seed).
+
+```{r}
+hawk_pop_wt <- hawk_pop |>
+  mutate(samp_weight = if_else(sex == "female", 9, 1))
+
+set.seed(8888)
+biased_n <- 50
+samp <- hawk_pop_wt |> slice_sample(n = biased_n, weight_by = samp_weight)
+samp |> count(sex)
+```
+
+. . .
+
+We wrap the IPW estimate in a function so we can reuse it:
+
+```{r}
+ipw_mean <- function(lengths, samp_weights) {
+  w <- 1 / samp_weights
+  sum(w * lengths) / sum(w)
+}
+
+naive_est <- mean(samp$length)
+ipw_est <- ipw_mean(samp$length, samp$samp_weight)
+c(sample_mean = naive_est, ipw = ipw_est)
+```
+
+## One bootstrap sample of hawks
+
+Resample **hawks** (whole rows of `samp`) with replacement, not just their lengths. Each resampled hawk brings its sex and its sampling weight along.
+
+```{r}
+set.seed(100)
+boot_hawks <- samp |> slice_sample(n = nrow(samp), replace = TRUE)
+boot_hawks |> count(sex)
+ipw_mean(boot_hawks$length, boot_hawks$samp_weight)
+```
+
+The number of males changes from one bootstrap sample to the next, just as it would across real samples.
+
+. . .
+
+Notice there is no `weight_by = samp_weight` in the resampling step. Why not?
+
+. . .
+
+Our sample came from the biased design, so it already over-represents females. Resampling it uniformly mimics drawing new samples under that same design. Adding `weight_by` would favor females a second time.
+
+The weights belong only inside the statistic, `ipw_mean()`.
+
+## The complete bootstrap
+
+Repeat 2000 times, computing both estimators on every bootstrap sample:
+
+```{r}
+n_bootstrap <- 2e3
+boot_naive <- numeric(n_bootstrap)
+boot_ipw <- numeric(n_bootstrap)
+
+for (rep_id in 1:n_bootstrap) {
+  boot_hawks <- samp |> slice_sample(n = nrow(samp), replace = TRUE)
+  boot_naive[rep_id] <- mean(boot_hawks$length)
+  boot_ipw[rep_id] <- ipw_mean(boot_hawks$length, boot_hawks$samp_weight)
+}
+
+sd(boot_naive) # bootstrap SE of the sample mean
+sd(boot_ipw)   # bootstrap SE of the IPW estimate
+```
+
+. . .
+
+We report: IPW estimate `r round(ipw_est, 2)` cm, with bootstrap standard error `r round(sd(boot_ipw), 2)` cm.
+
+From one sample, the bootstrap reaches the conclusion that needed the whole population in the sampling lecture: the IPW estimate is about twice as variable as the sample mean.
+
+## Did the bootstrap get it right?
+
+We simulated the population, so we can check. Here is the simulation from the sampling lecture: draw 1000 new biased samples from the **whole population** (impossible in practice).
+
+```{r}
+set.seed(40221)
+n_simulation <- 1e3
+simulation_naive <- numeric(n_simulation)
+simulation_ipw <- numeric(n_simulation)
+
+for (rep_id in 1:n_simulation) {
+  simu_hawks <- hawk_pop_wt |>
+    slice_sample(n = biased_n, weight_by = samp_weight)
+  simulation_naive[rep_id] <- mean(simu_hawks$length)
+  simulation_ipw[rep_id] <- ipw_mean(simu_hawks$length, simu_hawks$samp_weight)
+}
+```
+
+. . .
+
+```{r}
+tibble(estimator = c("sample mean", "IPW"),
+       simulated_se = c(sd(simulation_naive), sd(simulation_ipw)), # needs the population
+       bootstrap_se = c(sd(boot_naive), sd(boot_ipw)))             # needs only our sample
+```
+
+The bootstrap standard errors are close to the simulated ones for both estimators.
+
+## The bootstrap sees variability, not bias
+
+We compare centered distributions: bootstrap estimates minus our estimate, versus simulated estimates minus the true mean.
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 6
+type_labels <- c("simulation\n(estimate - true mean)",
+                 "bootstrap\n(boot. estimate - our estimate)")
+
+df_centered <- tibble(
+  value = c(simulation_naive - population_mean, boot_naive - naive_est,
+            simulation_ipw - population_mean, boot_ipw - ipw_est),
+  estimator = rep(c("sample mean", "IPW"),
+                  times = c(n_simulation + n_bootstrap, n_simulation + n_bootstrap)),
+  type = rep(rep(type_labels, 2),
+             times = c(n_simulation, n_bootstrap, n_simulation, n_bootstrap))
+) |>
+  mutate(estimator = factor(estimator, levels = c("sample mean", "IPW")))
+
+ggplot(df_centered, aes(x = value, y = type, fill = type)) +
+  geom_density_ridges(alpha = 0.7, scale = 1.2) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  facet_wrap(~ estimator, ncol = 1) +
+  scale_fill_manual(values = c("#D9A43B", "#047C91")) +
+  labs(x = "difference (cm)", y = NULL) +
+  theme_minimal(base_size = 16) +
+  theme(legend.position = "none",
+        strip.text = element_text(size = 16, face = "bold"))
+```
+
+- **IPW:** the two distributions line up. The bootstrap captures the spread.
+- **Sample mean:** the spreads match, but the simulated distribution sits about 2.5 cm to the right. That shift is the bias, and the bootstrap cannot see it.
+
+. . .
+
+Why? The bootstrap treats our sample as if it were the population. Every bootstrap sample has the same female-heavy mix, so the bootstrap sample means scatter around *our* sample mean, not around the true mean.
+
+## Bootstrap confidence intervals
+
+Percentile intervals, as we did for the median:
+
+```{r}
+ci_naive <- quantile(boot_naive, probs = c(0.025, 0.975))
+ci_ipw <- quantile(boot_ipw, probs = c(0.025, 0.975))
+ci_naive
+ci_ipw
+population_mean # known only because we simulated the population
+```
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 6
+estimator_levels <- c("sample mean", "IPW")
+
+boot_df <- tibble(
+  estimate = c(boot_naive, boot_ipw),
+  estimator = factor(rep(estimator_levels, each = n_bootstrap),
+                     levels = estimator_levels)
+)
+
+ci_df <- tibble(
+  estimator = factor(estimator_levels, levels = estimator_levels),
+  lower = c(ci_naive[1], ci_ipw[1]),
+  upper = c(ci_naive[2], ci_ipw[2]),
+  estimate = c(naive_est, ipw_est)
+)
+
+ggplot(boot_df) +
+  geom_histogram(aes(x = estimate), binwidth = 0.2,
+                 fill = "#C9BF9D", color = "white") +
+  geom_vline(data = ci_df, aes(xintercept = lower),
+             color = "#047C91", linewidth = 1.5) +
+  geom_vline(data = ci_df, aes(xintercept = upper),
+             color = "#047C91", linewidth = 1.5) +
+  geom_vline(data = ci_df, aes(xintercept = estimate),
+             color = "#6D7D33", linewidth = 1.5) +
+  geom_vline(xintercept = population_mean,
+             linetype = "dashed", linewidth = 1) +
+  annotate("text", x = population_mean - 0.15, y = Inf,
+           vjust = 1.5, hjust = 1, label = "true mean", size = 5) +
+  facet_wrap(~ estimator, ncol = 1) +
+  labs(x = "bootstrap estimate of mean length (cm)", y = "count") +
+  theme_minimal(base_size = 16) +
+  theme(strip.text = element_text(size = 16, face = "bold"))
+```
+
+Blue lines: 2.5% and 97.5% bounds. Green line: our estimate. Dashed line: true mean.
+
+. . .
+
+The sample-mean interval is narrow and *confidently wrong*: it misses the true mean entirely. The IPW interval is wider, but it covers the truth.
+
+## A common mistake: resampling only the lengths
+
+What goes wrong in this version?
+
+```{r}
+set.seed(100)
+boot_ipw_wrong <- numeric(n_bootstrap)
+
+for (rep_id in 1:n_bootstrap) {
+  boot_lengths <- sample(samp$length, replace = TRUE)
+  boot_ipw_wrong[rep_id] <- ipw_mean(boot_lengths, samp$samp_weight) # weights stay put!
+}
+```
+
+. . .
+
+```{r}
+c(center = mean(boot_ipw_wrong), se = sd(boot_ipw_wrong))
+c(ipw_est = ipw_est, naive_est = naive_est, correct_boot_se = sd(boot_ipw))
+```
+
+The lengths get separated from their hawks, so a long female length can land in a male's slot and receive a male's large weight. The weights no longer correct anything. The bootstrap distribution centers on the biased sample mean instead of our IPW estimate, and its standard error is off too.
+
+. . .
+
+**Rule:** resample whole units (rows), so every variable that belongs to a hawk stays with that hawk.
+
+## Takeaways: bootstrapping the IPW estimate
+
+- The bootstrap gave a standard error for $\hat\mu_{IPW}$ with **no formula**. We just recomputed the statistic on each bootstrap sample.
+
+. . .
+
+- **Resample whole hawks, uniformly.** The sample already reflects the biased design. The weights are used only to compute the statistic.
+
+. . .
+
+- The bootstrap measures **variance, not bias**. It cannot fix a biased estimator. Fix the bias with the estimator (here, IPW), then use the bootstrap to measure what that correction costs in variance.
+
+

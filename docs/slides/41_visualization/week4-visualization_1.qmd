@@ -1,0 +1,491 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Visualization: Foundations"
+format:
+  revealjs:
+    theme: [default, ../../styles.scss]
+    slide-number: true
+    preview-links: auto
+    html-math-method: mathjax
+    scrollable: true
+    width: 1280
+    embed-resources: true
+    footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+    logo: ""
+    title-slide-attributes:
+      data-background-color: "#003660"
+knitr:
+  opts_chunk:
+    fig.align: center
+execute:
+  eval: true
+  echo: true
+---
+
+```{r, echo=FALSE}
+library(tidyverse)
+library(colorspace)
+library(patchwork)
+knitr::opts_chunk$set(fig.align="center")
+
+undev1 <- read_csv('data/hdi3.csv', na = '..') |> select(-hdi_rank)
+
+undev2 <- read_csv('data/hdi2.csv', na = '..') |> 
+    select(-one_of(c('hdi_rank', 'maternal_mortality')))
+
+undev <- left_join(undev1, undev2, by = 'country')
+```
+
+### Week 3: Explore, visually
+
+- Why visualize?
+
+- Elements of statistical graphics
+
+- Principles of effective visualization
+
+## This week: data visualization {.smaller}
+
+**Objective**: introduce the uses, types, anatomy, and construction of statistical graphics. 
+
+- **Why visualize?**
+    - No one likes reading a table
+    - Exploratory graphics: discovery
+    - Presentation graphics: communication
+
+- **Statistical graphics**
+    - Elements: axes, geometric objects, aesthetic attributes, and text
+    - Construction: mapping data to graphical elements
+    - Common statistical graphics
+
+- **Principles of effective visualization**
+    - Tips and advice
+
+## Why visualize?
+
+- Tables are not effective ways of preventing simple stories
+
+- Exploratory graphics: discovery
+
+- Presentation graphics: communication
+
+## Notice your reaction
+
+<center>![](figures/example-table.png){width="75%"}</center>
+
+(There's a reaason that tables are usually put in appendices.)
+
+## Types of graphics
+
+There is a broad distinction between:
+
+- **exploratory graphics**, which are intended to be seen only by analysts; and
+
+- **presentation graphics**, which are intended to be seen by an audience.
+
+## Types of Graphics
+
+- Exploratory graphics are made quickly in large volumes, and usually not formatted too carefully. Think of them like the pages of a sketchbook.
+
+- Presentation graphics are made with more attention to detail. 
+
+- The two are not mutually exclusive: an especially helpful exploratory graphic is often worth developing as a presentation graphic to help an audience understand 'what the data look like'.
+
+## Infographics
+
+<center>![](figures/minard.png){out.width="60%"}</center>
+
+## Infographics
+
+- Usually much more complex, meant to engage with for a long time
+
+- Dense with information presented in multiple ways
+
+- Works of art
+
+## Common statistical graphics and their uses {.smaller}
+
+Some examples:
+
+- **Single-variable graphics** are used to visualize distributions.
+    - Box plot
+    - Histogram
+    - Density 
+
+- **Two-variable graphics** are used to visualize relationships.
+    - Scatterplot
+    - Bar plot
+    - Line plot
+    - 2D density / Contour plots
+
+- **Multi-variable graphics** are used to visualize spatial data, matrices, and a collection of other data types.
+
+## The Good, The Bad and The Ugly
+
+<center>![](figures/good_bad_ugly.png){width=70%}</center>
+
+Course reference: [The Fundamentals of Data Visualization](https://clauswilke.com/dataviz/)
+
+# Elements of statistical graphics
+
+## Aesthetics
+
+![](figures/aesthetics.png){width="50%"}
+
+## Aesthetic attributes
+
+Aesthetic attributes (or 'aesthetics' for short) will mean qualities of geometric objects, like color.
+
+Primary aesthetics in graphics are:
+
+- Shape (for points)
+
+- Color (outline color and fill colro)
+
+- Point size / linewidth
+
+- Opacity
+
+## Text
+
+Text is used to:
+
+- label axes, 
+
+- label objects
+
+- create legends
+
+- set titles.
+
+Creates the story -- text gives a plot its meaning!
+
+## Statistical graphics are mappings
+
+Statistical graphics are **mappings** of dataframe columns to geometric objects and aesthetic attributes. For a simple example, consider the following time series of Cuba's population by year:
+
+```{r, echo=FALSE}
+# Read and reshape the population data
+pop <- read_csv('data/population.csv', locale = locale(encoding = 'latin1')) %>%
+  pivot_longer(
+    cols = -c(`Country Name`, `Country Code`),
+    names_to = "Year",
+    values_to = "Population"
+  ) |> 
+  mutate(Year = ymd(paste0(Year, "-01-01")))
+```
+
+```{r, echo=TRUE}
+#| output-location: slide
+
+# Create the population plot
+pop_plot <- pop %>%
+  filter(`Country Code` == 'CUB') %>%
+  ggplot(aes(x = Year, y = Population)) +
+  geom_line() +
+  labs(title = "Population of Cuba") +
+  theme_bw(base_size=16)
+
+pop_plot
+```
+
+
+```{r, echo=FALSE}
+# Read and process country info
+countryinfo <- read_csv('data/country-info.csv') %>%
+  rename(
+    `Country Code` = `alpha-3`,
+    Region = region
+  ) %>%
+  select(`Country Code`, Region)
+
+# Create population by region dataset
+popregion <- inner_join(
+  countryinfo,
+  pop,
+  by = "Country Code") |> 
+  drop_na() %>%
+  mutate(Region = as.factor(Region)) %>%
+  group_by(Region, Year) %>%
+  summarise(Population = sum(Population)) %>%
+  ungroup()
+```
+
+## Statistical graphics are mappings
+
+In the plot:
+
+- population $\longrightarrow$ y-coordinate;
+
+- year $\longrightarrow$ x-coordinate;
+
+- the line connects the rows of the dataframe.
+
+## Mapping variables to aesthetics
+
+Now consider aggregated populations by global region and year:
+
+```{r}
+print(popregion |> arrange(Year), n=10)
+```
+
+## Mapping variables to aesthetics
+
+```{r, echo=TRUE}
+#| output-location: slide
+# Create the plot
+popregion_plot <- popregion |> 
+  ggplot(aes(x = Year, y = Population, color = Region)) +
+  geom_line(alpha = 1) +
+  theme_bw()
+
+popregion_plot
+```
+
+## Mapping variables to aesthetics
+
+In this plot:
+
+- population $\longrightarrow$ y
+
+- year $\longrightarrow$ x
+
+- region $\longrightarrow$ color
+
+## Types of Variables
+
+<center>![](figures/types_of_variables.png){width=70%}</center>
+
+
+<!-- ## Box  -->
+
+<!-- ![](https://clauswilke.com/dataviz/visualizing_amounts_files/figure-html/boxoffice-vertical-1.png) -->
+
+<!-- ## Statistical graphics -->
+
+<!-- - Elements: axes, geometric objects, aesthetic attributes, and text -->
+
+<!-- - Construction: mapping data to graphical elements -->
+
+<!-- - Common statistical graphics -->
+
+<!-- ## Elements of statistical graphics -->
+
+<!-- Statistical graphics are actually quite simple. They consist of the following four elements: -->
+
+<!-- 1. **Axes** -->
+<!--     - References for all other graphical elements. -->
+<!-- 2. **Geometric objects** -->
+<!--     - Points, lines, curves, filled regions, etc. -->
+<!-- 3. **Aesthetic attributes** -->
+<!--     - Color, shape, size, opacity/transparency. -->
+<!-- 4. **Text** -->
+<!--     - Labels, legends, and titles. -->
+
+## A grammar of graphics
+
+```{r, eval=FALSE, echo=TRUE}
+ggplot(data = <DATA>) + 
+  <GEOM_FUNCTION>(mapping = aes(<MAPPINGS>))
+```
+
+A ``ggplot` consists of 
+
+- data (the input)
+
+- _at least_ one `geom_` function
+
+- mappings for each `geom_`
+
+# Common statistical graphics
+
+## Single-variable graphics: boxplot
+
+Single-variable graphics are used to display the distribution of values of a single variable.
+
+**Boxplots** show the spread, center, and skewness of values.
+
+```{r, echo=TRUE}
+#| output-location: slide
+pop_boxplot <- pop |> 
+  filter(Year == "1970-01-01") %>%
+  ggplot(aes(x = Population)) +
+  geom_boxplot(fill="gray") +
+  scale_x_log10() +
+  labs(title = "National populations in 1970") +
+  theme_bw()
+pop_boxplot
+
+```
+
+## Single-variable graphics: histogram
+
+**Histograms** show the relative frequencies of values of a single variable.
+
+One can see spread, center, skewness, and outliers, but _**also shape**_. 
+
+```{r, echo=TRUE}
+#| output-location: fragment
+# Histogram
+pop_histogram <- pop %>%
+  filter(Year == "1970-01-01") %>%
+  ggplot(aes(x = log10(Population))) +
+  geom_histogram(bins=50) +
+  labs(title = "National populations in 1970") +
+  theme_bw()
+pop_histogram
+```
+
+## Single-variable graphics
+
+**Not necessarily limited to univariate data.**
+
+For example, we could make one boxplot for each year and show the distributions of national populations for each year:
+
+```{r, echo=TRUE}
+#| output-location: slide
+
+lincoln_weather <- ggridges::lincoln_weather
+
+# Boxplot
+temp_boxplot <- lincoln_weather |> 
+  mutate(date = ymd(CST), month=as.factor(month(date))) |>
+  ggplot(aes(x=month, y=`Max Temperature [F]`)) + 
+  geom_boxplot() + theme_bw()
+temp_boxplot
+
+
+```
+
+## Single-variable graphics
+
+```{r, echo=TRUE}
+#| output-location: slide
+
+interval_plot <- lincoln_weather |> 
+  mutate(date = ymd(CST), month=as.factor(month(date))) |>
+  ggplot(aes(x=month, y=`Max Temperature [F]`)) + 
+  ggdist::stat_dotsinterval() + theme_bw()
+interval_plot
+
+```
+
+## Two-variable graphics: scatterplot
+
+Scatterplots display relationships between two variables.
+
+The pattern of scatter shows that life expectancy generally increases with GDP per capita.
+
+## Two-variable graphics: scatterplot
+
+```{r, echo=TRUE}
+#| output-location: slide
+gdp_per_cap <- read_csv("data/lab3-data.csv")
+
+gdp_per_cap |> 
+  ggplot(aes(x=log(`GDP per capita`), y=All)) + 
+  geom_point() + theme_bw(base_size=16) + ylab("Life Expectancy")
+```
+
+## Two-variable graphics: line plot
+
+Line plots display trajectories by connecting rows in a dataframe. 
+
+These can represent trends, time courses, or paths traveled.
+
+```{r, echo=TRUE}
+#| output-location: slide
+pop |> filter(`Country Name` == "Ukraine") |>
+  ggplot(aes(x=Year, y=Population)) + 
+  geom_line() + theme_bw(base_size=16)
+```
+
+## Two-variable graphics: bar plot
+
+Bar plots usually depict the relationship between the magnitude of one variable and another.
+
+For instance:
+
+```{r, echo=TRUE}
+#| output-location: slide
+country_region <- inner_join(countryinfo, pop, by = "Country Code") 
+country_region |>
+  filter(Region == "Oceania") |>
+  ggplot(aes(y=Population, x=`Country Name`)) + 
+  geom_col() 
+```
+
+## An improved bar plot
+
+```{r, echo=TRUE}
+#| output-location: slide
+country_region |>
+  filter(Region == "Oceania", Year == "2019-01-01") |>
+  mutate(`Country Name` = as.factor(`Country Name`)) |>
+  mutate(`Country Name` = fct_reorder(`Country Name`, Population)) |>
+  ggplot(aes(y=log(Population), x=`Country Name`)) + 
+  geom_col() + 
+  coord_flip() 
+```
+
+<!-- ```{r, echo=TRUE} -->
+<!-- inner_join(countryinfo, pop, -->
+<!--            by = "Country Code") |> -->
+<!--   filter(Region == "Oceania") |> -->
+<!--   ggplot(aes(y=log10(Population), x=`Country Name`)) +  -->
+<!--   geom_col() +  -->
+<!--   coord_flip() -->
+<!-- ``` -->
+
+## Multi-variable plots
+
+```{r, echo=FALSE}
+country_data <- undev |> 
+  left_join(pop |> inner_join(countryinfo,
+                              pop, by = "Country Code"), 
+            join_by(country == `Country Name`))
+```
+
+```{r, echo=TRUE}
+#| output-location: slide
+country_data |> ggplot() +
+  geom_point(aes(x=labor_participation_women, 
+                 y=gender_inequality,
+                 size=total_pop, 
+                 col=Region)) +
+  theme_bw()   
+```
+
+## Multi-variable plots
+
+In the plot:
+
+- population $\rightarrow$ size of the point
+
+- women labor participation $\rightarrow$ x-coordinate;
+
+- gender inequality $\rightarrow$ y-coordinate;
+
+- color $\rightarrow$ region
+
+## Multi-variable plots
+
+Shape files for geopgraphy:
+
+```{r, echo=FALSE}
+## Get's shape file for Africa
+africa_shape <- rnaturalearth::ne_countries(continent="Africa", 
+                                     scale = "medium", 
+                                     returnclass = "sf") 
+africa_data <- left_join(africa_shape, undev, by = join_by(name_en == country))
+
+africa_data |> select(name_en, parliament_pct_women)
+```
+
+```{r, echo=TRUE}
+#| output-location: slide
+africa_data |> 
+  ggplot() + geom_sf(aes(fill = parliament_pct_women)) +
+    scale_fill_viridis_c(option = "plasma", trans = "sqrt") + theme_void()
+```
+

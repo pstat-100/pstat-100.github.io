@@ -9,308 +9,325 @@ subtitle: "PSTAT 100 — Winter 2027"
 
 ## Objectives
 
-By the end of this lab you will be able to:
-
-- Describe the structure of an R Markdown (`.Rmd`) file
-- Use code chunk options to control output behavior
-- Create and work with vectors and data frames in R
-- Write formatted text using Markdown syntax
-- Typeset mathematical expressions using LaTeX notation
-- Load and use packages with `library()`
+- Identify the elements of an `.Rmd` file: code chunks and text
+- Execute code within `.Rmd` files in RStudio
+- Apply code style guidelines
+- Control how code chunks appear in knitted documents
+- Format text using Markdown syntax
+- Typeset mathematical expressions
 
 ---
 
-## What is R Markdown?
+## R Markdown: Integrating Text and Code
 
-An R Markdown file (`.Rmd`) weaves together prose, code, and output into a single reproducible document. When you click **Knit**, R processes the file from top to bottom: it runs every code chunk and inserts the results directly beneath each chunk, then renders the whole document into your chosen output format (PDF, HTML, or Word).
+R Markdown files (`.Rmd`) allow you to weave together R code and narrative text into a single reproducible document. When you click **Knit**, RStudio runs your code from top to bottom and produces an output document — PDF, HTML, or Word — that shows both your prose and your results side by side.
 
-This makes R Markdown ideal for data analysis reports — your narrative, your code, and your results live in one place, so anyone can reproduce your work exactly.
+This format is ideal for data analysis: your reasoning, code, and output all live in one place, so your work is fully reproducible and easy to share.
 
-### Structure of an Rmd file
+An `.Rmd` file has three components:
 
-An Rmd file has three parts:
-
-1. **YAML front matter** — the header between `---` fences. It sets the title, author, date, and output format.
+1. **YAML front matter** — the header between `---` fences that sets the title, author, date, and output format.
 2. **Markdown text** — plain prose with lightweight formatting syntax.
-3. **Code chunks** — fenced blocks beginning with ` ```{r} ` and ending with ` ``` `.
-
-A minimal Rmd looks like this:
-
-```
----
-title: "My First Report"
-author: "Your Name"
-date: "January 7, 2027"
-output: pdf_document
----
-
-## Introduction
-
-This document demonstrates R Markdown.
-```
-
-Then a code chunk starts with three backticks and `{r}`, contains R code, and ends with three backticks. Inside the chunk you might write `x <- c(1, 2, 3, 4, 5)` on one line and `mean(x)` on the next.
+3. **Code chunks** — fenced blocks that begin with ` ```{r} ` and end with ` ``` `.
 
 ---
 
-## Code Chunk Options
+## Codes: The "R" in R Markdown
 
-You can control how each chunk behaves by adding options inside the curly braces. The most useful options are listed below.
+### Basic functions
 
-| Option | Values | Effect |
-|--------|--------|--------|
-| `echo` | `TRUE` / `FALSE` | Show or hide the code |
-| `eval` | `TRUE` / `FALSE` | Run or skip the code |
-| `message` | `TRUE` / `FALSE` | Show or suppress messages |
-| `warning` | `TRUE` / `FALSE` | Show or suppress warnings |
-| `fig.height` | number (inches) | Height of figures |
-| `fig.width` | number (inches) | Width of figures |
-
-**Example — hide code, show output:**
+The code below introduces some common R functions you will use throughout the course.
 
 ```{r, eval=FALSE}
-# echo=FALSE hides the chunk; only the output appears below it
+# Create a vector
+x <- c(3, 1, 4, 1, 5, 9, 2, 6)
+
+# Summary statistics
+mean(x)
+sd(x)
+var(x)
+sort(x)
+summary(x)
+```
+
+```{r, eval=FALSE}
+# Generate a sequence
+seq(1, 10, by = 2)
+
+# Repeat a value
+rep(0, times = 5)
+
+# Check the structure of an object
+str(x)
+```
+
+### Knitting your document
+
+To knit an `.Rmd` file to PDF:
+
+1. Make sure your YAML includes `pdf_document: default` under `output:`.
+2. Click the **Knit** button (or press Ctrl/Cmd + Shift + K).
+3. The knitted PDF will appear in a new window and be saved in the same folder as your `.Rmd`.
+
+### Code chunk options
+
+You can control how each chunk behaves by adding options inside the `{r}` header. Separate multiple options with commas.
+
+| Option | Values | Default | Effect |
+|--------|--------|---------|--------|
+| `echo` | `TRUE` / `FALSE` | `TRUE` | Show or hide the code |
+| `eval` | `TRUE` / `FALSE` | `TRUE` | Run or skip the code |
+| `results` | `'markup'` / `'hide'` / `'asis'` | `'markup'` | Control how output is displayed |
+| `message` | `TRUE` / `FALSE` | `TRUE` | Show or suppress messages |
+| `warning` | `TRUE` / `FALSE` | `TRUE` | Show or suppress warnings |
+| `fig.align` | `'left'` / `'center'` / `'right'` | `'left'` | Horizontal figure alignment |
+| `fig.height` | number (inches) | `5` | Figure height |
+| `fig.width` | number (inches) | `7` | Figure width |
+
+**Example** — hide the code, show only the output:
+
+```{r, echo=FALSE, eval=FALSE}
 mean(c(10, 20, 30, 40, 50))
 ```
 
-**Example — suppress a noisy package message:**
-
-```{r, eval=FALSE}
-# message=FALSE keeps the loading banner off the page
-library(tidyverse)
-```
-
-A common pattern in finished reports is `echo=FALSE, message=FALSE` for every chunk so the reader sees only the narrative and figures. During development you usually want `echo=TRUE` so you can inspect your code.
-
-You can also set global defaults at the top of your document using `knitr::opts_chunk$set()`:
+**Setting global options** — place this in a `setup` chunk at the top of your document to apply defaults to all chunks:
 
 ```{r, eval=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-This saves you from repeating options on every single chunk.
+### Your Turn
+
+::: {.callout-tip icon=false}
+## Exercise 1
+Change the name of the chunk to your favorite author's last name. After knitting, examine the **Render** tab in RStudio and look for where the new name appears. Try introducing a command that produces an error, then knit again. How does naming the chunk help in this instance?
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 2
+Change the `results = 'hide'` option to `results = 'markup'`. Also try `results = 'asis'`. What is the difference?
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 3
+Remove the `results` option altogether. What is the default behavior? Now go to the top of the `.Rmd` file and examine the `setup` chunk. Try changing the `results` option there to one of the other options. After examining the effect on the knitted document, revert to `results = 'markup'`.
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 4
+Try adding `echo = TRUE` to the example chunk. What happens?
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 5
+Configure the chunk options so that the knitted document **shows the code but not the output**.
+:::
 
 ---
 
-## Vectors in R
-
-A **vector** is the fundamental data structure in R — an ordered collection of values of the same type. Create one with `c()` (short for *combine*).
+### Matrices
 
 ```{r, eval=FALSE}
-# Numeric vector
-heights <- c(63, 67, 70, 65, 72)
+# Create a 2x3 matrix filled by row
+A <- matrix(c(1, 2, 3, 4, 5, 6), nrow = 2, ncol = 3, byrow = TRUE)
+A
 
-# Character vector
-names_vec <- c("Alice", "Bob", "Carol", "David", "Eva")
-
-# Logical vector
-passed <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+# Assign row and column names
+rownames(A) <- c("r1", "r2")
+colnames(A) <- c("c1", "c2", "c3")
+A
 ```
 
-### Basic vector operations
-
-Arithmetic on vectors is **element-wise**: every operation is applied to each element in turn.
-
 ```{r, eval=FALSE}
-heights_cm <- heights * 2.54   # convert inches to centimeters
-heights_cm
+# Combine matrices
+B <- matrix(1:4, nrow = 2)
+C <- matrix(c(10, 20, 30, 40), nrow = 2)
+
+rbind(B, C)   # stack rows
+cbind(B, C)   # stack columns
 ```
 
-Summary statistics:
-
 ```{r, eval=FALSE}
-mean(heights)      # arithmetic mean
-median(heights)    # median
-sd(heights)        # standard deviation
-sum(heights)       # sum
-length(heights)    # number of elements
-range(heights)     # min and max
-```
-
-### Indexing
-
-Use square brackets `[ ]` to extract elements. R uses **1-based** indexing — the first element is at index 1, not 0.
-
-```{r, eval=FALSE}
-heights[1]            # first element: 63
-heights[c(1, 3)]      # first and third: 63, 70
-heights[-2]           # all except the second element
-heights[heights > 66] # elements greater than 66
-```
-
-Logical indexing is especially powerful: `heights > 66` creates a logical vector (`TRUE`/`FALSE`) and only the `TRUE` positions are returned.
-
-### Named vectors
-
-Attach labels to elements for more readable indexing:
-
-```{r, eval=FALSE}
-scores <- c(midterm = 88, final = 91, hw = 95)
-scores["final"]   # access by name: 91
-names(scores)     # retrieve all names
+# Matrix operations
+t(B)              # transpose
+B %*% C           # matrix multiplication
+solve(B)          # matrix inverse (square matrices only)
+diag(B)           # diagonal elements
 ```
 
 ---
 
-## Data Frames
+### Working with data frames
 
-A **data frame** is a rectangular table where each column is a vector and each row is one observation. It is the standard structure for datasets in R.
-
-### Creating a data frame
+A **data frame** is a rectangular table where each column is a vector and each row is one observation.
 
 ```{r, eval=FALSE}
+# Create a data frame
 students <- data.frame(
-  name   = c("Alice", "Bob", "Carol", "David"),
-  year   = c(2, 3, 2, 4),
-  gpa    = c(3.8, 3.2, 3.9, 3.5),
-  major  = c("PSTAT", "CS", "PSTAT", "Math")
+  name  = c("Alice", "Bob", "Carol", "David"),
+  year  = c(2, 3, 2, 4),
+  gpa   = c(3.8, 3.2, 3.9, 3.5)
 )
+
+str(students)      # structure
+head(students)     # first few rows
+nrow(students)     # row count
+ncol(students)     # column count
+```
+
+```{r, eval=FALSE}
+# Access a column with $
+students$gpa
+mean(students$gpa)
+
+# Add a new column
+students$passed <- students$gpa >= 3.5
 students
 ```
 
-### Exploring a data frame
+---
 
-```{r, eval=FALSE}
-str(students)     # structure: column types and a preview of values
-head(students)    # first 6 rows (or fewer if data frame is small)
-nrow(students)    # number of rows
-ncol(students)    # number of columns
-dim(students)     # vector: c(rows, columns)
+### Plots
+
+**Base R:**
+
+```{r, fig.show='hide', eval=FALSE}
+plot(students$year, students$gpa,
+     xlab = "Year", ylab = "GPA",
+     main = "GPA by Year")
 ```
 
-The output of `str()` tells you each column's data type (`num` for numeric, `chr` for character, `Factor` for categorical) and shows the first few values. Always run `str()` on a new dataset to check that columns loaded with the types you expect.
+**ggplot2:**
 
-### Accessing columns
+```{r, fig.show='hide', eval=FALSE}
+library(ggplot2)
 
-Use `$` to pull out a single column as a vector:
-
-```{r, eval=FALSE}
-students$gpa               # returns the gpa column as a numeric vector
-mean(students$gpa)         # mean GPA across all students
-table(students$major)      # frequency table for a categorical column
+ggplot(students, aes(x = year, y = gpa)) +
+  geom_point() +
+  labs(x = "Year", y = "GPA", title = "GPA by Year") +
+  theme_minimal()
 ```
 
-You can also use double-bracket notation: `students[["gpa"]]`. Both are equivalent.
+::: {.callout-tip icon=false}
+## Exercise 6 (Plots)
+Add `fig.width = 4` to the ggplot chunk and knit. Adjust the value until you are satisfied with the figure width.
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 7 (Plots)
+Add a `fig.height` option to the same chunk and adjust until you are satisfied with the aspect ratio.
+:::
+
+::: {.callout-tip icon=false}
+## Exercise 8 (Plots)
+Add `fig.align = 'center'` and confirm the figure is centered in the knitted PDF.
+:::
 
 ---
 
-## Markdown Formatting
+### Code style guidelines
 
-Markdown is a lightweight markup language that converts plain text into formatted output. Here is a quick reference:
+Consistent style makes your code easier to read and debug. Follow these guidelines:
 
-| Syntax | Rendered output |
-|--------|----------------|
+- Use `<-` for assignment (not `=`).
+- Put a space after every comma: `c(1, 2, 3)` not `c(1,2,3)`.
+- Put spaces around operators: `x <- x + 1` not `x<-x+1`.
+- Use descriptive, lowercase names with underscores: `quiz_score`, not `qs` or `QuizScore`.
+- Break long function calls across multiple lines, aligning arguments.
+- Load all packages at the **top** of the document in the setup chunk.
+
+---
+
+### RStudio settings tips
+
+**Rainbow parentheses** — colorizes nested parentheses so you can easily match pairs:
+*Tools → Global Options → Code → Display → Rainbow parentheses*
+
+**Render output in Viewer pane** — keeps the knitted document inside RStudio instead of opening a new window:
+*Tools → Global Options → R Markdown → Show output preview in: Viewer Pane*
+
+---
+
+### Brief tidyverse intro
+
+The `tidyverse` is a collection of packages designed for data science. Load it once and you get `ggplot2`, `dplyr`, `tidyr`, `readr`, and more.
+
+```{r, eval=FALSE}
+library(tidyverse)
+
+# The pipe operator |> passes the left-hand side as the first argument
+students |>
+  filter(gpa >= 3.5) |>
+  arrange(desc(gpa))
+```
+
+```{r, eval=FALSE}
+students |>
+  group_by(year) |>
+  summarise(mean_gpa = mean(gpa))
+```
+
+---
+
+### Distributions
+
+R provides four functions for every distribution, identified by a one-letter prefix:
+
+| Prefix | Function | Returns |
+|--------|----------|---------|
+| `d` | `dnorm(x)` | Density (height of the curve) at `x` |
+| `p` | `pnorm(q)` | Cumulative probability $P(X \le q)$ |
+| `q` | `qnorm(p)` | Quantile: value with cumulative probability `p` |
+| `r` | `rnorm(n)` | `n` random draws |
+
+```{r, eval=FALSE}
+# Standard normal examples
+dnorm(0)            # density at 0
+pnorm(1.96)         # P(Z <= 1.96) ≈ 0.975
+qnorm(0.975)        # z* for 97.5th percentile ≈ 1.96
+rnorm(5)            # 5 random standard normal draws
+
+# Uniform distribution: replace "norm" with "unif"
+runif(5, min = 0, max = 1)
+```
+
+---
+
+## Text: The "Markdown" in R Markdown
+
+### Formatting syntax
+
+| Syntax | Output |
+|--------|--------|
 | `# Heading 1` | Largest heading |
 | `## Heading 2` | Second-level heading |
-| `### Heading 3` | Third-level heading |
 | `**bold**` | **bold** |
 | `*italic*` | *italic* |
 | `` `inline code` `` | `inline code` |
-| `- item` | bullet list item |
-| `1. item` | numbered list item |
+| `- item` | bullet list |
+| `1. item` | numbered list |
+| `[text](url)` | hyperlink |
 
-### Lists
+### Mathematical notation
 
-An unordered (bulleted) list:
+Enclose math in single `$` for **inline** math and double `$$` for a **display** (centered) block.
 
-```
-- Load the data
-- Explore the data
-- Visualize the data
-- Model the data
-```
+**Inline:** The sample mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$.
 
-A numbered list:
-
-```
-1. State the question
-2. Collect data
-3. Analyze
-4. Report conclusions
-```
-
-### Inline code
-
-Surround text with backticks for inline code: `mean(x)`. Use this whenever you reference an R function, object, or expression inside a sentence. For example: "We computed the mean using `mean()` and found it to be 67."
-
----
-
-## Mathematical Typesetting
-
-R Markdown supports LaTeX math notation. Enclose math with single dollar signs for **inline** math and double dollar signs for **display** (centered block) math.
-
-### Inline math
-
-The sample mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$.
-
-The standard deviation is $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$.
-
-### Display math
-
-The sample mean centered on its own line:
+**Display:**
 
 $$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
 
-The probability density function of the normal distribution:
+### Your Turn
+
+::: {.callout-tip icon=false}
+## Exercise 9 (Math)
+Write the density of a Gaussian random variable in a display equation block:
 
 $$f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$
 
-### Useful LaTeX symbols
-
-| LaTeX | Symbol | Use |
-|-------|--------|-----|
-| `\mu` | $\mu$ | Population mean |
-| `\sigma` | $\sigma$ | Population standard deviation |
-| `\bar{x}` | $\bar{x}$ | Sample mean |
-| `\hat{\beta}` | $\hat{\beta}$ | Estimated coefficient |
-| `\sum_{i=1}^{n}` | $\sum_{i=1}^{n}$ | Summation |
-| `\frac{a}{b}` | $\frac{a}{b}$ | Fraction |
-| `\sqrt{x}` | $\sqrt{x}$ | Square root |
-| `\in` | $\in$ | Element of |
-| `\approx` | $\approx$ | Approximately equal |
-
----
-
-## Loading Packages
-
-Packages extend R with new functions and datasets. You install a package once with `install.packages("pkg")`, then load it in every new session with `library()`:
-
-```{r, eval=FALSE}
-# Load the tidyverse (a collection of data-science packages)
-library(tidyverse)
-```
-
-The `tidyverse` bundles together `ggplot2` (visualization), `dplyr` (data manipulation), `tidyr` (reshaping), `readr` (file import), and several others. You will use it throughout this course.
-
-After loading, you can call any function from those packages without a prefix. If two packages define a function with the same name (a "conflict"), R will warn you and use the most recently loaded one. You can always be explicit: `dplyr::filter()`.
-
----
-
-## Your Turn
-
-Work through the following exercises in your downloaded Rmd file. Knit after each exercise to verify your output looks correct.
-
-**Exercise 1.** Add a new code chunk that performs three arithmetic operations of your choice — for example, squaring a number, computing a percentage, or converting units. Label each result with a comment explaining what it computes. Use `echo=TRUE` so your code is visible in the output.
-
-**Exercise 2.** Create a named numeric vector called `quiz_scores` containing at least five quiz scores (values between 0 and 100). Then:
-
-- Compute and print the mean and standard deviation.
-- Use indexing to extract the highest score.
-- Use a logical index to extract all scores above 80.
-
-**Exercise 3.** Create a data frame called `course_data` with at least four rows and three columns of your choice (e.g., student names, grades, sections). Then:
-
-- Use `str()` to display its structure.
-- Use `$` to extract one column and compute its mean (if numeric) or display a frequency table with `table()` (if categorical).
-- Report one finding in a complete sentence beneath the chunk.
-
-**Exercise 4.** In the Markdown text area of your Rmd (not inside a code chunk), write a short bulleted list of **at least three** steps in a data analysis workflow. Use `**bold**` for the name of each step and `*italics*` for a one-sentence description of that step.
-
-**Exercise 5.** Using display math (`$$...$$`), typeset the formula for the **sample variance**:
-
-$$s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2$$
-
-Write the LaTeX yourself (do not copy-paste) to practice the notation. Then write one sentence below the formula explaining in words what each symbol represents.
+Below the equation, write one sentence in inline math mode giving the mean ($\mu$) and variance ($\sigma^2$) of the distribution.
+:::
 
 ---
 

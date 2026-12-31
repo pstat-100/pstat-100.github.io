@@ -1,0 +1,519 @@
+---
+subtitle: "PSTAT 100: Data Science Concepts and Analysis"
+title: "Linear Models: Multiple Regression"
+format:
+  revealjs:
+    theme: [default, ../../styles.scss]
+    slide-number: true
+    preview-links: auto
+    html-math-method: mathjax
+    scrollable: true
+    width: 1280
+    embed-resources: true
+    auto-stretch: false
+    footer: "PSTAT 100 — Winter 2027 · UC Santa Barbara"
+    logo: ""
+    title-slide-attributes:
+      data-background-color: "#003660"
+knitr:
+  opts_chunk:
+    fig.align: center
+execute:
+  eval: true
+  echo: true
+  message: false
+---
+
+```{r, echo = FALSE}
+rm(list = ls())
+library(tidyverse)
+library(gt)
+theme_set(theme_bw(base_size = 16))
+
+# colors shared with the bootstrap lecture
+pop_col  <- "#D9A43B" # population / truth
+boot_col <- "#047C91" # bootstrap
+est_col  <- "#6D7D33" # estimates computed from a sample
+hist_col <- "#C9BF9D"
+
+# SEDA data needed for the appendix (optional slides)
+seda <- read_csv("data/seda.csv")
+regdata <- seda |>
+  filter(subject == "math") |>
+  drop_na() |>
+  select(-subject)
+slr <- lm(gap ~ log_income, data = regdata)
+```
+
+# Multiple linear regression
+
+## More than one explanatory variable
+
+The **linear model** with $p$ explanatory variables:
+
+$$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_p x_{ip} + e_i$$
+
+. . .
+
+Everything carries over from one variable:
+
+- **Fitting:** choose $\hat\beta_0, \dots, \hat\beta_p$ to minimize the sum of squared residuals $\sum_i e_i^2$.
+
+- **Target:** the population least squares coefficients $\beta_0, \dots, \beta_p$ (the best linear approximation).
+
+- **Uncertainty:** the paired bootstrap. Resample whole units and refit.
+
+With two explanatory variables, the "line" becomes a plane; with more, a *hyperplane*.
+
+## The linear model in matrix form
+
+Stack the data so that each row is a unit and each column is a variable:
+
+$$\underbrace{\left[\begin{array}{c} y_1 \\ y_2 \\ \vdots \\ y_n \end{array}\right]}_{\mathbf{y}}
+  = \underbrace{\left[\begin{array}{cccc}
+      1 & x_{11} & \cdots & x_{1p} \\
+      1 & x_{21} & \cdots & x_{2p} \\
+      \vdots & \vdots & \ddots & \vdots \\
+      1 & x_{n1} & \cdots & x_{np}
+      \end{array}\right]}_{\mathbf{X}}
+    \underbrace{\left[\begin{array}{c} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_p \end{array}\right]}_{\beta}
+  + \underbrace{\left[\begin{array}{c} e_1 \\ e_2 \\ \vdots \\ e_n \end{array}\right]}_{\mathbf{e}}$$
+
+- The column of 1s gives the intercept.
+- Row $i$ of $\mathbf{X}\beta$ is $\beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$, the model's value for unit $i$.
+- In R, `model.matrix()` builds $\mathbf{X}$ for you. `lm()` builds it behind the scenes.
+
+# Case study: urban tree cover
+
+## Trees and urban heat
+
+Tree canopy cools cities, through shade and evaporation from leaves. Urban forestry projects have been proposed as a way to adapt cities to a warming climate.
+
+**Question:** in San Diego, how are summer temperatures associated with tree cover and income?
+
+. . .
+
+Data source: McDonald RI, Biswas T, Sachar C, Housman I, Boucher TM, Balk D, et al. (2021). The tree cover and temperature disparity in US urbanized areas: Quantifying the association with income across 5,723 communities. *PLoS ONE* 16(4): e0249715. [doi:10.1371/journal.pone.0249715](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249715)
+
+## The data
+
+```{r}
+trees_pop <- read_csv("data/utc-sd.csv") |>
+  transmute(tree_cover = 100 * fc_in_BG_g, # stored as a fraction; convert to percent
+            income = IncPr / 1000,         # mean income, in $1000s
+            temp = SurfaceTem,             # mean summer surface temperature (°C)
+            pop_density = factor(PopDensGrp, levels = 1:4,
+                                 labels = c("very low", "low", "medium", "high"))) |>
+  filter(temp > 0, income > 0)             # 0 and -99 are missing-value codes
+
+nrow(trees_pop)
+```
+
+This is essentially every census block in the San Diego urban area: a **population**.
+
+. . .
+
+As with the hawks, we'll pretend we could only afford to study a **random sample** of 2000 blocks. Keeping the full population lets us check our answers.
+
+```{r}
+set.seed(51421)
+trees <- trees_pop |> slice_sample(n = 2000)
+head(trees, 4)
+```
+
+## Observational units
+
+The units are **census blocks**: small areas, often about the size of a city block.
+
+For a sense of scale, here are the census *tracts* in San Francisco. Each tract contains many blocks:
+
+<center>![](figures/sf-census-tracts.jpg){width="35%"}</center>
+
+## Tree cover and summer temperature
+
+```{r, echo = FALSE}
+#| fig-width: 11
+#| fig-height: 5.5
+trees |>
+  ggplot(aes(x = tree_cover, y = temp, color = income)) +
+  geom_point(alpha = 0.6) +
+  scale_color_gradientn(colors = rev(RColorBrewer::brewer.pal(11, "RdBu")), trans = "log",
+                        breaks = c(10, 20, 40, 80, 160)) +
+  labs(x = "Tree cover (%)", y = "Mean summer temperature (°C)",
+       color = "Mean income\n($1000s)")
+```
+
+Leafier blocks tend to be cooler, and they also tend to be richer (blue).
+
+## Model 1: tree cover and income
+
+$$\text{temp}_i = \beta_0 + \beta_1\, \text{cover}_i + \beta_2\, \text{income}_i + e_i$$
+
+```{r}
+fit1 <- lm(temp ~ tree_cover + income, data = trees)
+coef(fit1)
+```
+
+. . .
+
+`lm()` built this $\mathbf{X}$ matrix and minimized the sum of squared residuals:
+
+```{r}
+model.matrix(fit1) |> head(4)
+```
+
+## Interpreting the coefficients
+
+```{r}
+coef(fit1)
+```
+
+- **Tree cover:** comparing census blocks with the *same mean income*, a block with 10 percentage points more tree cover is on average `r round(-10 * coef(fit1)["tree_cover"], 2)`°C cooler.
+
+- **Income:** comparing census blocks with the *same tree cover*, a block with \$10,000 higher mean income is on average `r round(-10 * coef(fit1)["income"], 2)`°C cooler.
+
+. . .
+
+**General template:** comparing units that differ by one unit in $x_j$ but have the *same values of the other explanatory variables*, the response differs on average by $\hat\beta_j$.
+
+We say the coefficient on tree cover is **adjusted for** income (or "controls for" income).
+
+## What does adjusting do?
+
+```{r}
+coef(lm(temp ~ tree_cover, data = trees))          # tree cover alone
+coef(lm(temp ~ tree_cover + income, data = trees)) # adjusting for income
+cor(trees$tree_cover, trees$income)
+```
+
+. . .
+
+- Tree cover alone: 10 percentage points more cover goes with `r round(-10 * coef(lm(temp ~ tree_cover, data = trees))[2], 2)`°C cooler, on average.
+- Adjusting for income: `r round(-10 * coef(fit1)["tree_cover"], 2)`°C cooler.
+
+Leafier blocks also tend to be richer, and richer blocks tend to be cooler. The simple regression credits trees with some of the cooling that goes with income. Multiple regression separates the two.
+
+## How well does the model fit? $R^2$
+
+$R^2$ is the **fraction of the variation in the response explained by the model**:
+
+$$R^2 = 1 - \frac{\text{variance of the residuals}}{\text{variance of } y}$$
+
+```{r}
+1 - var(resid(fit1)) / var(trees$temp)
+summary(fit1)$r.squared
+```
+
+. . .
+
+About `r round(100 * summary(fit1)$r.squared)`% of the variation in summer temperatures across blocks is explained by tree cover and income. The rest is due to other local factors, such as distance to the ocean, elevation, and pavement.
+
+A low $R^2$ does not make the coefficients wrong. It means the model leaves a lot of variation unexplained, so individual predictions will be imprecise.
+
+## Paired bootstrap for multiple regression
+
+The same algorithm as before, now saving every coefficient. We write it as a function so we can reuse it:
+
+```{r}
+paired_bootstrap <- function(formula, data, n_bootstrap = 2000) {
+  boot_coefs <- vector("list", n_bootstrap)
+  for (rep_id in 1:n_bootstrap) {
+    # resample whole units (rows), then refit
+    boot_data <- data |> slice_sample(n = nrow(data), replace = TRUE)
+    boot_coefs[[rep_id]] <- coef(lm(formula, data = boot_data))
+  }
+  # one row per bootstrap sample, one column per coefficient
+  do.call(rbind, boot_coefs)
+}
+
+summarize_boot <- function(fit, boot) {
+  tibble(term = names(coef(fit)),
+         estimate = coef(fit),
+         boot_se = apply(boot, 2, sd),
+         lower = apply(boot, 2, quantile, probs = 0.025),
+         upper = apply(boot, 2, quantile, probs = 0.975))
+}
+```
+
+## Model 1 with bootstrap uncertainty
+
+```{r}
+set.seed(2)
+boot_fit1 <- paired_bootstrap(temp ~ tree_cover + income, trees)
+head(boot_fit1, 3)
+```
+
+```{r}
+summarize_boot(fit1, boot_fit1) |>
+  gt() |>
+  fmt_number(columns = -term, n_sigfig = 3) |>
+  tab_header(title = "Bootstrap standard errors and 95% CIs")
+```
+
+Neither confidence interval for the slopes includes 0.
+
+## Did the bootstrap get it right?
+
+Here we have the whole population, so we can compute the **target** directly. We can also simulate the true sampling distribution by drawing 1000 new samples of 2000 blocks.
+
+```{r}
+pop_fit1 <- lm(temp ~ tree_cover + income, data = trees_pop)
+
+set.seed(3)
+n_simulation <- 1000
+sim_fit1 <- matrix(NA, nrow = n_simulation, ncol = 3)
+for (rep_id in 1:n_simulation) {
+  sim_blocks <- trees_pop |> slice_sample(n = 2000) # a brand new study
+  sim_fit1[rep_id, ] <- coef(lm(temp ~ tree_cover + income, data = sim_blocks))
+}
+```
+
+. . .
+
+```{r}
+summarize_boot(fit1, boot_fit1) |>
+  mutate(target = coef(pop_fit1),                # needs the population
+         simulated_se = apply(sim_fit1, 2, sd),  # needs the population
+         formula_se = summary(fit1)$coefficients[, "Std. Error"],
+         ci_covers_target = lower <= target & target <= upper) |>
+  select(term, target, estimate, simulated_se, boot_se, formula_se, ci_covers_target) |>
+  gt() |>
+  fmt_number(columns = -c(term, ci_covers_target), n_sigfig = 3)
+```
+
+## Did the bootstrap get it right?
+
+```{r, echo = FALSE}
+#| fig-width: 11
+#| fig-height: 5
+cover_dists <- bind_rows(
+  tibble(value = sim_fit1[, 2], type = "simulation: new samples from the population"),
+  tibble(value = boot_fit1[, "tree_cover"], type = "bootstrap: resamples of our one sample")
+)
+
+ggplot(cover_dists, aes(x = value, fill = type)) +
+  geom_density(alpha = 0.5, color = NA) +
+  geom_vline(xintercept = coef(pop_fit1)["tree_cover"], color = pop_col,
+             linetype = "dashed", linewidth = 1.2) +
+  geom_vline(xintercept = coef(fit1)["tree_cover"], color = est_col, linewidth = 1.2) +
+  scale_fill_manual(values = c(pop_col, boot_col) |>
+                      setNames(c("simulation: new samples from the population",
+                                 "bootstrap: resamples of our one sample"))) +
+  labs(x = "tree cover coefficient (°C per percentage point)", y = NULL, fill = NULL) +
+  theme(legend.position = "top", axis.text.y = element_blank(), axis.ticks.y = element_blank())
+```
+
+- The simulated distribution centers on the target (dashed gold). The bootstrap distribution centers on our estimate (green).
+- The two **spreads** are similar, so the bootstrap standard error is about right, from one sample alone.
+- The formula SE is also close here: the spread around the plane is roughly constant in these data.
+
+## Visualizing the fitted model
+
+Fitted lines for three income levels (10th, 50th, and 90th percentiles), with 95% bootstrap bands:
+
+```{r, echo = FALSE}
+#| fig-width: 11
+#| fig-height: 5.5
+income_levels <- quantile(trees$income, probs = c(0.1, 0.5, 0.9))
+income_labels <- paste0(c("10th", "50th", "90th"), " percentile: $", round(income_levels), "K")
+
+boot_coefs1 <- as_tibble(boot_fit1, .name_repair = ~ c("b0", "b_cover", "b_income"))
+grid <- expand_grid(tree_cover = seq(0, 40, by = 1), income = income_levels)
+
+bands <- expand_grid(boot_coefs1, grid) |>
+  mutate(on_plane = b0 + b_cover * tree_cover + b_income * income) |>
+  group_by(tree_cover, income) |>
+  summarize(lower = quantile(on_plane, 0.025), upper = quantile(on_plane, 0.975), .groups = "drop") |>
+  mutate(fit = coef(fit1)[1] + coef(fit1)[2] * tree_cover + coef(fit1)[3] * income,
+         income_level = factor(income, levels = income_levels, labels = income_labels))
+
+ggplot(bands, aes(x = tree_cover, color = income_level, fill = income_level)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.3, color = NA) +
+  geom_line(aes(y = fit), linewidth = 1) +
+  scale_color_viridis_d(end = 0.8) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(x = "Tree cover (%)", y = "Mean summer temperature (°C)",
+       color = "Mean income", fill = "Mean income")
+```
+
+- The bands show how much the *lines* could move with a different sample of blocks, not how much individual block temperatures vary.
+- The lines are parallel: the model assumes the tree cover slope is the same at every income level.
+
+## Explaining associations {.smaller}
+
+Trees cool their surroundings through shade and evaporation. But why would *income* be associated with temperature, after adjusting for tree cover?
+
+One possibility: property values are higher near the ocean, and temperatures are cooler near the ocean.
+
+<center>![](figures/sd-income-temp-map.png){width="60%"}</center>
+
+So income may partly be a proxy for distance to the ocean.
+
+## Confounding
+
+Proximity to the ocean is a **confounding variable**:
+
+- it is associated with higher incomes (an explanatory variable);
+- it is also associated with lower temperatures (the response);
+- so it can produce an association between income and temperature, even if income itself does nothing to temperature.
+
+<center>![](figures/confounding.svg){width="80%"}</center>
+
+Regression coefficients describe associations. Reading them causally requires ruling out confounders like this one.
+
+## Adding a categorical variable
+
+What if we also include population density, a categorical variable with four levels?
+
+```{r}
+trees |> count(pop_density)
+```
+
+. . .
+
+We can't just add a term $\beta_3\, \text{density}_i$: the values of density are words.
+
+$$\beta_3 \times \text{low} = \; ?$$
+
+So we need to represent the categories with numbers.
+
+## Indicator variables
+
+Encode each level with an **indicator**: a variable that is 1 if a condition holds and 0 otherwise.
+
+$$I(\text{density} = \text{low}) = \begin{cases} 1 & \text{if population density is low} \\ 0 & \text{otherwise}\end{cases}$$
+
+`lm()` does this automatically for factors. Here is the $\mathbf{X}$ it builds:
+
+```{r}
+fit2 <- lm(temp ~ tree_cover + income + pop_density, data = trees)
+
+model.matrix(fit2) |>
+  as_tibble() |>
+  mutate(pop_density = trees$pop_density, .before = 1) |>
+  select(pop_density, starts_with("pop_density")) |> # just the density columns
+  head(6)
+```
+
+There is no column for "very low". That level is the **reference level**: it is the case where all three indicators are 0.
+
+## The model with indicators
+
+$$\begin{aligned}
+\text{temp}_i = \beta_0 &+ \beta_1\, \text{cover}_i + \beta_2\, \text{income}_i \\
+  &+ \beta_3\, \text{low}_i + \beta_4\, \text{med}_i + \beta_5\, \text{high}_i + e_i
+\end{aligned}$$
+
+The effect is a **different intercept for each density level**, with the same slopes:
+
+| Density | Intercept | Slopes |
+|---|---|---|
+| very low | $\beta_0$ | $\beta_1\, \text{cover} + \beta_2\, \text{income}$ |
+| low | $\beta_0 + \beta_3$ | $\beta_1\, \text{cover} + \beta_2\, \text{income}$ |
+| medium | $\beta_0 + \beta_4$ | $\beta_1\, \text{cover} + \beta_2\, \text{income}$ |
+| high | $\beta_0 + \beta_5$ | $\beta_1\, \text{cover} + \beta_2\, \text{income}$ |
+
+So $\beta_4$ is the average temperature difference between medium- and very-low-density blocks *with the same tree cover and income*.
+
+## Model 2 with bootstrap uncertainty
+
+```{r}
+set.seed(5)
+boot_fit2 <- paired_bootstrap(temp ~ tree_cover + income + pop_density, trees)
+
+summarize_boot(fit2, boot_fit2) |>
+  gt() |>
+  fmt_number(columns = -term, n_sigfig = 3)
+```
+
+The tree cover and income coefficients barely change.
+
+## Population density: a surprise
+
+```{r, echo = FALSE}
+#| fig-width: 10
+#| fig-height: 3.5
+summarize_boot(fit2, boot_fit2) |>
+  filter(str_detect(term, "pop_density")) |>
+  mutate(term = factor(str_remove(term, "pop_density"), levels = c("high", "medium", "low"))) |>
+  ggplot(aes(x = estimate, y = term)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_linerange(aes(xmin = lower, xmax = upper), color = boot_col, linewidth = 2) +
+  geom_point(size = 3, color = est_col) +
+  labs(x = "difference from very-low-density blocks (°C), same tree cover and income",
+       y = "density")
+```
+
+Comparing blocks with the same tree cover and income, medium- and high-density blocks are on average about 0.3°C **cooler** than very-low-density blocks. But the raw averages go the other way:
+
+```{r}
+trees |>
+  group_by(pop_density) |>
+  summarize(mean_temp = mean(temp),
+            mean_cover = mean(tree_cover),
+            mean_income = mean(income))
+```
+
+. . .
+
+Denser blocks are warmer on average, but they also have less tree cover and lower incomes, both of which go with higher temperatures. Once those are accounted for, the remaining association with density is slightly negative. (Perhaps dense neighborhoods are closer to the coast? These data can't tell us.)
+
+Both statements are true. They answer different questions.
+
+## Scope of inference
+
+- The blocks are a **random sample** of San Diego census blocks, so the population least squares coefficients for *San Diego blocks* are the target. We even checked: the bootstrap intervals cover the population values.
+
+- The results don't automatically carry over to other cities.
+
+- The coefficients are **associations**, not causal effects. Planting trees in a block would not necessarily cool it by `r round(-10 * coef(fit1)["tree_cover"], 2)`°C per 10 percentage points. Confounders such as distance to the ocean could explain part of the association.
+
+## Summary
+
+- **Why linear models:** a kernel smoother predicts well with one variable, but a linear model gives one-number summaries, handles many variables, adjusts for other variables, and is stable.
+
+- **Least squares:** choose the coefficients that minimize the sum of squared residuals. No probability is needed to fit the line.
+
+- **Target:** the population least squares coefficients, i.e., the best linear approximation. We don't assume the truth is linear, that the spread is constant, or that residuals are normal. We do assume the units are a random sample.
+
+- **Uncertainty:** the **paired bootstrap**. Resample whole units, refit, and use the spread of the coefficients for standard errors and percentile confidence intervals.
+
+- **Interpretation:** "comparing units with the same values of the other variables, a one-unit difference in $x_j$ goes with an average difference of $\hat\beta_j$ in $y$." Associations, not causes.
+
+- **Categorical variables** enter as indicators (one level is the reference). $R^2$ is the fraction of variation explained.
+
+# Appendix {visibility="uncounted"}
+
+## The least squares formula {#least-squares-formula visibility="uncounted"}
+
+*Optional.* In matrix form, the sum of squared residuals for a candidate coefficient vector $\mathbf{b}$ is
+
+$$\text{SSR}(\mathbf{b}) = (\mathbf{y} - \mathbf{X}\mathbf{b})'(\mathbf{y} - \mathbf{X}\mathbf{b}).$$
+
+Setting the gradient with respect to $\mathbf{b}$ to zero gives $\mathbf{X}'\mathbf{X}\mathbf{b} = \mathbf{X}'\mathbf{y}$. So the minimizer is
+
+$$\hat\beta = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y}$$
+
+as long as no column of $\mathbf{X}$ is a linear combination of the others. (This is why `lm` drops one indicator for a categorical variable: the four indicators would add up to the column of 1s.)
+
+```{r}
+X <- model.matrix(slr) # column of 1s and log_income
+y <- regdata$gap
+solve(t(X) %*% X) %*% t(X) %*% y
+coef(slr)
+```
+
+## Formula-based standard errors {#formula-se visibility="uncounted"}
+
+*Optional.* If the population relationship is exactly linear and the spread around the line is the same at every $x$ (with standard deviation $\sigma$), then the variances of the coefficient estimates are the diagonal of $\sigma^2(\mathbf{X}'\mathbf{X})^{-1}$.
+
+Plugging in $\hat\sigma^2 = \text{SSR}/(n - p - 1)$ gives the "Std. Error" column of `summary(lm)`:
+
+```{r}
+n <- nrow(regdata)
+sigma2_hat <- sum(resid(slr)^2) / (n - 2)
+sqrt(diag(sigma2_hat * solve(t(X) %*% X)))
+summary(slr)$coefficients[, "Std. Error"]
+```
+
+Adding the assumption that the errors are normally distributed gives the t-based p-values and `confint()` intervals. When these assumptions are doubtful, as for the life expectancy data, use the paired bootstrap.

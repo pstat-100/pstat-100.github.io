@@ -297,4 +297,4 @@ Work through the following exercises in your downloaded Rmd file.
 
 ---
 
-**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 14, 2027.
+**Submission:** Knit your completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 13, 2027.

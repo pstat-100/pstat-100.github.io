@@ -9,10 +9,10 @@ subtitle: "Winter 2027 · UC Santa Barbara · Department of Statistics & Applied
 |:---|:---|
 | **Term** | Winter 2027 |
 | **Instructor** | Annie Adams |
-| **Lectures** | TR 12:30 - 1:45 PM |
+| **Lectures** | Tue/Thu 12:30–1:45 PM · North Hall 1006 |
 | **Units** | 4 |
-| **Prerequisites** |  |
-| **Software** |  |
+| **Prerequisites** | PSTAT 120A, CS 9 or CS 16, and Math 4A |
+| **Software** | R (≥ 4.4.0) and RStudio (≥ 2024.04.02) |
 
 ## Teaching Team
 

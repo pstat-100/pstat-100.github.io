@@ -35,130 +35,100 @@ library(tidyverse)
 
 - Data and Story-telling
 
-# Syllabus 
+# Syllabus
 
-## Instructional Team 
+## Instructional Team
 
-- Instructor: Annie Adams
+- **Instructor:** Annie Adams · [aradams@ucsb.edu](mailto:aradams@ucsb.edu)
 
 . . .
 
-- Teaching Assistant: Amelia Edwards
-- Teaching Assistant: Yuting Ma
-- Teaching Assistant: Bingjiang Xia
+- **TAs:** Amelia Edwards · Yuting Ma · Abhijit Brahme
 
+. . .
 
-## Assessments
+- **Lectures:** Tue/Thu 12:30–1:45 PM · North Hall 1006
+- **Office Hours:** See the [office hours page](https://pstat-100.github.io/office-hours.html)
 
-| Component | Weight |
-|:---|:---|
-| Homework | 40% |
-| Quizzes | 20% |
-| Midterm | 20% |
-| Final Exam | 20% |
+## Grading
 
-## Assessments: Homework
+| Component | Weight | Details |
+|:---|:---|:---|
+| Homework | 30% | 4 assignments |
+| Quizzes | 20% | 4 quizzes (Lowest score dropped) |
+| Labs | 10% | 8 assignments |
+| Midterm | 20% | Week 6, closed book |
+| Final Exam | 20% | Cumulative, closed book |
 
-- **Homework** (4 assignments, 40% final grade weight)
-    - Applications of course ideas and lab skills to analysis of real data sets
-    - 4 assignments, released/due ~biweekly
-    - Late submissions accepted up to 3 days late with 10% deduction per day. No points beyond 72 hours after the deadline.
+## Homework
 
-## Homework case studies: a preview
+- **4 assignments**, due approximately every two weeks
+- Apply course concepts to real data analysis
+- Submit through Gradescope by 11:59 PM on the due date
 
-## Case study 1: ACE and health
+. . .
 
-Association between Adverse Childhood Experiences (ACE) and general health.
+**Late policy:** Up to 3 days late accepted; −10% per day. No credit after 72 hours.
 
-<center>![](figures/brfs.png){width=80%}</center>
+## Quizzes & Labs
 
-## Case study 1: ACE and health
+**Quizzes (20%)**
 
-You will:
+- 4 in-person quizzes at the end of class
+- Lowest score dropped
 
-- Process 10K survey responses from CDC's Behavioral Risk Factor Surveillance System (BRFSS)
+. . .
 
-## Case study 2: SEDA
+**Labs (10%)**
 
-**Stanford Education Data Archive**
+- 8 lab assignments completed during Wednesday discussion section
+- Due by 11:59 PM on the day of your section
 
-Relationship between education achievement gaps and socioeconomic indicators.
-<center>![](figures/seda.png){width=80%}</center>
+## Exams
 
-## Case study 3: Discrimination at DDS?
+**Midterm (20%)**
 
-Apparent disparity in allocation of California Department of Developmental Services (DDS) benefits across racial groups.
+- **Tuesday, February 9** · in class
+- Closed book; formula sheet provided
 
-> *...the average annual spending on Hispanic consumers was approximately one-third of that on White non-Hispanic consumers...*
+. . .
 
-Is there systematic discrimination, or are we not assessing the data carefully enough?
+**Final Exam (20%)**
 
-## Case study 4: Paleoclimatology
+- **Thursday, March 11** · 12:30–1:45 PM · in class
+- Cumulative; closed book; formula sheet provided
 
-How diatom abundance reveals climate condition changes long time ago.
+## Platforms
 
-(Diatoms are one type of algae with glass bodies. They preserve extraordinarily well over time).
+- **Canvas** — Grades, announcements, and file distribution
+- **[Course Website](https://pstat-100.github.io/)** — Schedule, slides, homework, and resources
+- **Gradescope** — Submitting assignments and viewing feedback
 
-<center>![](figures/diatoms-sciam.jpg){width=50%}</center>
+## AI Policy{.smaller}
 
-Analyze diatom relative abundances from ocean sediment cores (tubes of ocean mud) spanning ~15k years.
+**Permitted:**
 
-
-## Assessments: Exams
-
-- **In-person, closed-book exams** (20+20 = 40% final grade weight)
-    - Exams emphasize conceptual understanding, decision-making, and data science principles (not extended mathematical calculation).
-    - Questions can come from lecture slides and homework assignments.
-    - **Midterm (20%): Week 6, in class. Formula sheet provided.**
-    - **Final (20%): Tuesday, March 11th, 12:30–1:45 PM, in class. Cumulative. Formula sheet provided.**
-
-## Assessments: Quizzes
-
-- 4 in-person quizzes
-
-- Quizzes will take place at the end of class
-
-- Lowest quiz score dropped
-
-- 20% of final course grade
-
-## Office Hours
-
-See the [office hours page](https://pstat-100.github.io/office-hours.html) on the course website.
-
-## AI policy
-
-**Permitted uses:**
-
-- Helping understand statistical concepts or mathematical formulas
-- Debugging your own code (asking why an error occurred)
-- Clarifying course material or lecture concepts
+- Understanding statistical concepts or formulas
+- Debugging your own code
+- Clarifying course material
 
 . . .
 
 **Not permitted:**
 
 - Having AI write or complete assignments for you
-- Generating code solutions or solving homework/exam problems
-- Using AI output without understanding what it does
+- Generating code solutions or solving problems
+- Using AI output without understanding it
 
 . . .
 
-**Violations will result in a lower score on the assignment.**
-
-## Platforms
-
-- **Canvas** — Grades, announcements, and file/resource distribution
-
-- **[Course Website](https://pstat-100.github.io/)** — Schedule, lecture slides, homework, and resources
-
-- **Gradescope** — Submitting assignments and viewing feedback
+Violations result in a lower score on the assignment.
 
 # Data Science Life Cycle
 
 ## Scope{.medium}
 
-This course develops our data science toolkit by focusing on three essential skill areas:
+This course develops our data science toolkit by focusing on these essential skill areas:
 
 - **Communication**: Designs and goals of a study, visualization
 
@@ -267,12 +237,9 @@ ggplot(bb_weights, aes(x = body_wt, y = brain_wt)) +
 ```
 :::
 
-How do you feel about this plot? Do you see any patterns?
-
-. . . 
+How do you feel about this plot? Do you see any patterns? Do you see any problems with this presentation?
 
 
-Do you see any problems with this presentation?
 
 ## Step 4: Explore
 

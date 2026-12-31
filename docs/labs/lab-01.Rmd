@@ -7,154 +7,65 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Objectives
+## Exercises 1–5: Code Chunk Options
 
-By the end of this lab you will be able to:
+The chunk below has `results = 'hide'` set. Use it for Exercises 1–5.
 
-- Describe the structure of an R Markdown file
-- Use code chunk options to control output behavior
-- Create and work with vectors and data frames in R
-- Write formatted text using Markdown syntax
-- Typeset mathematical expressions using LaTeX notation
-
----
-
-## Review: Vectors
-
-Here are some examples of vectors and operations on them. Run these chunks to verify they work, then complete the exercises below.
-
-```{r}
-# Example numeric vector
-heights <- c(63, 67, 70, 65, 72)
-
-# Summary statistics
-mean(heights)
-sd(heights)
+```{r your-chunk-name, results='hide'}
+x <- c(3, 1, 4, 1, 5, 9, 2, 6)
+mean(x)
+sd(x)
+sort(x)
 ```
 
-```{r}
-# Indexing examples
-heights[1]              # first element
-heights[heights > 66]   # logical indexing
-```
+**Exercise 1 response:** *(Replace this text with your answer about chunk naming and error messages.)*
 
-```{r}
-# Named vector
-scores <- c(midterm = 88, final = 91, hw = 95)
-scores["final"]
+**Exercise 2 response:** *(Describe the difference between `results = 'hide'`, `results = 'markup'`, and `results = 'asis'`.)*
+
+**Exercise 3 response:** *(Describe the default behavior and the effect of changing the global `results` option in the setup chunk.)*
+
+**Exercise 4 response:** *(Describe what happens when you add `echo = TRUE`.)*
+
+**Exercise 5:** Configure the chunk below to show the code but not the output.
+
+```{r exercise-5}
+# Add the appropriate chunk option above, then run this code
+mean(c(10, 20, 30, 40, 50))
 ```
 
 ---
 
-## Review: Data Frames
+## Exercises 6–8: Plots
 
-```{r}
-# Example data frame
+Adjust the chunk options below to complete Exercises 6–8.
+
+```{r gpa-plot}
 students <- data.frame(
   name  = c("Alice", "Bob", "Carol", "David"),
   year  = c(2, 3, 2, 4),
-  gpa   = c(3.8, 3.2, 3.9, 3.5),
-  major = c("PSTAT", "CS", "PSTAT", "Math")
+  gpa   = c(3.8, 3.2, 3.9, 3.5)
 )
 
-str(students)
-mean(students$gpa)
+library(ggplot2)
+ggplot(students, aes(x = year, y = gpa)) +
+  geom_point() +
+  labs(x = "Year", y = "GPA", title = "GPA by Year") +
+  theme_minimal()
 ```
+
+**Exercise 6 response:** *(Record the `fig.width` value you settled on and why.)*
+
+**Exercise 7 response:** *(Record the `fig.height` value you settled on and why.)*
+
+**Exercise 8 response:** *(Confirm centering worked as expected.)*
 
 ---
 
-## Exercises
+## Exercise 9: Mathematical Notation
 
-### Exercise 1
+Write the Gaussian density in a display equation block below, then describe its mean and variance in a sentence using inline math.
 
-Add a code chunk below that performs **three arithmetic operations** of your choice. Add a comment to each line explaining what it computes.
-
-```{r}
-# YOUR CODE HERE
-
-```
-
----
-
-### Exercise 2
-
-Create a named numeric vector called `quiz_scores` with at least five values. Then:
-
-(a) Compute the mean and standard deviation.
-(b) Extract the highest score using indexing.
-(c) Use a logical index to extract all scores above 80.
-
-```{r}
-# (a) Create the vector and compute mean and sd
-quiz_scores <- c(___)
-
-mean(___)
-sd(___)
-```
-
-```{r}
-# (b) Extract the highest score
-quiz_scores[___]
-```
-
-```{r}
-# (c) Logical indexing: scores above 80
-quiz_scores[___]
-```
-
----
-
-### Exercise 3
-
-Create a data frame called `course_data` with at least four rows and three columns of your choice. Then use `str()` and either `mean()` or `table()` on one column.
-
-```{r}
-# Create the data frame
-course_data <- data.frame(
-  ___ = c(___),
-  ___ = c(___),
-  ___ = c(___)
-)
-```
-
-```{r}
-# Explore the structure
-str(___)
-```
-
-```{r}
-# Summarize one column
-# YOUR CODE HERE
-
-```
-
-**Write one sentence here describing a finding from your data frame:**
-
-*[Your answer here.]*
-
----
-
-### Exercise 4
-
-Below (outside any code chunk), write a bulleted Markdown list of **at least three** steps in a data analysis workflow. Use `**bold**` for each step name and `*italics*` for a one-sentence description.
-
-[Your Markdown list here — replace this line]
-
----
-
-### Exercise 5
-
-Using display math (`$$...$$`), typeset the formula for the sample variance below. Write the LaTeX yourself.
-
-[Your LaTeX formula here — replace this line]
-
-**In one sentence, explain what each symbol in the formula represents:**
-
-*[Your answer here.]*
-
----
-
-**Submission:** Knit this completed Rmd to PDF and upload to Gradescope by 11:59 PM on Wednesday, January 7, 2027.
+*(Replace this line with your display equation and sentence.)*
